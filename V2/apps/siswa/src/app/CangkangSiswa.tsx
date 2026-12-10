@@ -2,7 +2,6 @@ import { Cangkang, PitaOffline } from '@sahaja/ui'
 import { Bell, LifeBuoy, Moon, Sun, User } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router'
-import { PanelMingguIni } from '../features/beranda/PanelMingguIni'
 import { t } from '../teks'
 import { navSamping, navUtama } from './nav'
 import { Tautan } from './Tautan'
@@ -81,7 +80,6 @@ export function CangkangSiswa() {
             </Tautan>
           </div>
         }
-        panelKonteks={pathname === '/' ? <PanelMingguIni /> : undefined}
       >
         <Outlet />
       </Cangkang>
