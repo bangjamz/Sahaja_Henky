@@ -1,5 +1,12 @@
 import { createBrowserRouter, type RouteObject } from 'react-router'
+import { Aktivasi } from '../features/aktivasi/Aktivasi'
+import { Aku } from '../features/aku/Aku'
+import { Bantuan } from '../features/bantuan/Bantuan'
+import { DetailSesi } from '../features/belajar/DetailSesi'
+import { PetaBelajar } from '../features/belajar/PetaBelajar'
 import { Beranda } from '../features/beranda/Beranda'
+import { Forum } from '../features/forum/Forum'
+import { Instrumen } from '../features/instrumen/Instrumen'
 import { Katalog } from '../features/katalog/Katalog'
 import { KatalogImersif } from '../features/katalog/KatalogImersif'
 import { Disiapkan } from '../features/umum/Disiapkan'
@@ -26,18 +33,21 @@ export const rute: RouteObject[] = [
     element: <CangkangSiswa />,
     children: [
       { index: true, element: <Beranda /> },
-      sementara('belajar', 'nav.belajar'),
-      sementara('forum', 'nav.forum'),
-      sementara('aku', 'nav.aku'),
+      { path: 'belajar', element: <PetaBelajar /> },
+      { path: 'forum', element: <Forum /> },
+      { path: 'aku', element: <Aku /> },
       sementara('aku/jurnal', 'nav.jurnalku'),
       sementara('aku/lencana', 'nav.lencana'),
       sementara('aku/pengaturan', 'nav.pengaturan'),
-      sementara('bantuan', 'bantuan.judul'),
+      { path: 'bantuan', element: <Bantuan /> },
       sementara('notifikasi', 'nav.notifikasi'),
       ...ruteKatalogDalam,
       { path: '*', element: <TidakDitemukan /> },
     ],
   },
+  { path: '/aktivasi', element: <Aktivasi /> },
+  { path: '/kuesioner', element: <Instrumen /> },
+  { path: '/belajar/sesi/:no', element: <DetailSesi /> },
   ...ruteKatalog,
 ]
 

@@ -1,0 +1,20 @@
+{
+  "name": "SAHAJA: Sahabat Remaja Jaga Diri",
+  "short_name": "SAHAJA",
+  "description": "Aplikasi belajar kesehatan remaja 8 sesi yang aman dan ramah untuk siswa SMP.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F9FB",
+  "theme_color": "#006766",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "/aset/maskot-saja.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

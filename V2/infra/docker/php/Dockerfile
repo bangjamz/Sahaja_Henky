@@ -1,9 +1,9 @@
-# Citra PHP-FPM untuk Laravel. Versi dikunci di Rencana Apps/12 Catatan Keputusan.md.
+# Citra PHP-FPM untuk Laravel dan Python Statistics Engine.
 FROM composer:2.8 AS composer
 
 FROM php:8.4-fpm-alpine
 
-RUN apk add --no-cache icu-libs libzip libpq \
+RUN apk add --no-cache icu-libs libzip libpq python3 py3-numpy py3-scipy py3-openpyxl \
     && apk add --no-cache --virtual .build icu-dev libzip-dev postgresql-dev $PHPIZE_DEPS \
     && docker-php-ext-install -j"$(nproc)" intl opcache pcntl pdo_pgsql pgsql zip \
     && pecl install redis \
@@ -15,6 +15,7 @@ COPY infra/docker/php/php.ini /usr/local/etc/php/conf.d/sahaja.ini
 
 WORKDIR /var/www/backend
 COPY backend/ ./
+COPY services/stats-engine /var/www/services/stats-engine
 RUN composer install --no-dev --optimize-autoloader --no-interaction --no-progress \
     && chown -R www-data:www-data storage bootstrap/cache
 

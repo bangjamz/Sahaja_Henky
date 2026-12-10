@@ -1,0 +1,27 @@
+{
+  "packageId": "id.sahaja.siswa",
+  "host": "appsahaja.my.id",
+  "name": "SAHAJA",
+  "launcherName": "SAHAJA",
+  "display": "standalone",
+  "themeColor": "#006766",
+  "navigationColor": "#FFFFFF",
+  "backgroundColor": "#F7F9FB",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://appsahaja.my.id/aset/maskot-saja.png",
+  "maskableIconUrl": "https://appsahaja.my.id/aset/maskot-saja.png",
+  "appVersionName": "0.2.0",
+  "appVersionCode": 2,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "sahaja-siswa"
+  },
+  "webManifestUrl": "https://appsahaja.my.id/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {
+    "locationDelegation": {
+      "enabled": false
+    }
+  }
+}

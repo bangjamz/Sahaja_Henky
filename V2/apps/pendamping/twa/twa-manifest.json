@@ -1,0 +1,25 @@
+{
+  "packageId": "id.sahaja.pendamping",
+  "host": "appsahaja.my.id",
+  "name": "SAHAJA Pendamping",
+  "launcherName": "Pendamping",
+  "display": "standalone",
+  "themeColor": "#2D6CDF",
+  "navigationColor": "#FFFFFF",
+  "backgroundColor": "#F7F9FB",
+  "enableNotifications": true,
+  "startUrl": "/pendamping/",
+  "appVersionName": "0.2.0",
+  "appVersionCode": 2,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "sahaja-pendamping"
+  },
+  "webManifestUrl": "https://appsahaja.my.id/pendamping/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {
+    "locationDelegation": {
+      "enabled": false
+    }
+  }
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAHAJA S3: Portal Validasi Ahli (L07, L08, L09 CVI)</title>
+  <style>
+    :root {
+      --primary: #0E9594;
+      --primary-strong: #006766;
+      --primary-soft: #E3F4F4;
+      --secondary: #2D6CDF;
+      --secondary-soft: #E7EFFC;
+      --bg: #F7F9FB;
+      --surface: #FFFFFF;
+      --border: #E3E8EE;
+      --text: #1F2933;
+      --muted: #5B6770;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 28px 18px 60px; }
+    .head {
+      background: var(--surface); border: 2px solid var(--border); border-radius: 20px;
+      padding: 22px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .pill {
+      display: inline-block; background: var(--secondary-soft); color: #1E4EAD;
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .card {
+      background: var(--surface); border: 2px solid var(--border); border-radius: 20px;
+      padding: 20px; margin-bottom: 16px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; font-size: 13.5px; }
+    th { background: #F2F2F2; font-weight: 700; }
+    .scale-btn {
+      width: 38px; height: 38px; border-radius: 10px; border: 2px solid var(--border);
+      background: #FFFFFF; font-weight: 700; cursor: pointer; margin-right: 4px;
+    }
+    .scale-btn.active { background: var(--secondary); color: #FFFFFF; border-color: var(--secondary); }
+    textarea {
+      width: 100%; min-height: 92px; border: 2px solid var(--border); border-radius: 12px;
+      padding: 12px; font-family: inherit; font-size: 14px;
+    }
+    .btn {
+      min-height: 48px; padding: 12px 20px; border-radius: 14px; border: none;
+      background: var(--primary-strong); color: #FFFFFF; font-weight: 700; font-size: 14.5px; cursor: pointer;
+    }
+    .summary-bar {
+      background: var(--primary-soft); border: 2px solid #B9E4E3; border-radius: 16px;
+      padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div style="margin-bottom:14px;">
+      <a href="./index.html" style="color:var(--primary-strong);font-weight:700;text-decoration:none;">Kembali ke Galeri</a>
+    </div>
+    <section class="head">
+      <div>
+        <span class="pill">PORTAL VALIDASI AHLI BERBASIS TOKEN (TANPA LOGIN)</span>
+        <h1 style="margin:0 0 4px;font-size:22px;">Lembar Validasi Isi Instrumen (L09 CVI) [CONTOH]</h1>
+        <p style="margin:0;color:var(--muted);font-size:13.5px;">Validator: <strong>V-CVI-01</strong> (Pakar Promosi Kesehatan Remaja) · Terisolasi penuh dari data siswa.</p>
+      </div>
+      <div id="logo-slot"></div>
+    </section>
+
+    <div class="summary-bar">
+      <div><strong>Skor Relevansi Sementara (Skala 3 dan 4 = Relevan)</strong></div>
+      <div id="cvi-live" style="font-weight:800;color:var(--primary-strong);font-size:18px;">S-CVI/Ave: 1,00</div>
+    </div>
+
+    <section class="card">
+      <p style="margin:0 0 8px;font-size:13.5px;color:var(--muted);">Skala penilaian: 1 Tidak relevan, 2 Kurang relevan, 3 Relevan dengan revisi ringan, 4 Sangat relevan.</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:70px;">Butir</th>
+            <th>Aspek / Ringkasan Butir [CONTOH]</th>
+            <th style="width:190px;">Penilaian (1 sampai 4)</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <label for="notes" style="display:block;font-weight:700;margin-bottom:8px;">Catatan dan Saran Revisi untuk Tim Peneliti</label>
+      <textarea id="notes" placeholder="Tulis masukan perbaikan redaksi, kesesuaian usia SMP, atau catatan butir sensitif..."></textarea>
+      <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:10px;align-items:center;">
+        <span id="submit-msg" style="font-size:13px;color:var(--primary-strong);font-weight:700;"></span>
+        <button class="btn" onclick="kirim()">Kirim Validasi (Terkunci Sekali Kirim)</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="./shared-assets.js"></script>
+  <script>
+    document.getElementById('logo-slot').innerHTML = window.SAHAJA_ASSETS.logoSemanggi(48);
+    const ITEMS = [
+      { id: 'b01', teks: 'Kesesuaian bahasa butir pengetahuan STD-KQ untuk siswa SMP usia 13 sampai 15 tahun' },
+      { id: 'b02', teks: 'Kejelasan arah pernyataan positif dan negatif pada 10 butir skala sikap pencegahan IMS' },
+      { id: 'b03', teks: 'Kelayakan budaya dan etika pada butir sensitif (STD-KQ butir 6 dan 13 sesuai D5)' },
+      { id: 'b04', teks: 'Keselarasan materi 8 sesi dengan tujuan khusus dan variabel M serta Y' },
+    ];
+    const SCORES = { b01: 4, b02: 4, b03: 3, b04: 4 };
+
+    function render() {
+      document.getElementById('rows').innerHTML = ITEMS.map((it) => `
+        <tr>
+          <td><strong>${it.id.toUpperCase()}</strong></td>
+          <td>${it.teks}</td>
+          <td>${[1,2,3,4].map((n) => `<button class="scale-btn ${SCORES[it.id] === n ? 'active' : ''}" onclick="SCORES['${it.id}']=${n};render();">${n}</button>`).join('')}</td>
+        </tr>
+      `).join('');
+      const vals = Object.values(SCORES);
+      const rel = vals.filter((v) => v >= 3).length / vals.length;
+      document.getElementById('cvi-live').textContent = 'Proporsi Relevan: ' + rel.toFixed(2).replace('.', ',');
+    }
+    function kirim() {
+      document.getElementById('submit-msg').textContent = 'Validasi tersimpan dan langsung terhitung di Dasbor Peneliti S2.';
+    }
+    render();
+  </script>
+</body>
+</html>

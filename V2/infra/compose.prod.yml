@@ -1,6 +1,6 @@
-# Tambahan untuk staging dan produksi di VPS bersama (dokumen 13).
-# Nama proyek diberikan saat deploy: `-p sahaja-staging` atau `-p sahaja-prod`.
-# Belum diuji. Penyiapan server dikerjakan di M0-11 setelah isi VPS diperiksa.
+# Tambahan untuk produksi di VPS Hostinger bersama (dokumen 13).
+# Proyek berjalan terisolasi dengan nama `-p sahaja-prod` dan hanya membuka port loopback 127.0.0.1:8120
+# untuk diteruskan oleh Nginx host (sama seperti pola aplikasi lain di VPS ini).
 services:
   php:
     restart: unless-stopped
@@ -25,8 +25,9 @@ services:
 
   web:
     restart: unless-stopped
-    # Disambungkan ke jaringan reverse proxy yang sudah ada di VPS; tidak membuka port ke host.
-    networks: [internal, proxy]
+    ports:
+      - '127.0.0.1:${SAHAJA_HTTP_PORT:-8120}:80'
+    networks: [internal]
     deploy:
       resources:
         limits: { cpus: '0.5', memory: 256M }
@@ -43,8 +44,3 @@ services:
     deploy:
       resources:
         limits: { cpus: '0.25', memory: 192M }
-
-networks:
-  proxy:
-    external: true
-    name: ${PROXY_NETWORK:?isi nama jaringan reverse proxy VPS di infra/.env}
