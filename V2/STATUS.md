@@ -6,7 +6,12 @@ Catatan serah terima antarsesi dan antaralat, dan satu-satunya catatan status ya
 
 Diperbarui: 10 Desember 2026, oleh Antigravity (Gemini), sesi bersama Pak Indra.
 
-- Tahap: fondasi kode (tonggak M0) selesai untuk M0-02 sampai M0-07 di `main` (PR #4), dan pekerjaan **M0-08 plus implementasi produksi awal S1 Gen Z, S2 Dasbor Peneliti ADDIE, Python Statistics Engine, Ekspor Excel 7-Sheet, serta perluasan Backend PHP Laravel ADDIE** berjalan di cabang `fitur/m0-08-moscow-desain-dan-backend`.
+- Tahap: PR #5 (`fitur/m0-08-moscow-desain-dan-backend`) sudah **digabung ke `main`** dan **berjalan live di VPS produksi (`https://appsahaja.my.id`)** melalui proyek Docker terisolasi `sahaja-prod` di `/srv/sahaja` (`127.0.0.1:8120`) dengan Nginx reverse proxy dan sertifikat HTTPS Let's Encrypt aktif.
+- **Deployment Produksi VPS (`https://appsahaja.my.id`, 10 Desember 2026):**
+  - Proyek Docker `sahaja-prod` (`db` Postgres 17, `redis` 7, `php` 8.4 + Python `numpy`/`scipy`/`statsmodels`/`openpyxl`, `queue`, `scheduler`, `web` Nginx SPA S1 + S2) berjalan terisolasi di `/srv/sahaja` dan hanya membuka port loopback `127.0.0.1:8120` (kontainer lain di VPS tidak tersentuh).
+  - Nginx vhost terpisah `/www/server/panel/vhost/nginx/appsahaja.my.id.conf` meneruskan HTTPS (`TLSv1.2`/`TLSv1.3`, header keamanan UU PDP dan OWASP, redirect HTTP 301 ke HTTPS) untuk domain tunggal `appsahaja.my.id` dan `www.appsahaja.my.id` (S1 di `/`, S2 di `/pendamping/`, S3 di `/situs`, `/privasi`, `/hapus-akun`, `/keluarga/{token}`, API di `/api`, health check `/up`, TWA `/.well-known/assetlinks.json`).
+  - Seluruh 10 migrasi basis data lulus, cache Laravel optimal, Python Statistics Engine terverifikasi (`PYTHON_STATS_OK`), dan seluruh endpoint HTTPS merespons `HTTP 200`.
+  - Kredensial produksi (`DB_PASSWORD`, `APP_KEY`) disimpan terisolasi dengan izin `600` di `/srv/sahaja/V2/*/.env` pada VPS serta cadangan lokal di Mac Pak Indra (`~/Downloads/ClaudeOS/Disertasi/Henky/SAHAJA_KREDENSIAL_RAHASIA_LOKAL.txt`), tidak pernah masuk ke Git.
 - **Implementasi Produksi S1 (`apps/siswa`) dan PWA/TWA:**
   - Aset visual lokal di `apps/siswa/public/aset/` (`maskot-saja.png`, `maskot-haja.png`, `panggung-pesisir.png`, `ilustrasi-sesi3.png`).
   - Seluruh layar inti tersedia: `Aktivasi.tsx` (`/aktivasi`: kode 6 karakter, assent 4 kartu, nama samaran + PIN 4 digit), `Instrumen.tsx` (`/kuesioner`: imersif 1 butir/layar tanpa tombol kembali dan tanpa skor, antrean lokal, penanda `[CONTOH]`), `Beranda.tsx` (Companion Stage Saja dan Haja, Misi Minggu Ini + Gabung Sesi Kelas, Tiga Lingkaran, Atur Napas, Klaster Emosi Apple Watch), `PetaBelajar.tsx` (`/belajar`) dan `DetailSesi.tsx` (`/belajar/sesi/:no`: 6 langkah L17, Story Cards, Fakta/Mitos, Chat-Story CBT, Kuis tanpa warna merah, Bawa Pulang), `Forum.tsx` (`/forum`: pra-moderasi + blokir data pribadi), `Aku.tsx` (`/aku`), serta `Bantuan.tsx` (`/bantuan`).
@@ -28,19 +33,19 @@ Diperbarui: 10 Desember 2026, oleh Antigravity (Gemini), sesi bersama Pak Indra.
   - `pnpm build` **HIJAU**: Web PWA S1 (`apps/siswa/dist`, 128,79 KB gzip) dan S2 (`apps/pendamping/dist`, 112,89 KB gzip) terbangun utuh.
   - Catatan lingkungan lokal: `node_modules/` dan `backend/vendor/` sudah dipasang ulang secara lokal (atas izin Pak Indra) dan 6 berkas terlacak yang berstatus iCloud `dataless` dipulihkan dari HEAD git lokal; basis data lokal `sahaja_test` dan peran `sahaja` dibuat pada PostgreSQL 15 lokal.
 - **M0-02 sampai M0-07 (sudah di `main`, PR #4):** monorepo pnpm/Turbo, `packages/tokens`, `packages/ui`, cangkang S1 dan S2, backend Laravel awal, `tools/cek-teks`. Berkas CI `.github/workflows/cek.yml` tetap belum dikomit (menunggu izin `workflow` token `gh`).
-- **Belum diuji:** `pnpm infra:up` dan citra Docker; build APK/AAB aktual lewat `npx @bubblewrap/cli build` (menunggu domain HTTPS aktif di VPS); pemisahan hak pengguna PostgreSQL untuk skema `rahasia`; pembesaran huruf 200%; perangkat Android nyata.
+- **Belum diuji:** build APK/AAB aktual lewat `npx @bubblewrap/cli build` (tinggal dijalankan sekarang karena HTTPS `https://appsahaja.my.id` sudah aktif); pemisahan hak pengguna PostgreSQL untuk skema `rahasia`; pembesaran huruf 200%; perangkat Android nyata; perpanjangan otomatis cron Certbot SSL untuk `appsahaja.my.id`.
 - **Cermin Google Drive:** tidak diubah pada sesi ini (mengikuti keputusan penundaan 12 November 2026).
 
 ## Keadaan repo
 
-- Repo GitHub: `bangjamz/Sahaja_Henky`, cabang utama `main` (`7d7fdee`, PR #4 sudah digabung).
-- Cabang terbuka: `fitur/m0-08-moscow-desain-dan-backend` (perubahan sesi 7 Desember 2026 belum dikomit karena menunggu `pnpm cek` penuh hijau setelah unduhan iCloud selesai).
+- Repo GitHub: `bangjamz/Sahaja_Henky`, cabang utama `main` (PR #4 dan PR #5 sudah digabung).
+- Deployment aktif: VPS Hostinger `193.168.195.87`, folder `/srv/sahaja`, proyek Docker `sahaja-prod`, domain `https://appsahaja.my.id`.
 - Berkas belum terlacak dari sesi sebelumnya (tidak disentuh): `.github/` dan sekitar 145 berkas duplikat berakhiran ` 2.*`.
 
 ## Sedang dikerjakan
 
-- **M0-08, S1/S2/S3 Produksi Awal, dan Dasbor Peneliti ADDIE** | Alat: Antigravity | Cabang: `fitur/m0-08-moscow-desain-dan-backend` | Tanggal: 10 Desember 2026.
-- Status: `pnpm cek`, `pnpm api:tipe`, dan `pnpm build` sudah **HIJAU PENUH**; siap dikomit dan dibuat PR ke `main` atas arahan Pak Indra.
+- **Deployment Produksi Awal SAHAJA** | Alat: Antigravity | Cabang: `main` | Tanggal: 10 Desember 2026.
+- Status: **LIVE** di `https://appsahaja.my.id` (S1), `https://appsahaja.my.id/pendamping/` (S2), dan `https://appsahaja.my.id/situs` (S3). Siap diuji langsung di HP/browser, dilanjutkan penyambungan data lapangan, atau build APK/AAB TWA.
 
 ## Menunggu keputusan
 
@@ -81,3 +86,4 @@ Usulan sebelumnya dari M0 (13 November 2026) yang masih menunggu konfirmasi:
 | 13 Nov 2026 | Claude Code | M0-02 sampai M0-07 di cabang `fitur/m0-fondasi`: monorepo, token, komponen dasar, cangkang S1 dan S2, backend Laravel dengan uji akses, pemeriksa aturan tulis; berkas CI belum dikomit (izin workflow); `pnpm cek` dan `pnpm uji:alur` hijau di Mac, Docker belum diuji |
 | 7 Des 2026 | Antigravity | Cabang `fitur/m0-08-moscow-desain-dan-backend` (belum dikomit): tambah dokumen MoSCoW (`Rencana Apps/14`), pratinjau desain v0.2 S1/S2/S3 dengan duo maskot Saja dan Haja + klaster emosi Apple Watch + menu bar bawah solid (`design-preview/`), Python Statistics Engine dan Ekspor Excel 7-sheet (`services/stats-engine/`), implementasi produksi awal S1 (`Beranda`, `TigaLingkaran`, `KlasterEmosi`, `PetaBelajar`, `Bantuan`) dan S2 (`DasborPeneliti`, `ValidasiDanUsability`, `AnalisisStatistik`, `EksporData`), serta perluasan backend Laravel ADDIE (`migrations`, `SkoringInstrumen`, `StatistikPythonService`, `ProgramPolicy`, `PenelitianController` termasuk buat token validator, `ValidasiAhliController`, `ContohRisetSeeder`, uji Pest). `cek-teks` (71 berkas), `pint`, `php -l`, dan uji Python lulus; `pnpm cek` penuh belum hijau karena ribuan berkas `vendor/` dan `node_modules/` berstatus iCloud `dataless` |
 | 10 Des 2026 | Antigravity | Melengkapi seluruh layar inti produksi S1 (`Aktivasi`, `Instrumen`, `DetailSesi` 6 langkah L17, `Forum`, `Aku`), S2 (`BerandaPendamping`, `SesiDanKelas` + Layar Proyektor, `Moderasi`, `Eskalasi`, `LogbookObservasi`, `KelolaSiswa`), S3 Situs Blade (`beranda`, `keluarga`, `privasi`, `hapus-akun`, `assetlinks.json`), PWA (`manifest.webmanifest` + `sw.js`), konfigurasi paket APK/AAB TWA (`twa-manifest.json`), serta tabel dan API operasional Laravel (`AktivitasSiswaController`, `ModerasiController`, `OperasionalAksesTest`). Pasang ulang lokal `node_modules` dan `vendor`, lalu verifikasi penuh: `pnpm cek` HIJAU (17 frontend, 76 `cek-teks`, Pint, Larastan level 6 nol galat, Pest 50 uji / 147 assertions), `pnpm api:tipe` HIJAU, dan `pnpm build` HIJAU (S1 128,79 KB gzip, S2 112,89 KB gzip) |
+| 10 Des 2026 | Antigravity | Menggabungkan PR #5 ke `main` dan men-deploy SAHAJA ke VPS produksi Hostinger (`193.168.195.87`, `/srv/sahaja`, proyek Docker terisolasi `sahaja-prod`, port loopback `127.0.0.1:8120`) pada domain `https://appsahaja.my.id` (S1 di `/`, S2 di `/pendamping/`, S3 di `/situs`, `/privasi`, `/hapus-akun`, `/keluarga/{token}`, API di `/api`) dengan Nginx vhost terpisah dan SSL Let's Encrypt. Migrasi 10 tabel, Python Statistics Engine (`numpy`, `scipy`, `statsmodels`, `openpyxl`), dan seluruh endpoint HTTPS terverifikasi `HTTP 200`; kontainer aplikasi lain di VPS tidak tersentuh |
