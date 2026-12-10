@@ -48,4 +48,6 @@ export const rute: RouteObject[] = [
   },
 ]
 
-export const router = createBrowserRouter(rute)
+const basis = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
+
+export const router = createBrowserRouter(rute, { basename: basis })

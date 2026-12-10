@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 
 // S3 Situs SAHAJA (Blade ringan tanpa pelacak pihak ketiga).
 Route::get('/', [SitusController::class, 'beranda'])->name('situs.beranda');
+Route::get('/situs', [SitusController::class, 'beranda'])->name('situs.halaman');
 Route::get('/keluarga/{token}', [SitusController::class, 'keluarga'])->name('situs.keluarga');
 Route::get('/privasi', [SitusController::class, 'privasi'])->name('situs.privasi');
 Route::get('/hapus-akun', [SitusController::class, 'hapusAkun'])->name('situs.hapus-akun');
