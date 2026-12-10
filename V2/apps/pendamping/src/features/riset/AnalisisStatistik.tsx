@@ -66,7 +66,7 @@ export function AnalisisStatistik() {
           <h2 className="mb-3 text-heading text-text">Uji Asumsi ANCOVA (Tabel 4.28)</h2>
           <table className="w-full border-collapse text-left text-small">
             <thead>
-              <tr className="bg-bg text-text">
+              <tr className="bg-[#F2F2F2] text-text">
                 <th className="border border-border px-3 py-2">Uji</th>
                 <th className="border border-border px-3 py-2">Pengetahuan (M)</th>
                 <th className="border border-border px-3 py-2">Sikap (Y)</th>
@@ -107,7 +107,7 @@ export function AnalisisStatistik() {
         <h2 className="mb-3 text-heading text-text">Uji Hipotesis H1, H2 (ANCOVA dan Quade) serta H3 (PROCESS Model 4)</h2>
         <table className="w-full border-collapse text-left text-small">
           <thead>
-            <tr className="bg-bg text-text">
+            <tr className="bg-[#F2F2F2] text-text">
               <th className="border border-border px-3 py-2">Hipotesis</th>
               <th className="border border-border px-3 py-2">Hasil Utama [CONTOH]</th>
               <th className="border border-border px-3 py-2">Verifikasi Tambahan</th>

@@ -29,8 +29,8 @@ export function SesiDanKelas() {
         </Tombol>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 desktop:grid-cols-2">
-        <Kartu className="flex flex-col gap-3">
+      <div className="grid grid-cols-1 gap-5 desktop:grid-cols-2">
+        <Kartu className="flex min-w-0 flex-col gap-3">
           <div className="flex items-center justify-between">
             <h2 className="text-heading text-text">Sesi 3: Bagaimana IMS Menular</h2>
             <span className="rounded-pill bg-secondary-soft px-3 py-1 text-label text-secondary">Kode: 4829</span>
@@ -55,7 +55,7 @@ export function SesiDanKelas() {
           </div>
         </Kartu>
 
-        <Kartu className="flex flex-col gap-3">
+        <Kartu className="flex min-w-0 flex-col gap-3">
           <h2 className="text-heading text-text">
             {proyektor ? 'Layar Kelas Proyektor (16:9, Anonim)' : 'Ringkasan Kehadiran Kelasku'}
           </h2>
@@ -71,30 +71,32 @@ export function SesiDanKelas() {
               </p>
             </div>
           ) : (
-            <table className="w-full border-collapse text-left text-small">
-              <thead>
-                <tr className="bg-bg text-text">
-                  <th className="border border-border px-3 py-2">Nama Samaran</th>
-                  <th className="border border-border px-3 py-2">Pretest</th>
-                  <th className="border border-border px-3 py-2">Sesi Tuntas</th>
-                  <th className="border border-border px-3 py-2">Kehadiran</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td className="border border-border px-3 py-2 font-semibold">Bintang27</td>
-                  <td className="border border-border px-3 py-2">Selesai</td>
-                  <td className="border border-border px-3 py-2">2 dari 8</td>
-                  <td className="border border-border px-3 py-2">Aplikasi</td>
-                </tr>
-                <tr>
-                  <td className="border border-border px-3 py-2 font-semibold">PenyuBiru14</td>
-                  <td className="border border-border px-3 py-2">Selesai</td>
-                  <td className="border border-border px-3 py-2">2 dari 8</td>
-                  <td className="border border-border px-3 py-2">Manual (tanpa HP)</td>
-                </tr>
-              </tbody>
-            </table>
+            <div className="w-full overflow-x-auto">
+              <table className="w-full border-collapse text-left text-small">
+                <thead>
+                  <tr className="bg-[#F2F2F2] text-text">
+                    <th className="border border-border px-3 py-2.5 whitespace-nowrap">Nama Samaran</th>
+                    <th className="border border-border px-3 py-2.5 whitespace-nowrap">Pretest</th>
+                    <th className="border border-border px-3 py-2.5 whitespace-nowrap">Sesi Tuntas</th>
+                    <th className="border border-border px-3 py-2.5 whitespace-nowrap">Kehadiran</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="border border-border px-3 py-2.5 font-semibold">Bintang27</td>
+                    <td className="border border-border px-3 py-2.5">Selesai</td>
+                    <td className="border border-border px-3 py-2.5">2 dari 8</td>
+                    <td className="border border-border px-3 py-2.5">Aplikasi</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-border px-3 py-2.5 font-semibold">PenyuBiru14</td>
+                    <td className="border border-border px-3 py-2.5">Selesai</td>
+                    <td className="border border-border px-3 py-2.5">2 dari 8</td>
+                    <td className="border border-border px-3 py-2.5">Manual (tanpa HP)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           )}
         </Kartu>
       </div>

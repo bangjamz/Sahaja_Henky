@@ -118,7 +118,7 @@ export function KelolaSiswa() {
         </Kartu>
       )}
 
-      <Kartu className="overflow-x-auto">
+      <Kartu className="min-w-0 overflow-x-auto">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-subtitle text-text">Persetujuan Orang Tua (L02) Tercatat ({daftar.length})</h2>
           {token && (
@@ -129,7 +129,7 @@ export function KelolaSiswa() {
         </div>
         <table className="w-full border-collapse text-left text-small">
           <thead>
-            <tr className="bg-bg text-text">
+            <tr className="bg-[#F2F2F2] text-text">
               <th className="border border-border px-3 py-2">Kode / Bukti L02</th>
               <th className="border border-border px-3 py-2">Siswa dan Sekolah</th>
               <th className="border border-border px-3 py-2">Orang Tua dan Email</th>

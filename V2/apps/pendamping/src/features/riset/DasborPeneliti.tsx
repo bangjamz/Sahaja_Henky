@@ -50,8 +50,8 @@ export function DasborPeneliti() {
         </Kartu>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 desktop:grid-cols-2">
-        <Kartu className="flex flex-col gap-3">
+      <div className="grid grid-cols-1 gap-5 desktop:grid-cols-2">
+        <Kartu className="flex min-w-0 flex-col gap-3">
           <h2 className="text-heading text-text">{t('riset.funnel_judul')}</h2>
           <div className="flex flex-col gap-2.5">
             {FUNNEL.map((f) => (
@@ -68,32 +68,34 @@ export function DasborPeneliti() {
           </div>
         </Kartu>
 
-        <Kartu className="flex flex-col gap-3 overflow-x-auto">
+        <Kartu className="flex min-w-0 flex-col gap-3">
           <h2 className="text-heading text-text">{t('riset.sekolah_judul')}</h2>
-          <table className="w-full border-collapse text-left text-small">
-            <thead>
-              <tr className="bg-bg text-text">
-                <th className="border border-border px-3 py-2">Kode</th>
-                <th className="border border-border px-3 py-2">Kelompok</th>
-                <th className="border border-border px-3 py-2">Pretest</th>
-                <th className="border border-border px-3 py-2">Sesi 6+</th>
-                <th className="border border-border px-3 py-2">Posttest</th>
-                <th className="border border-border px-3 py-2">SUS</th>
-              </tr>
-            </thead>
-            <tbody>
-              {SEKOLAH.map((s) => (
-                <tr key={s.kode}>
-                  <td className="border border-border px-3 py-2 font-semibold">{s.kode}</td>
-                  <td className="border border-border px-3 py-2">{s.kelompok}</td>
-                  <td className="border border-border px-3 py-2">{s.pre}</td>
-                  <td className="border border-border px-3 py-2">{s.sesi}</td>
-                  <td className="border border-border px-3 py-2">{s.post}</td>
-                  <td className="border border-border px-3 py-2">{s.sus}</td>
+          <div className="w-full overflow-x-auto">
+            <table className="w-full border-collapse text-left text-small">
+              <thead>
+                <tr className="bg-[#F2F2F2] text-text">
+                  <th className="border border-border px-3 py-2.5 whitespace-nowrap">Kode</th>
+                  <th className="border border-border px-3 py-2.5 whitespace-nowrap">Kelompok</th>
+                  <th className="border border-border px-3 py-2.5 whitespace-nowrap">Pretest</th>
+                  <th className="border border-border px-3 py-2.5 whitespace-nowrap">Sesi 6+</th>
+                  <th className="border border-border px-3 py-2.5 whitespace-nowrap">Posttest</th>
+                  <th className="border border-border px-3 py-2.5 whitespace-nowrap">SUS</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {SEKOLAH.map((s) => (
+                  <tr key={s.kode}>
+                    <td className="border border-border px-3 py-2.5 font-semibold whitespace-nowrap">{s.kode}</td>
+                    <td className="border border-border px-3 py-2.5 whitespace-nowrap">{s.kelompok}</td>
+                    <td className="border border-border px-3 py-2.5 whitespace-nowrap">{s.pre}</td>
+                    <td className="border border-border px-3 py-2.5 whitespace-nowrap">{s.sesi}</td>
+                    <td className="border border-border px-3 py-2.5 whitespace-nowrap">{s.post}</td>
+                    <td className="border border-border px-3 py-2.5 whitespace-nowrap">{s.sus}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </Kartu>
       </div>
     </div>

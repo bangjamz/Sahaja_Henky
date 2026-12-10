@@ -42,6 +42,8 @@ export interface CangkangProps {
   aksiAtas?: ReactNode
   /** Panel kanan di 1280 px ke atas. Di bawahnya, aplikasi menampilkan isinya sebagai kartu di kolom isi. */
   panelKonteks?: ReactNode
+  /** Lebar area isi utama: 'ringkas' untuk layar baca/ponsel S1, 'penuh' untuk workspace dasbor S2. */
+  lebar?: 'ringkas' | 'penuh'
   /** Kunci penyimpanan pilihan ciut sidebar. */
   kunciSimpan: string
   children: ReactNode
@@ -85,6 +87,7 @@ export function Cangkang({
   label,
   aksiAtas,
   panelKonteks,
+  lebar = 'ringkas',
   kunciSimpan,
   children,
 }: CangkangProps) {
@@ -196,7 +199,12 @@ export function Cangkang({
           <main
             id="isi"
             tabIndex={-1}
-            className="mx-auto w-full max-w-content min-w-0 flex-1 px-screen pt-6 pb-28 tablet:pb-10"
+            className={cx(
+              'w-full min-w-0 flex-1 pt-6 pb-28 tablet:pb-10',
+              lebar === 'penuh'
+                ? 'mx-auto max-w-[1440px] px-4 tablet:px-6 desktop:px-8'
+                : 'mx-auto max-w-content px-screen',
+            )}
           >
             {children}
           </main>

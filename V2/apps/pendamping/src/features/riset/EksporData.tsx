@@ -51,7 +51,7 @@ export function EksporData() {
         <h2 className="mb-3 text-heading text-text">Struktur 7 Sheet Workbook Excel</h2>
         <table className="w-full border-collapse text-left text-small">
           <thead>
-            <tr className="bg-bg text-text">
+            <tr className="bg-[#F2F2F2] text-text">
               <th className="border border-border px-3 py-2">Sheet</th>
               <th className="border border-border px-3 py-2">Isi Sesuai Codebook</th>
             </tr>

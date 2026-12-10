@@ -176,11 +176,11 @@ export function KelolaPengguna() {
         </form>
       </Kartu>
 
-      <Kartu className="overflow-x-auto">
+      <Kartu className="min-w-0 overflow-x-auto">
         <h2 className="mb-3 text-subtitle text-text">Daftar Staf Terdaftar ({daftar.length})</h2>
         <table className="w-full border-collapse text-left text-small">
           <thead>
-            <tr className="bg-bg text-text">
+            <tr className="bg-[#F2F2F2] text-text">
               <th className="border border-border px-3 py-2">Nama</th>
               <th className="border border-border px-3 py-2">Email</th>
               <th className="border border-border px-3 py-2">Peran Aktif</th>

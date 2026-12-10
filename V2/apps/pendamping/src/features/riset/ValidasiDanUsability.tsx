@@ -51,7 +51,7 @@ export function ValidasiDanUsability() {
         <h2 className="mb-3 text-heading text-text">Daftar Undangan Token Validator (Tabel 4.12 sampai 4.15)</h2>
         <table className="w-full border-collapse text-left text-small">
           <thead>
-            <tr className="bg-bg text-text">
+            <tr className="bg-[#F2F2F2] text-text">
               <th className="border border-border px-3 py-2">Kode</th>
               <th className="border border-border px-3 py-2">Instrumen</th>
               <th className="border border-border px-3 py-2">Bidang</th>

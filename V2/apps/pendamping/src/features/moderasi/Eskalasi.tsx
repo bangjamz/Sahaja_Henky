@@ -17,7 +17,7 @@ export function Eskalasi() {
       <Kartu className="overflow-x-auto">
         <table className="w-full border-collapse text-left text-small">
           <thead>
-            <tr className="bg-bg text-text">
+            <tr className="bg-[#F2F2F2] text-text">
               <th className="border border-border px-3 py-2">Tingkat</th>
               <th className="border border-border px-3 py-2">Nama Samaran</th>
               <th className="border border-border px-3 py-2">Sumber</th>
