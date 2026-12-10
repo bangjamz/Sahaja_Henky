@@ -3,22 +3,23 @@
 // Ubah nilai di sini, lalu jalankan `pnpm --filter @sahaja/tokens css`.
 
 export const colors = {
-  primary: '#0E9594',
-  'primary-strong': '#006766',
-  'primary-soft': '#E3F4F4',
-  secondary: '#2D6CDF',
-  'secondary-soft': '#E7EFFC',
-  accent: '#F5B841',
-  success: '#2FBF71',
+  // Identitas warna Biru Pelajar SMP (SMP Blue Youth) - berbeda total dari tema hijau.
+  primary: '#3B82F6',
+  'primary-strong': '#1D4ED8',
+  'primary-soft': '#DBEAFE',
+  secondary: '#0284C7',
+  'secondary-soft': '#E0F2FE',
+  accent: '#F59E0B',
+  success: '#10B981',
   'success-strong': '#1B7F4B',
-  caution: '#E8871E',
-  'caution-soft': '#FCEFDD',
+  caution: '#D97706',
+  'caution-soft': '#FEF3C7',
   danger: '#C2410C',
-  bg: '#F7F9FB',
+  bg: '#F4F7FC',
   surface: '#FFFFFF',
-  border: '#E3E8EE',
-  text: '#1F2933',
-  'text-muted': '#5B6770',
+  border: '#DCE5F2',
+  text: '#0F172A',
+  'text-muted': '#475569',
   'on-primary': '#FFFFFF',
 } as const
 

@@ -7,16 +7,16 @@
   <meta name="description" content="Aplikasi belajar kesehatan remaja yang seru, aman, dan ramah untuk siswa SMP bersama maskot Saja dan Haja." />
   <style>
     :root {
-      --bg: #f4faf9;
+      --bg: #f4f7fc;
       --surface: #ffffff;
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --primary-soft: #e6f6f4;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #dbeafe;
       --accent: #d97706;
       --accent-soft: #fef3c7;
       --text: #0f172a;
       --muted: #475569;
-      --border: #dbe7e5;
+      --border: #dce5f2;
       --radius: 18px;
     }
     * { box-sizing: border-box; }
@@ -58,7 +58,7 @@
       width: 34px;
       height: 34px;
       border-radius: 11px;
-      background: linear-gradient(135deg, #0f766e, #14b8a6);
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -136,10 +136,10 @@
       position: relative;
       border-radius: 24px;
       overflow: hidden;
-      background: linear-gradient(180deg, #ccfbf1 0%, #f0fdfa 100%);
+      background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 100%);
       border: 1px solid var(--border);
       padding: 20px;
-      box-shadow: 0 12px 30px rgba(15, 118, 110, 0.09);
+      box-shadow: 0 12px 30px rgba(29, 78, 216, 0.10);
     }
     .stage-bg {
       width: 100%;

@@ -219,25 +219,29 @@ export function Cangkang({
         </div>
       </div>
 
-      {/* Bilah bawah: di bawah 600 px */}
+      {/* Bilah bawah: di bawah 600 px - Biru SMP solid (terang) dan Midnight Neon (mode malam) */}
       <nav
         aria-label={label.navUtama}
         data-nav="bawah"
-        className="fixed inset-x-0 bottom-0 z-20 flex border-t border-border bg-surface pb-[env(safe-area-inset-bottom)] tablet:hidden"
+        className="sahaja-nav-bawah fixed inset-x-0 bottom-0 z-20 flex pb-[env(safe-area-inset-bottom)] tablet:hidden"
       >
         {navUtama.map((item) => {
           const Ikon = item.ikon
+          const sedangAktif = aktif(item.ke, jalurAktif)
           return (
             <Tautan
               key={item.ke}
               href={item.ke}
-              aria-current={aktif(item.ke, jalurAktif) ? 'page' : undefined}
-              className={cx(kelasItem(item.ke), 'min-h-16 flex-1 flex-col justify-center gap-1')}
+              aria-current={sedangAktif ? 'page' : undefined}
+              className={cx(
+                'sahaja-nav-bawah-item flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-label transition duration-(--sj-motion-fast) ease-standard',
+                sedangAktif && 'sahaja-nav-bawah-aktif',
+              )}
             >
               <span className="relative">
                 <Ikon aria-hidden className="size-6" />
                 {item.jumlah ? (
-                  <span className="absolute -top-2 -right-3 rounded-pill bg-primary-strong px-1 text-label text-on-primary">
+                  <span className="absolute -top-2 -right-3 rounded-pill bg-accent px-1.5 text-label text-text">
                     {item.jumlah}
                   </span>
                 ) : null}

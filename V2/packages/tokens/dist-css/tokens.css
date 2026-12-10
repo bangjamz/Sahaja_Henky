@@ -1,21 +1,21 @@
 /* Dibuat otomatis dari packages/tokens/src/index.ts. Jangan diubah langsung. */
 :root {
-  --sj-color-primary: #0E9594;
-  --sj-color-primary-strong: #006766;
-  --sj-color-primary-soft: #E3F4F4;
-  --sj-color-secondary: #2D6CDF;
-  --sj-color-secondary-soft: #E7EFFC;
-  --sj-color-accent: #F5B841;
-  --sj-color-success: #2FBF71;
+  --sj-color-primary: #3B82F6;
+  --sj-color-primary-strong: #1D4ED8;
+  --sj-color-primary-soft: #DBEAFE;
+  --sj-color-secondary: #0284C7;
+  --sj-color-secondary-soft: #E0F2FE;
+  --sj-color-accent: #F59E0B;
+  --sj-color-success: #10B981;
   --sj-color-success-strong: #1B7F4B;
-  --sj-color-caution: #E8871E;
-  --sj-color-caution-soft: #FCEFDD;
+  --sj-color-caution: #D97706;
+  --sj-color-caution-soft: #FEF3C7;
   --sj-color-danger: #C2410C;
-  --sj-color-bg: #F7F9FB;
+  --sj-color-bg: #F4F7FC;
   --sj-color-surface: #FFFFFF;
-  --sj-color-border: #E3E8EE;
-  --sj-color-text: #1F2933;
-  --sj-color-text-muted: #5B6770;
+  --sj-color-border: #DCE5F2;
+  --sj-color-text: #0F172A;
+  --sj-color-text-muted: #475569;
   --sj-color-on-primary: #FFFFFF;
   --sj-text-display: 1.75rem;
   --sj-text-display-lh: 2.125rem;
