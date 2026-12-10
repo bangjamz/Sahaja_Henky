@@ -4,6 +4,54 @@
  */
 
 export interface paths {
+    "/siswa/perasaan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["siswa.perasaan"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/siswa/bantuan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["siswa.bantuan"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/siswa/forum": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["siswa.forum"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/kelas/{kelas}": {
         parameters: {
             query?: never;
@@ -15,6 +63,106 @@ export interface paths {
         get: operations["kelas.show"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/moderasi/{kelas}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["moderasi.kelas"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/moderasi/post/{post}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["moderasi.post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/penelitian/{program}/ringkasan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Ringkasan Dasbor Peneliti: alur partisipan, kelengkapan instrumen, validasi ahli, dan usability */
+        get: operations["penelitian.ringkasan"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/penelitian/{program}/statistik": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Menjalankan mesin analisis statistik Python (ANCOVA, Quade ANCOVA, PROCESS Model 4, KR-20, CVI, SUS) */
+        get: operations["penelitian.statistik"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/penelitian/{program}/ekspor/excel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mengekspor dataset penelitian anonim (tanpa identitas asli) dalam format Excel (.xlsx) 7 sheet */
+        get: operations["penelitian.ekspor.excel"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/penelitian/{program}/validasi-ahli": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Membuat undangan validasi ahli (L07, L08, L09 CVI) dengan token acak yang hanya tampil sekali */
+        post: operations["penelitian.validasi-ahli.store"];
         delete?: never;
         options?: never;
         head?: never;
@@ -38,10 +186,34 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/validasi-ahli/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["validasi-ahli.show"];
+        put?: never;
+        post: operations["validasi-ahli.submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** BuatUndanganValidasiRequest */
+        BuatUndanganValidasiRequest: {
+            validator_code: string;
+            /** @enum {string} */
+            instrument_code: "L07" | "L08" | "L09";
+            expertise: string;
+            max_scale?: number;
+        };
         /** KelasResource */
         KelasResource: {
             id: number;
@@ -58,6 +230,11 @@ export interface components {
                 posttest_week: number;
             };
             student_count: number;
+        };
+        /** SimpanValidasiAhliRequest */
+        SimpanValidasiAhliRequest: {
+            scores: number[];
+            notes?: string | null;
         };
         /** SiswaSayaResource */
         SiswaSayaResource: {
@@ -84,6 +261,22 @@ export interface components {
                 "application/json": {
                     /** @description Error overview. */
                     message: string;
+                };
+            };
+        };
+        /** @description Validation error */
+        ValidationException: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": {
+                    /** @description Errors overview. */
+                    message: string;
+                    /** @description A detailed description of each field that failed validation. */
+                    errors: {
+                        [key: string]: string[];
+                    };
                 };
             };
         };
@@ -119,6 +312,100 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    "siswa.perasaan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    level: number;
+                    tags?: string[] | null;
+                    note?: string | null;
+                    client_id: string;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: number;
+                            level: number;
+                            client_id: string;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "siswa.bantuan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: number;
+                            status: string;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "siswa.forum": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    body: string;
+                    client_id: string;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: number;
+                            status: string;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
     "kelas.show": {
         parameters: {
             query?: never;
@@ -147,6 +434,228 @@ export interface operations {
             404: components["responses"]["ModelNotFoundException"];
         };
     };
+    "moderasi.kelas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The kelas ID */
+                kelas: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: number;
+                            pseudonym: string | null;
+                            body: string;
+                            status: string;
+                            created_at: string | null;
+                        }[];
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "moderasi.post": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The post ID */
+                post: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    decision: "approved" | "rejected" | "escalated";
+                    reason?: string | null;
+                };
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: number;
+                            status: string;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
+    "penelitian.ringkasan": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The program ID */
+                program: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            program: {
+                                id: string;
+                                code: string;
+                                title: string;
+                            };
+                            alur_partisipan: {
+                                terdaftar: number;
+                                persetujuan_orang_tua: number;
+                                assent_siswa: number;
+                                pretest: number;
+                                posttest: number;
+                            };
+                            usability: {
+                                jumlah_sus: number;
+                                rerata_sus: number | null;
+                            };
+                            validasi_ahli: {
+                                total_undangan: number;
+                                sudah_mengisi: number;
+                                rincian: {
+                                    validator_code: string;
+                                    instrument_code: string;
+                                    expertise: string;
+                                    status: string;
+                                    submitted_at: string | null;
+                                }[];
+                            };
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "penelitian.statistik": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The program ID */
+                program: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            [key: string]: unknown;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "penelitian.ekspor.excel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The program ID */
+                program: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    /** @example attachment; filename=.xlsx */
+                    "Content-Disposition": string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": string;
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+        };
+    };
+    "penelitian.validasi-ahli.store": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The program ID */
+                program: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BuatUndanganValidasiRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            id: number;
+                            validator_code: string;
+                            instrument_code: string;
+                            expertise: string;
+                            status: string;
+                            token: string;
+                        };
+                    };
+                };
+            };
+            401: components["responses"]["AuthenticationException"];
+            403: components["responses"]["AuthorizationException"];
+            404: components["responses"]["ModelNotFoundException"];
+            422: components["responses"]["ValidationException"];
+        };
+    };
     "siswa.saya": {
         parameters: {
             query?: never;
@@ -168,6 +677,80 @@ export interface operations {
                 };
             };
             401: components["responses"]["AuthenticationException"];
+        };
+    };
+    "validasi-ahli.show": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            validator_code: string;
+                            instrument_code: string;
+                            expertise: string;
+                            max_scale: number;
+                            status: string;
+                            submitted_at: string | null;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    "validasi-ahli.submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SimpanValidasiAhliRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            validator_code: string;
+                            instrument_code: string;
+                            status: string;
+                            submitted_at: string | null;
+                        };
+                    };
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        message: "Lembar validasi ini sudah pernah dikirim dan terkunci.";
+                    };
+                };
+            };
+            422: components["responses"]["ValidationException"];
         };
     };
 }

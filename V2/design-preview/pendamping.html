@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAHAJA S2: Pendamping dan Dasbor Peneliti ADDIE [CONTOH]</title>
+  <style>
+    :root {
+      --primary: #0E9594;
+      --primary-strong: #006766;
+      --primary-soft: #E3F4F4;
+      --secondary: #2D6CDF;
+      --secondary-strong: #1E4EAD;
+      --secondary-soft: #E7EFFC;
+      --accent: #F5B841;
+      --accent-soft: #FEF6E0;
+      --success: #2FBF71;
+      --success-strong: #1B7F4B;
+      --caution: #E8871E;
+      --caution-soft: #FCEFDD;
+      --danger: #C2410C;
+      --bg: #F7F9FB;
+      --surface: #FFFFFF;
+      --border: #E3E8EE;
+      --text: #1F2933;
+      --muted: #5B6770;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+    }
+    .app { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+    .sidebar {
+      background: var(--surface); border-right: 2px solid var(--border);
+      padding: 20px 14px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px 14px; }
+    .brand strong { font-size: 16px; color: var(--secondary-strong); display: block; }
+    .brand span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .group-label {
+      font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: var(--muted);
+      padding: 12px 10px 4px; text-transform: uppercase;
+    }
+    .nav-btn {
+      width: 100%; text-align: left; padding: 10px 12px; border-radius: 12px;
+      border: 1.5px solid transparent; background: transparent; color: var(--text);
+      font-size: 13.5px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    }
+    .nav-btn:hover { background: var(--bg); }
+    .nav-btn.active { background: var(--secondary-soft); color: var(--secondary-strong); border-color: #C5DAFA; font-weight: 700; }
+    .count-pill {
+      background: var(--caution-soft); color: #8A4A00; font-size: 11px; font-weight: 800;
+      padding: 2px 8px; border-radius: 999px;
+    }
+    .main { display: flex; flex-direction: column; min-width: 0; }
+    .topbar {
+      background: var(--surface); border-bottom: 2px solid var(--border);
+      padding: 14px 26px; display: flex; flex-wrap: wrap; gap: 12px;
+      justify-content: space-between; align-items: center;
+    }
+    .content { padding: 24px 26px 48px; max-width: 1200px; width: 100%; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .kpi {
+      background: var(--surface); border: 2px solid var(--border); border-radius: 16px; padding: 16px;
+    }
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); }
+    .kpi-val { font-size: 26px; font-weight: 800; color: var(--text); margin: 4px 0; }
+    .kpi-sub { font-size: 12px; color: var(--primary-strong); font-weight: 600; }
+    .card {
+      background: var(--surface); border: 2px solid var(--border); border-radius: 18px;
+      padding: 20px; margin-bottom: 18px;
+    }
+    .card h2 { margin: 0 0 6px; font-size: 18px; }
+    .card h3 { margin: 0 0 8px; font-size: 15.5px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; }
+    th { background: #F2F2F2; font-weight: 700; color: var(--text); }
+    .tag {
+      display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700;
+    }
+    .tag-blue { background: var(--secondary-soft); color: var(--secondary-strong); }
+    .tag-teal { background: var(--primary-soft); color: var(--primary-strong); }
+    .tag-mint { background: #ECFDF3; color: var(--success-strong); }
+    .tag-caution { background: var(--caution-soft); color: #8A4A00; }
+    .tag-danger { background: #FEECE7; color: var(--danger); }
+    .btn {
+      min-height: 42px; padding: 9px 16px; border-radius: 12px; border: none;
+      font-weight: 700; font-size: 13.5px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      text-decoration: none;
+    }
+    .btn-blue { background: var(--secondary); color: #FFFFFF; }
+    .btn-teal { background: var(--primary-strong); color: #FFFFFF; }
+    .btn-outline { background: #FFFFFF; color: var(--text); border: 2px solid var(--border); }
+    .funnel-row {
+      display: grid; grid-template-columns: 180px 1fr 70px; gap: 12px; align-items: center; margin-bottom: 8px; font-size: 13px;
+    }
+    .bar-track { height: 14px; background: var(--bg); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .bar-fill { height: 100%; background: var(--secondary); border-radius: 999px; }
+    .mediation-box {
+      background: var(--bg); border: 2px solid var(--border); border-radius: 16px; padding: 18px;
+      display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 10px; align-items: center; text-align: center;
+    }
+    .node-box {
+      background: var(--surface); border: 2px solid var(--secondary); border-radius: 14px; padding: 12px;
+      font-weight: 700; font-size: 13px;
+    }
+    .projector {
+      background: #FFFFFF; border: 3px solid var(--secondary); border-radius: 18px; padding: 24px;
+    }
+    @media (max-width: 900px) {
+      .app { grid-template-columns: 1fr; }
+      .sidebar { border-right: none; border-bottom: 2px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div id="s2-logo"></div>
+        <div>
+          <strong>SAHAJA Pendamping</strong>
+          <span>Workspace Cobalt-Slate</span>
+        </div>
+      </div>
+
+      <div class="group-label">Penelitian (dr. Henky)</div>
+      <button class="nav-btn active" id="nav-dasbor" onclick="goTab('dasbor')">Dasbor dan Alur TREND</button>
+      <button class="nav-btn" id="nav-validasi" onclick="goTab('validasi')">Validasi CVI dan SUS</button>
+      <button class="nav-btn" id="nav-statistik" onclick="goTab('statistik')">Analisis Statistik Bab IV</button>
+      <button class="nav-btn" id="nav-ekspor" onclick="goTab('ekspor')">Ekspor Excel dan CSV</button>
+
+      <div class="group-label">Pendampingan Sekolah</div>
+      <button class="nav-btn" id="nav-kelas" onclick="goTab('kelas')">Mode Kelas dan Proyektor</button>
+      <button class="nav-btn" id="nav-moderasi" onclick="goTab('moderasi')">Moderasi dan Eskalasi <span class="count-pill">2</span></button>
+
+      <div style="margin-top:auto;padding-top:16px;">
+        <a class="btn btn-outline" style="width:100%;justify-content:center;" href="./index.html">Kembali ke Galeri</a>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div>
+          <span class="tag tag-blue">Program: ims-smp (Eks-Karesidenan Pati)</span>
+          <span class="tag tag-caution">Data Sintetis [CONTOH]</span>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span style="font-size:13px;color:var(--muted);">Peran aktif: <strong>Peneliti (dr. Henky)</strong></span>
+          <a class="btn btn-outline" style="min-height:36px;font-size:12.5px;" href="./validasi.html">Buka Portal Validator</a>
+        </div>
+      </header>
+
+      <main class="content" id="tab-root"></main>
+    </div>
+  </div>
+
+  <script src="./shared-assets.js"></script>
+  <script>
+    document.getElementById('s2-logo').innerHTML = window.SAHAJA_ASSETS.logoSemanggi(38);
+    let TAB = 'dasbor';
+    let MOD_STATUS = { p1: 'pending', p2: 'pending' };
+    let CLASS_STAGE = 2;
+
+    function goTab(tab) {
+      TAB = tab;
+      document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
+      const btn = document.getElementById('nav-' + tab);
+      if (btn) btn.classList.add('active');
+      render();
+      if (tab === 'statistik') drawChart();
+    }
+
+    function renderDasbor() {
+      return `
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">Total Partisipan (ITT)</div><div class="kpi-val">158</div><div class="kpi-sub">79 Eksperimen · 79 Kontrol [CONTOH]</div></div>
+          <div class="kpi"><div class="kpi-label">Lengkap Pre dan Post</div><div class="kpi-val">152</div><div class="kpi-sub">96,2% retensi (target 95%+)</div></div>
+          <div class="kpi"><div class="kpi-label">Per-Protocol (6+ Sesi)</div><div class="kpi-val">146</div><div class="kpi-sub">92,4% memenuhi dosis minimal</div></div>
+          <div class="kpi"><div class="kpi-label">Rerata Skor SUS (L11)</div><div class="kpi-val">82,5</div><div class="kpi-sub">Kategori Sangat Baik (target > 68)</div></div>
+        </div>
+
+        <div class="grid-2">
+          <section class="card">
+            <h2>Alur Partisipan TREND / CONSORT (Gambar 4.9)</h2>
+            <p style="margin:0 0 14px;font-size:13px;color:var(--muted);">Pelacakan otomatis dari penyaringan hingga analisis akhir, tanpa menampilkan nama asli siswa.</p>
+            ${[
+              ['Disaring dan Consent (L02)', 166, 100],
+              ['Assent dan Aktivasi (L03)', 158, 95],
+              ['Pretest Lengkap (ITT)', 158, 95],
+              ['Posttest Lengkap', 152, 91],
+              ['Per-Protocol (>= 6 Sesi)', 146, 88],
+            ].map(([lbl, val, pct]) => `
+              <div class="funnel-row">
+                <strong>${lbl}</strong>
+                <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+                <strong style="text-align:right;">${val}</strong>
+              </div>
+            `).join('')}
+          </section>
+
+          <section class="card">
+            <h2>Kelengkapan Data per Sekolah (Tabel 4.22)</h2>
+            <table>
+              <thead>
+                <tr><th>Kode</th><th>Kelompok</th><th>Pretest</th><th>Sesi 6+</th><th>Posttest</th><th>SUS</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>E1</strong></td><td><span class="tag tag-teal">Eksperimen</span></td><td>40/40</td><td>38/40</td><td>39/40</td><td>39/40</td></tr>
+                <tr><td><strong>E2</strong></td><td><span class="tag tag-teal">Eksperimen</span></td><td>39/39</td><td>36/39</td><td>37/39</td><td>37/39</td></tr>
+                <tr><td><strong>K1</strong></td><td><span class="tag tag-blue">Kontrol</span></td><td>40/40</td><td>Waitlist</td><td>38/40</td><td>Tidak wajib</td></tr>
+                <tr><td><strong>K2</strong></td><td><span class="tag tag-blue">Kontrol</span></td><td>39/39</td><td>Waitlist</td><td>38/39</td><td>Tidak wajib</td></tr>
+              </tbody>
+            </table>
+          </section>
+        </div>`;
+    }
+
+    function renderValidasi() {
+      return `
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label">Ahli Materi (L07)</div><div class="kpi-val">91,7%</div><div class="kpi-sub">Sangat Layak (3 validator)</div></div>
+          <div class="kpi"><div class="kpi-label">Ahli Media (L08)</div><div class="kpi-val">94,2%</div><div class="kpi-sub">Sangat Layak (2 validator)</div></div>
+          <div class="kpi"><div class="kpi-label">Validasi Isi (L09 CVI)</div><div class="kpi-val">0,96</div><div class="kpi-sub">S-CVI/Ave memenuhi >= 0,90</div></div>
+          <div class="kpi"><div class="kpi-label">Reliabilitas Pilot (L05)</div><div class="kpi-val">0,84 / 0,87</div><div class="kpi-sub">KR-20 STD-KQ / Cronbach Sikap</div></div>
+        </div>
+
+        <section class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <h2>Portal Validasi Ahli via Token (L07, L08, L09 CVI)</h2>
+              <p style="margin:0;font-size:13px;color:var(--muted);">Validator mengisi langsung lewat tautan token tanpa membuat akun. Hasil langsung terhitung ke Tabel 4.12 sampai 4.16.</p>
+            </div>
+            <button class="btn btn-blue" onclick="alert('[CONTOH] Tautan token baru berhasil dibuat: /validasi-ahli/tkn-2026-xyz')">Buat Tautan Token Validator</button>
+          </div>
+          <table>
+            <thead>
+              <tr><th>Kode Validator</th><th>Instrumen</th><th>Bidang</th><th>Status</th><th>Skor / I-CVI</th><th>Catatan Revisi [CONTOH]</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>V-M1</strong></td><td>L07 Materi</td><td>Kesehatan Reproduksi</td><td><span class="tag tag-mint">Terkirim</span></td><td>92%</td><td>Sederhanakan penjelasan istilah medis di Sesi 2</td></tr>
+              <tr><td><strong>V-D1</strong></td><td>L08 Media</td><td>Teknologi Pendidikan</td><td><span class="tag tag-mint">Terkirim</span></td><td>95%</td><td>Format Story Cards cocok untuk siswa SMP</td></tr>
+              <tr><td><strong>V-I1</strong></td><td>L09 CVI</td><td>Metodologi Riset</td><td><span class="tag tag-mint">Terkirim</span></td><td>I-CVI 0,96</td><td>Tinjau ulang butir 6 dan 13 sesuai D5</td></tr>
+              <tr><td><strong>V-I2</strong></td><td>L09 CVI</td><td>Promosi Kesehatan</td><td><span class="tag tag-caution">Menunggu</span></td><td>Belum diisi</td><td>Tautan token aktif 14 hari</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <h2>Rekap Kuesioner Evaluasi Lapangan (L10, L11 SUS, L12, L13, L14)</h2>
+          <table>
+            <thead>
+              <tr><th>Instrumen</th><th>Responden / Sesi</th><th>Rerata / Skor [CONTOH]</th><th>Status Ambang</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>L10 Keterbacaan Uji Coba</strong></td><td>30 siswa uji coba</td><td>89,4% (Sangat Mudah Dipahami)</td><td><span class="tag tag-mint">Memenuhi</span></td></tr>
+              <tr><td><strong>L11 System Usability Scale (SUS)</strong></td><td>76 siswa eksperimen</td><td>82,5 (SD 6,4 · Sangat Baik / A)</td><td><span class="tag tag-mint">Di atas 68</span></td></tr>
+              <tr><td><strong>L12 Angket Respon Siswa (16 butir)</strong></td><td>76 siswa eksperimen</td><td>4,42 dari 5,00 (Sangat Positif)</td><td><span class="tag tag-mint">Memenuhi</span></td></tr>
+              <tr><td><strong>L13 Observasi Keterlaksanaan</strong></td><td>16 pertemuan (E1 dan E2)</td><td>Fidelity 93,8%</td><td><span class="tag tag-mint">Sesuai Protokol</span></td></tr>
+              <tr><td><strong>L14 Logbook Fasilitator</strong></td><td>16 catatan mingguan</td><td>100% terisi tepat waktu</td><td><span class="tag tag-mint">Lengkap</span></td></tr>
+            </tbody>
+          </table>
+        </section>`;
+    }
+
+    function renderStatistik() {
+      return `
+        <section class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <span class="tag tag-teal">Mesin Statistik Python (SciPy dan Statsmodels)</span>
+              <h2 style="margin-top:6px;">Analisis Statistik Khusus Disertasi dr. Henky [CONTOH]</h2>
+              <p style="margin:0;font-size:13px;color:var(--muted);">Menjalankan uji asumsi otomatis, ANCOVA dan Quade ANCOVA (H1 dan H2), serta Hayes PROCESS Model 4 Bootstrap 5.000 (H3).</p>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-outline" onclick="downloadChart()">Unduh Grafik PNG (Bab IV)</button>
+              <button class="btn btn-blue" onclick="goTab('ekspor')">Ekspor Excel 7-Sheet</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="grid-2">
+          <section class="card">
+            <h3>1. Uji Asumsi ANCOVA (Tabel 4.28)</h3>
+            <table>
+              <thead><tr><th>Uji Asumsi</th><th>Pengetahuan (M)</th><th>Sikap (Y)</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Shapiro-Wilk Residual</td><td>W = 0,984 (p = 0,142)</td><td>W = 0,981 (p = 0,094)</td><td><span class="tag tag-mint">Normal</span></td></tr>
+                <tr><td>Levene Homogenitas</td><td>F = 1,12 (p = 0,291)</td><td>F = 0,88 (p = 0,349)</td><td><span class="tag tag-mint">Homogen</span></td></tr>
+                <tr><td>Homogeneity of Slopes</td><td>F = 0,74 (p = 0,391)</td><td>F = 0,63 (p = 0,428)</td><td><span class="tag tag-mint">Sejajar</span></td></tr>
+              </tbody>
+            </table>
+            <p style="margin:10px 0 0;font-size:13px;">Rekomendasi mesin: <strong>ANCOVA Parametrik</strong> (Quade ANCOVA tetap disediakan sebagai verifikasi non-parametrik).</p>
+          </section>
+
+          <section class="card">
+            <h3>2. Grafik Perubahan Pretest ke Posttest (Gambar 4.10)</h3>
+            <canvas id="prepost-chart" width="480" height="210" style="width:100%;height:auto;border:1px solid var(--border);border-radius:12px;background:#FFFFFF;"></canvas>
+          </section>
+        </div>
+
+        <section class="card">
+          <h3>3. Uji Hipotesis H1 (Pengetahuan) dan H2 (Sikap): ANCOVA dan Quade ANCOVA</h3>
+          <table>
+            <thead>
+              <tr><th>Hipotesis</th><th>Adjusted Mean Eksp</th><th>Adjusted Mean Kontrol</th><th>F ANCOVA (p)</th><th>Partial Eta Sq</th><th>Quade F (p)</th><th>Keputusan</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>H1: Pengetahuan IMS (0-27)</strong></td><td>22,40</td><td>14,15</td><td>F = 184,32 (p &lt; 0,001)</td><td>0,553</td><td>F = 169,80 (p &lt; 0,001)</td><td><span class="tag tag-mint">Diterima</span></td></tr>
+              <tr><td><strong>H2: Sikap Pencegahan (10-50)</strong></td><td>43,10</td><td>33,65</td><td>F = 128,45 (p &lt; 0,001)</td><td>0,463</td><td>F = 119,12 (p &lt; 0,001)</td><td><span class="tag tag-mint">Diterima</span></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="card">
+          <h3>4. Uji H3 Mediasi: Hayes PROCESS Model 4 (Bootstrap 5.000 Resample)</h3>
+          <div class="mediation-box" style="margin:12px 0;">
+            <div class="node-box">X: Intervensi SAHAJA<br/><span style="font-size:11.5px;color:var(--muted);">(1 Eksp, 0 Kontrol)</span></div>
+            <div style="font-size:12px;font-weight:700;color:var(--primary-strong);">Jalur a = 8,25<br/>p &lt; 0,001</div>
+            <div class="node-box" style="border-color:var(--primary-strong);">M: Pengetahuan IMS<br/><span style="font-size:11.5px;color:var(--muted);">(STD-KQ Posttest)</span></div>
+            <div style="font-size:12px;font-weight:700;color:var(--primary-strong);">Jalur b = 0,78<br/>p &lt; 0,001</div>
+            <div class="node-box" style="border-color:var(--accent);">Y: Sikap Pencegahan<br/><span style="font-size:11.5px;color:var(--muted);">(Skor Likert Posttest)</span></div>
+          </div>
+          <table>
+            <thead><tr><th>Jalur Efek</th><th>Koefisien (b)</th><th>Boot SE</th><th>IK 95% Bootstrap</th><th>Keterangan</th></tr></thead>
+            <tbody>
+              <tr><td>Efek Total (c)</td><td>9,45</td><td>0,64</td><td>[8,18 ; 10,72]</td><td>Signifikan (p &lt; 0,001)</td></tr>
+              <tr><td>Efek Langsung (c aksen)</td><td>3,02</td><td>0,71</td><td>[1,61 ; 4,43]</td><td>Signifikan (p &lt; 0,001)</td></tr>
+              <tr><td><strong>Efek Tidak Langsung (a * b)</strong></td><td><strong>6,43</strong></td><td><strong>0,58</strong></td><td><strong>[5,31 ; 7,59]</strong></td><td><span class="tag tag-mint">Mediasi Parsial (68,0%)</span></td></tr>
+            </tbody>
+          </table>
+          <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);">Analisis sensitivitas Per-Protocol (n = 146) dan Dose-Response (Spearman rho = 0,48, p &lt; 0,001) tersedia penuh pada keluaran API /api/penelitian/{program}/statistik.</p>
+        </section>`;
+    }
+
+    function renderEkspor() {
+      const sheets = [
+        ['1. Master_Wide_SPSS', '1 baris per siswa (id_resp, kelompok, karakteristik, pg_pre, pg_post, pg_gain, sk_pre, sk_post, sk_gain, sus_skor, itt, pp)'],
+        ['2. Master_Long_Codebook', '1 baris per pengukuran dengan skor per butir pg01_s sampai pg27_s dan sk01_s sampai sk10_s'],
+        ['3. Keterlaksanaan_Fidelity', 'Kehadiran S1 sampai S8, penuntasan S1 sampai S8, skor kuis, menit belajar, login, forum'],
+        ['4. SUS_dan_Respon', 'Butir sus01 sampai sus10, skor SUS 0 sampai 100, keterbacaan L10, angket respon L12, dan saran'],
+        ['5. Validasi_Ahli_CVI', 'Rekap validator L07, L08, L09, rata-rata skor, dan catatan revisi'],
+        ['6. Ringkasan_Statistik', 'Output ringkas KR-20, Cronbach, S-CVI, SUS, ANCOVA, Quade ANCOVA, dan PROCESS Model 4'],
+        ['7. Kamus_Codebook', 'Penjelasan kode variabel sesuai 06 Codebook Data Penelitian.md'],
+      ];
+      return `
+        <section class="card">
+          <span class="tag tag-mint">Bebas Identitas Asli (Hanya id_resp · Skema rahasia tidak diakses)</span>
+          <h2 style="margin-top:8px;">Ekspor Dataset Penelitian (Excel Multi-Sheet dan CSV Codebook)</h2>
+          <p style="margin:0 0 16px;font-size:13.5px;color:var(--muted);">Dihasilkan langsung oleh backend Laravel + Python openpyxl dari endpoint <code>GET /api/penelitian/{program}/ekspor/excel</code>.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;">
+            <button class="btn btn-teal" onclick="downloadSampleCsv()">Unduh Contoh CSV Codebook [CONTOH]</button>
+            <button class="btn btn-blue" onclick="alert('[CONTOH] Pada server Laravel lokal, tombol ini mengunduh berkas .xlsx 7 sheet dari GET /api/penelitian/{program}/ekspor/excel.')">Unduh Excel (.xlsx) 7 Sheet</button>
+          </div>
+          <table>
+            <thead><tr><th style="width:240px;">Nama Sheet Excel</th><th>Isi Kolom Sesuai Codebook dr. Henky</th></tr></thead>
+            <tbody>
+              ${sheets.map(([n, d]) => `<tr><td><strong>${n}</strong></td><td>${d}</td></tr>`).join('')}
+            </tbody>
+          </table>
+        </section>`;
+    }
+
+    function renderKelas() {
+      const stages = ['1. Buka (10m)', '2. Pahami (25m)', '3. Latih (25m)', '4. Bahas (15m)', '5. Cek dan Renung (10m)', '6. Bawa Pulang (5m)'];
+      return `
+        <div class="grid-2">
+          <section class="card">
+            <span class="tag tag-teal">Kendali Mode Kelas (90 Menit · L17)</span>
+            <h2 style="margin-top:6px;">Sesi 3: Bagaimana IMS Menular (Kelas 8A)</h2>
+            <p style="font-size:13px;color:var(--muted);">Kode gabung siswa: <strong style="font-size:18px;color:var(--secondary-strong);">4829</strong> · Hadir: <strong>28 dari 30 siswa</strong> (2 dicatat manual tanpa HP).</p>
+            <div style="display:flex;flex-direction:column;gap:8px;margin:14px 0;">
+              ${stages.map((s, idx) => `
+                <button class="nav-btn ${CLASS_STAGE === idx ? 'active' : ''}" onclick="CLASS_STAGE=${idx};render();">
+                  <span>${s}</span>
+                  <span>${CLASS_STAGE === idx ? 'Aktif' : idx < CLASS_STAGE ? 'Selesai' : 'Terkunci'}</span>
+                </button>
+              `).join('')}
+            </div>
+          </section>
+
+          <section class="card">
+            <span class="tag tag-blue">Pratinjau Layar Kelas Proyektor (16:9 · Anonim)</span>
+            <div class="projector" style="margin-top:10px;">
+              <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--primary-strong);">
+                <span>SAHAJA · Sesi 3 (${stages[CLASS_STAGE]})</span>
+                <span>Kode Gabung: 4829</span>
+              </div>
+              <h2 style="font-size:24px;margin:14px 0 8px;">Fakta atau Mitos? (Hasil Gabungan Kelas)</h2>
+              <p style="margin:0 0 14px;font-size:14px;color:var(--muted);">Tidak pernah menampilkan nama siswa atau isi tulisan pribadi di layar proyektor.</p>
+              <div style="margin-bottom:10px;">
+                <div style="display:flex;justify-content:space-between;font-weight:700;font-size:14px;"><span>Mitos (Jawaban Tepat)</span><span>86%</span></div>
+                <div class="bar-track" style="height:22px;"><div class="bar-fill" style="width:86%;background:var(--success);"></div></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-weight:700;font-size:14px;"><span>Fakta</span><span>14%</span></div>
+                <div class="bar-track" style="height:22px;"><div class="bar-fill" style="width:14%;background:var(--accent);"></div></div>
+              </div>
+            </div>
+          </section>
+        </div>`;
+    }
+
+    function renderModerasi() {
+      return `
+        <div class="grid-2">
+          <section class="card">
+            <span class="tag tag-caution">Pra-Moderasi Forum Kelas</span>
+            <h2 style="margin-top:6px;">Antrean Persetujuan Guru</h2>
+            <div style="border:2px solid var(--border);border-radius:14px;padding:14px;margin-top:10px;">
+              <div style="display:flex;justify-content:space-between;">
+                <strong>OmbakTenang5 (Kelas 8A)</strong>
+                <span class="tag ${MOD_STATUS.p1 === 'approved' ? 'tag-mint' : 'tag-caution'}">${MOD_STATUS.p1 === 'approved' ? 'Disetujui' : 'Menunggu'}</span>
+              </div>
+              <p style="font-size:13.5px;margin:8px 0;">[CONTOH] Kalau ada teman yang memaksa hal tidak nyaman, apakah kita boleh langsung cerita ke Guru BK?</p>
+              <div style="display:flex;gap:8px;">
+                <button class="btn btn-teal" style="min-height:36px;font-size:12.5px;" onclick="MOD_STATUS.p1='approved';render();">Setujui (S)</button>
+                <button class="btn btn-outline" style="min-height:36px;font-size:12.5px;" onclick="alert('[CONTOH] Ditandai untuk eskalasi kuning ke Guru BK.')">Tandai Eskalasi (E)</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <span class="tag tag-danger">Protokol Keamanan L15 (3 Tingkat)</span>
+            <h2 style="margin-top:6px;">Eskalasi dan Permintaan Bicara Guru BK</h2>
+            <table>
+              <thead><tr><th>Tingkat</th><th>Nama Samaran</th><th>Sumber</th><th>Tindak Lanjut</th></tr></thead>
+              <tbody>
+                <tr><td><span class="tag tag-danger">Merah (Darurat)</span></td><td>PenyuBiru14</td><td>Tombol "Aku ingin bicara dengan guru"</td><td>Respons hari yang sama (Guru BK)</td></tr>
+                <tr><td><span class="tag tag-caution">Kuning</span></td><td>KancilCeria8</td><td>Filter kata kunci berbobot</td><td>Tinjau dan jadwalkan konseling</td></tr>
+              </tbody>
+            </table>
+            <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);">Formulir insiden disimpan terenkripsi pada skema rahasia, terpisah dari dataset penelitian.</p>
+          </section>
+        </div>`;
+    }
+
+    function drawChart() {
+      const c = document.getElementById('prepost-chart');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      const bars = [
+        { label: 'PG Pre Eksp', val: 12.6, max: 50, color: '#94D2D1' },
+        { label: 'PG Post Eksp', val: 22.4, max: 50, color: '#006766' },
+        { label: 'PG Post Kon', val: 14.2, max: 50, color: '#9FB3C8' },
+        { label: 'SK Pre Eksp', val: 31.2, max: 50, color: '#93B4F2' },
+        { label: 'SK Post Eksp', val: 43.1, max: 50, color: '#2D6CDF' },
+        { label: 'SK Post Kon', val: 33.7, max: 50, color: '#CBD5E1' },
+      ];
+      ctx.font = 'bold 11px sans-serif';
+      bars.forEach((b, i) => {
+        const x = 24 + i * 74;
+        const h = (b.val / b.max) * 140;
+        const y = 172 - h;
+        ctx.fillStyle = b.color;
+        ctx.fillRect(x, y, 48, h);
+        ctx.fillStyle = '#1F2933';
+        ctx.textAlign = 'center';
+        ctx.fillText(String(b.val).replace('.', ','), x + 24, y - 6);
+        ctx.font = '10px sans-serif';
+        ctx.fillText(b.label, x + 24, 192);
+        ctx.font = 'bold 11px sans-serif';
+      });
+    }
+
+    function downloadChart() {
+      const c = document.getElementById('prepost-chart');
+      if (!c) return;
+      const a = document.createElement('a');
+      a.download = 'SAHAJA_Gambar_4_10_PrePost_CONTOH.png';
+      a.href = c.toDataURL('image/png');
+      a.click();
+    }
+
+    function downloadSampleCsv() {
+      const csv = [
+        'id_resp,sekolah,kelompok,pg_pre,pg_post,pg_gain,sk_pre,sk_post,sk_gain,jml_sesi_selesai,sus_skor,itt,pp',
+        'E1-001,E1,1,12,23,11,31,44,13,8,85.0,1,1',
+        'E1-002,E1,1,14,22,8,33,43,10,7,80.0,1,1',
+        'K1-001,K1,0,13,14,1,32,34,2,0,,1,1',
+      ].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'SAHAJA_Master_Wide_CONTOH.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function render() {
+      const root = document.getElementById('tab-root');
+      if (TAB === 'validasi') root.innerHTML = renderValidasi();
+      else if (TAB === 'statistik') root.innerHTML = renderStatistik();
+      else if (TAB === 'ekspor') root.innerHTML = renderEkspor();
+      else if (TAB === 'kelas') root.innerHTML = renderKelas();
+      else if (TAB === 'moderasi') root.innerHTML = renderModerasi();
+      else root.innerHTML = renderDasbor();
+    }
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAHAJA: Galeri Pratinjau Desain v0.1 (M0-08)</title>
+  <style>
+    :root {
+      --primary: #0E9594;
+      --primary-strong: #006766;
+      --primary-soft: #E3F4F4;
+      --secondary: #2D6CDF;
+      --secondary-soft: #E7EFFC;
+      --accent: #F5B841;
+      --accent-soft: #FEF6E0;
+      --success: #2FBF71;
+      --bg: #F7F9FB;
+      --surface: #FFFFFF;
+      --border: #E3E8EE;
+      --text: #1F2933;
+      --muted: #5B6770;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 36px 20px 64px; }
+    .hero {
+      background: linear-gradient(135deg, #006766 0%, #0E9594 55%, #2D6CDF 100%);
+      color: #FFFFFF;
+      border-radius: 24px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 28px;
+      box-shadow: 0 12px 30px rgba(0, 103, 102, 0.16);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.03em;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 30px; line-height: 1.2; }
+    .hero p { margin: 0; opacity: 0.94; max-width: 640px; font-size: 15px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-bottom: 28px; }
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 0 #E3E8EE;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      margin-bottom: 12px; width: fit-content;
+    }
+    .pill-teal { background: var(--primary-soft); color: var(--primary-strong); }
+    .pill-blue { background: var(--secondary-soft); color: #1E4EAD; }
+    .pill-gold { background: var(--accent-soft); color: #7C5200; }
+    .card h2 { margin: 0 0 8px; font-size: 20px; }
+    .card p { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    .card ul { margin: 0 0 20px; padding-left: 18px; font-size: 13.5px; color: var(--text); }
+    .card li { margin-bottom: 5px; }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center;
+      min-height: 48px; padding: 12px 18px; border-radius: 14px;
+      text-decoration: none; font-weight: 700; font-size: 14px;
+      transition: filter 0.15s ease;
+    }
+    .btn-primary { background: var(--primary-strong); color: #FFFFFF; box-shadow: 0 3px 0 #004746; }
+    .btn-secondary { background: var(--secondary); color: #FFFFFF; box-shadow: 0 3px 0 #1E4EAD; }
+    .btn-outline { background: #FFFFFF; color: var(--primary-strong); border: 2px solid var(--primary-strong); }
+    .btn:hover { filter: brightness(1.06); }
+    .identity-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .identity-box h3 { margin: 0 0 12px; font-size: 18px; }
+    .swatches { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .sw {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 6px 12px; font-size: 13px; font-weight: 600;
+    }
+    .dot { width: 18px; height: 18px; border-radius: 6px; border: 1px solid rgba(0,0,0,0.08); }
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; padding: 24px; }
+      .hero h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <span class="badge">M0-08 PROTOTIPE DESAIN KHAS SAHAJA (CONTOH)</span>
+        <h1>SAHAJA: Bright Coastal Youth untuk Siswa SMP Gen Z</h1>
+        <p>Pratinjau interaktif antarmuka S1 (Siswa SMP), S2 (SAHAJA Pendamping dan Dasbor Peneliti ADDIE), dan S3 (Portal Validasi Ahli Token). Dirancang mandiri dengan identitas cerah pesisir, berbeda total dari desain aplikasi kesehatan dewasa.</p>
+      </div>
+      <div id="hero-mascot"></div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div>
+          <span class="pill pill-teal">S1: APLIKASI SISWA GEN Z</span>
+          <h2>SAHAJA untuk Siswa SMP</h2>
+          <p>Dirancang agar remaja usia 13 sampai 15 tahun merasa sedang memakai teman belajar seru, bukan sedang diteliti.</p>
+          <ul>
+            <li>Onboarding Assent 4 kartu, Avatar Stiker Pesisir Jawa, dan PIN 4 digit</li>
+            <li>Kenalan Awal (kuesioner 1 butir/layar tanpa skor) dan Mode Kontrol ramah</li>
+            <li>Beranda Tiga Lingkaran Semanggi, Story Cards, Flip Card Fakta/Mitos, Chat-Story CBT, Atur Napas, dan Forum Aman</li>
+            <li>Simulasi layar Ponsel 360 px dan Desktop 1440 px</li>
+          </ul>
+        </div>
+        <a class="btn btn-primary" href="./siswa.html">Buka Pratinjau S1 Siswa</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="pill pill-blue">S2: PENDAMPING DAN RISET</span>
+          <h2>SAHAJA Pendamping dan Dasbor Peneliti</h2>
+          <p>Workspace Cobalt-Slate bersih untuk Fasilitator, Guru BK, dan Peneliti (dr. Henky) dengan analisis statistik terintegrasi.</p>
+          <ul>
+            <li>Alur Partisipan TREND/CONSORT, ITT dan Per-Protocol per sekolah</li>
+            <li>Validasi Ahli (L07, L08, L09 I-CVI/S-CVI) dan Uji Coba (L10, SUS L11, L12, KR-20)</li>
+            <li>Menu Analisis Statistik: ANCOVA, Quade ANCOVA, Hayes PROCESS Model 4 Bootstrap 5.000, dan grafik unduh PNG</li>
+            <li>Ekspor Excel 7-Sheet, CSV Codebook, Mode Kelas, Layar Proyektor, dan Moderasi L15</li>
+          </ul>
+        </div>
+        <a class="btn btn-secondary" href="./pendamping.html">Buka Pratinjau S2 Dasbor Peneliti</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="pill pill-gold">S3: PORTAL VALIDASI TOKEN</span>
+          <h2>Portal Validasi Ahli (L07, L08, L09)</h2>
+          <p>Tautan token khusus bagi Ahli Materi, Ahli Media, dan Validator CVI untuk menilai produk tanpa membuat akun.</p>
+          <ul>
+            <li>Akses satu klik lewat token acak terenkripsi hash</li>
+            <li>Penilaian skala 1 sampai 4 per aspek dan per butir instrumen</li>
+            <li>Rekap otomatis I-CVI dan catatan revisi untuk Tabel 4.12 sampai 4.16</li>
+            <li>Terisolasi penuh: tidak pernah menampilkan data siswa</li>
+          </ul>
+        </div>
+        <a class="btn btn-outline" href="./validasi.html">Buka Portal Validasi Ahli</a>
+      </article>
+    </section>
+
+    <section class="identity-box">
+      <h3>Identitas Visual Khas SAHAJA (Terkunci pada packages/tokens)</h3>
+      <div class="swatches">
+        <div class="sw"><span class="dot" style="background:#006766"></span> Deep Lagoon #006766</div>
+        <div class="sw"><span class="dot" style="background:#0E9594"></span> Lagoon Teal #0E9594</div>
+        <div class="sw"><span class="dot" style="background:#2D6CDF"></span> Electric Cobalt #2D6CDF</div>
+        <div class="sw"><span class="dot" style="background:#F5B841"></span> Sunny Marigold #F5B841</div>
+        <div class="sw"><span class="dot" style="background:#2FBF71"></span> Fresh Mint #2FBF71</div>
+        <div class="sw"><span class="dot" style="background:#F7F9FB"></span> Crisp Sky Cloud #F7F9FB</div>
+      </div>
+      <p style="margin:0; font-size:13.5px; color:var(--muted);">Seluruh data angka, nama samaran, dan butir contoh pada pratinjau ini bersifat sintetis [CONTOH] untuk validasi desain dan alur produk, bukan data siswa asli.</p>
+    </section>
+  </div>
+  <script src="./shared-assets.js"></script>
+  <script>
+    document.getElementById('hero-mascot').innerHTML = window.SAHAJA_ASSETS.duoMaskotImg(104);
+  </script>
+</body>
+</html>

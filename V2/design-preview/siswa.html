@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAHAJA S1: Hybrid Neo-Playful Gen Z (Light dan Dark Mode) [CONTOH]</title>
+  <style>
+    :root {
+      --primary: #0E9594;
+      --primary-strong: #006766;
+      --primary-soft: #E3F4F4;
+      --secondary: #2D6CDF;
+      --secondary-strong: #1E4EAD;
+      --secondary-soft: #E7EFFC;
+      --accent: #F5B841;
+      --accent-soft: #FEF6E0;
+      --success: #2FBF71;
+      --success-strong: #1B7F4B;
+      --success-soft: #ECFDF3;
+      --caution: #E8871E;
+      --caution-soft: #FCEFDD;
+
+      --canvas: #E4ECF4;
+      --bg: #F4F8FB;
+      --surface: #FFFFFF;
+      --surface-alt: #EDF3F8;
+      --border: #DCE5EE;
+      --text: #16222E;
+      --muted: #526170;
+      --dock-bg: rgba(255, 255, 255, 0.86);
+      --dock-border: rgba(220, 229, 238, 0.95);
+      --shadow-card: 0 10px 26px rgba(22, 34, 46, 0.06);
+      --shadow-tactile: 0 4px 0 #DCE5EE;
+    }
+
+    [data-theme="dark"] {
+      --primary: #1CC5C3;
+      --primary-strong: #0E9594;
+      --primary-soft: rgba(28, 197, 195, 0.16);
+      --secondary: #60A5FA;
+      --secondary-strong: #3B82F6;
+      --secondary-soft: rgba(96, 165, 250, 0.16);
+      --accent: #F5B841;
+      --accent-soft: rgba(245, 184, 65, 0.16);
+      --success: #34D399;
+      --success-strong: #6EE7B7;
+      --success-soft: rgba(52, 211, 153, 0.16);
+      --caution: #F59E0B;
+      --caution-soft: rgba(245, 158, 11, 0.16);
+
+      --canvas: #0B1320;
+      --bg: #111C2D;
+      --surface: #18263B;
+      --surface-alt: #1F314A;
+      --border: #2A3F5D;
+      --text: #F1F6FB;
+      --muted: #9FB3C8;
+      --dock-bg: rgba(24, 38, 59, 0.86);
+      --dock-border: rgba(42, 63, 93, 0.95);
+      --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.32);
+      --shadow-tactile: 0 4px 0 #0B1320;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
+      background: var(--canvas);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .devbar {
+      position: sticky; top: 0; z-index: 60;
+      background: #0F2034; color: #FFFFFF;
+      padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px;
+      align-items: center; justify-content: space-between; font-size: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .devbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .devbtn {
+      background: rgba(255,255,255,0.1); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+      text-decoration: none; transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .devbtn:active { transform: scale(0.95); }
+    .devbtn.active { background: #F5B841; color: #16222E; border-color: #F5B841; }
+
+    .stage { padding: 18px; display: flex; justify-content: center; position: relative; }
+
+    .device-mobile {
+      width: 396px; max-width: 100%; height: 812px;
+      background: var(--bg); border-radius: 38px; border: 9px solid #16222E;
+      overflow: hidden; box-shadow: 0 28px 60px rgba(10, 22, 38, 0.3);
+      display: flex; flex-direction: column; position: relative;
+    }
+    .device-desktop {
+      width: 1280px; max-width: 100%; min-height: 780px;
+      background: var(--bg); border-radius: 26px; border: 2px solid var(--border);
+      overflow: hidden; box-shadow: 0 22px 50px rgba(10, 22, 38, 0.16);
+      display: grid; grid-template-columns: 256px 1fr 330px; position: relative;
+    }
+
+    .topbar {
+      background: var(--dock-bg); backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border);
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
+      z-index: 10;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 17px; color: var(--text); letter-spacing: -0.02em; }
+    .icon-pill {
+      min-width: 40px; min-height: 40px; border-radius: 14px; border: 1.5px solid var(--border);
+      background: var(--surface); color: var(--text); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 0 10px; font-weight: 700; font-size: 12px;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .icon-pill:active { transform: scale(0.92); }
+
+    .main-scroll {
+      flex: 1; min-height: 0; padding: 16px 16px 20px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .device-desktop .main-scroll { padding: 26px 28px 36px; }
+
+    /* Bottom Menu Bar Solid (tidak transparan, konten scroll berhenti rapi di atasnya) */
+    .bottom-dock-wrap {
+      flex-shrink: 0; z-index: 25;
+      background: var(--surface);
+      border-top: 1.5px solid var(--border);
+      padding: 8px 12px 12px;
+      box-shadow: 0 -6px 18px rgba(15, 32, 52, 0.06);
+    }
+    .floating-dock {
+      background: var(--surface-alt);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 4px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+    }
+    .dock-btn {
+      min-height: 46px; border-radius: 999px; border: none; background: transparent;
+      color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .dock-btn.active {
+      background: var(--primary-strong); color: #FFFFFF;
+      box-shadow: 0 4px 10px rgba(0, 103, 102, 0.25);
+    }
+
+    .sidebar {
+      background: var(--surface); border-right: 1.5px solid var(--border);
+      padding: 20px 14px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .nav-item {
+      display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+      min-height: 46px; padding: 10px 14px; border-radius: 14px; border: 1.5px solid transparent;
+      background: transparent; color: var(--muted); font-weight: 700; font-size: 14px; cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .nav-item:hover { background: var(--surface-alt); color: var(--text); }
+    .nav-item.active { background: var(--primary-soft); color: var(--primary-strong); border-color: rgba(14,149,148,0.3); }
+    [data-theme="dark"] .nav-item.active { color: #7AE5E4; }
+
+    .context-panel {
+      background: var(--surface); border-left: 1.5px solid var(--border);
+      padding: 20px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto;
+    }
+
+    /* Companion Stage (Finch-inspired) */
+    .companion-stage {
+      position: relative; border-radius: 24px; overflow: hidden;
+      min-height: 176px; padding: 18px;
+      background: linear-gradient(135deg, #006766 0%, #0E9594 55%, #2D6CDF 100%);
+      color: #FFFFFF; box-shadow: 0 14px 28px rgba(0, 103, 102, 0.22);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .companion-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      opacity: 0.34; mix-blend-mode: luminosity; pointer-events: none;
+    }
+    .companion-row { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .mascot-tap {
+      cursor: pointer; transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+      flex-shrink: 0;
+    }
+    .mascot-tap:hover { transform: scale(1.06) rotate(-2deg); }
+    .mascot-tap:active { transform: scale(0.92) rotate(3deg); }
+    .speech-pill {
+      position: relative; z-index: 2; margin-top: 10px;
+      background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 14px; padding: 9px 12px; font-size: 12.5px; font-weight: 600;
+    }
+
+    /* Bento Cards */
+    .bento-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 22px;
+      padding: 16px; box-shadow: var(--shadow-card);
+    }
+    .bento-teal { background: linear-gradient(155deg, var(--primary-soft) 0%, var(--surface) 95%); border-color: rgba(14,149,148,0.28); }
+    .bento-blue { background: linear-gradient(155deg, var(--secondary-soft) 0%, var(--surface) 95%); border-color: rgba(45,108,223,0.28); }
+    .bento-gold { background: linear-gradient(155deg, var(--accent-soft) 0%, var(--surface) 95%); border-color: rgba(245,184,65,0.42); }
+
+    /* Tactile 3D Buttons (Duolingo-inspired) */
+    .btn {
+      min-height: 48px; padding: 11px 18px; border-radius: 16px; border: none;
+      font-weight: 800; font-size: 14px; cursor: pointer; display: inline-flex;
+      align-items: center; justify-content: center; gap: 8px;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+    }
+    .btn:active { transform: translateY(3px); box-shadow: none !important; }
+    .btn-primary { background: var(--primary-strong); color: #FFFFFF; box-shadow: 0 4px 0 #004443; }
+    .btn-cobalt { background: var(--secondary); color: #FFFFFF; box-shadow: 0 4px 0 var(--secondary-strong); }
+    .btn-gold { background: var(--accent); color: #16222E; box-shadow: 0 4px 0 #C48A18; }
+    .btn-outline { background: var(--surface); color: var(--text); border: 2px solid var(--border); box-shadow: var(--shadow-tactile); }
+    .btn-block { width: 100%; }
+
+    .tag {
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px;
+      border-radius: 999px; font-size: 11.5px; font-weight: 800;
+    }
+    .tag-teal { background: var(--primary-soft); color: var(--primary-strong); }
+    [data-theme="dark"] .tag-teal { color: #7AE5E4; }
+    .tag-blue { background: var(--secondary-soft); color: var(--secondary-strong); }
+    [data-theme="dark"] .tag-blue { color: #93C5FD; }
+    .tag-gold { background: var(--accent-soft); color: #8A5A00; }
+    [data-theme="dark"] .tag-gold { color: #FDE68A; }
+    .tag-mint { background: var(--success-soft); color: var(--success-strong); }
+    .tag-caution { background: var(--caution-soft); color: #9A4E00; }
+    [data-theme="dark"] .tag-caution { color: #FCD34D; }
+
+    /* Emotion Bubbles Cluster (Apple Watch honeycomb staggered layout, nol terpotong) */
+    .bubble-cluster {
+      display: flex; flex-direction: column; align-items: center; gap: 0; padding: 6px 0 4px;
+    }
+    .bubble-cluster-row {
+      display: flex; justify-content: center; align-items: center; gap: 10px;
+    }
+    .bubble-cluster-row.row-bottom { margin-top: -8px; gap: 14px; }
+    .emo-bubble {
+      border-radius: 999px; border: 3px solid transparent;
+      cursor: pointer; text-align: center; font-weight: 800; line-height: 1.15;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 6px; box-shadow: 0 8px 18px rgba(15, 32, 52, 0.14);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    .emo-bubble:hover { transform: translateY(-3px) scale(1.06); }
+    .emo-bubble:active { transform: scale(0.93); }
+    .emo-bubble.selected {
+      border-color: var(--text);
+      box-shadow: 0 0 0 4px var(--primary-soft), 0 10px 22px rgba(0, 0, 0, 0.18);
+      transform: scale(1.06);
+    }
+
+    /* Vaul-style Bottom Sheet */
+    .sheet-backdrop {
+      position: absolute; inset: 0; background: rgba(11, 19, 32, 0.52);
+      z-index: 40; display: flex; align-items: flex-end; justify-content: center;
+      backdrop-filter: blur(3px);
+    }
+    .sheet-body {
+      width: 100%; max-width: 460px; background: var(--surface);
+      border-top-left-radius: 28px; border-top-right-radius: 28px;
+      padding: 12px 20px 24px; border-top: 2px solid var(--border);
+      animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    .sheet-handle { width: 44px; height: 5px; border-radius: 999px; background: var(--border); margin: 0 auto 14px; }
+
+    /* Winding Quest Map (Duolingo-inspired) */
+    .quest-map { position: relative; padding: 12px 6px; display: flex; flex-direction: column; gap: 18px; }
+    .quest-row { display: flex; align-items: center; gap: 12px; position: relative; }
+    .quest-node {
+      width: 64px; height: 64px; border-radius: 22px; border: none; flex-shrink: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 16px; cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .quest-node:active { transform: translateY(3px); }
+    .quest-done { background: var(--success); color: #FFFFFF; box-shadow: 0 5px 0 #1B7F4B; }
+    .quest-active { background: var(--primary-strong); color: #FFFFFF; box-shadow: 0 5px 0 #004443, 0 0 0 6px var(--primary-soft); }
+    .quest-locked { background: var(--surface-alt); color: var(--muted); box-shadow: 0 4px 0 var(--border); cursor: default; }
+
+    /* 3D Flip Card */
+    .flip-scene { perspective: 1000px; cursor: pointer; }
+    .flip-inner {
+      position: relative; width: 100%; min-height: 158px;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-inner.is-flipped { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute; inset: 0; backface-visibility: hidden;
+      border-radius: 22px; padding: 18px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+    }
+    .flip-front { background: linear-gradient(135deg, #2D6CDF 0%, #0E9594 100%); color: #FFFFFF; box-shadow: 0 8px 20px rgba(45,108,223,0.25); }
+    .flip-back { background: var(--success-soft); color: var(--text); border: 2px solid var(--success); transform: rotateY(180deg); }
+
+    /* Story Cards */
+    .story-shell {
+      border-radius: 24px; overflow: hidden; border: 1.5px solid var(--border);
+      background: var(--surface); box-shadow: var(--shadow-card);
+    }
+    .story-media { position: relative; height: 185px; background: var(--primary-soft); overflow: hidden; }
+    .story-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .story-bars {
+      position: absolute; top: 10px; left: 12px; right: 12px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    }
+    .story-bar { height: 5px; border-radius: 999px; background: rgba(255,255,255,0.45); }
+    .story-bar.active { background: #FFFFFF; }
+
+    /* Chat-Story */
+    .chat-bubble { max-width: 86%; padding: 11px 14px; border-radius: 18px; font-size: 13.5px; margin-bottom: 8px; }
+    .chat-saja { background: var(--primary-soft); color: var(--text); border-bottom-left-radius: 4px; }
+    .chat-user { background: var(--secondary); color: #FFFFFF; margin-left: auto; border-bottom-right-radius: 4px; }
+
+    /* Breath Circle */
+    .breath-orb {
+      width: 120px; height: 120px; border-radius: 999px; margin: 12px auto;
+      background: radial-gradient(circle at 30% 30%, #7AE5E4, #0E9594 58%, #2D6CDF 100%);
+      color: #FFFFFF; font-weight: 800; font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 0 10px var(--primary-soft);
+      transition: transform 3s ease-in-out;
+    }
+    .breath-orb.expand { transform: scale(1.24); }
+
+    .choice-btn {
+      width: 100%; text-align: left; min-height: 52px; padding: 12px 15px;
+      border-radius: 16px; border: 2px solid var(--border); background: var(--surface);
+      font-size: 14px; font-weight: 700; color: var(--text); cursor: pointer; margin-bottom: 8px;
+      box-shadow: var(--shadow-tactile); transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .choice-btn:active { transform: translateY(3px); box-shadow: none; }
+    .choice-btn.selected { border-color: var(--primary-strong); background: var(--primary-soft); }
+
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0; }
+    .chip {
+      padding: 7px 13px; border-radius: 999px; border: 1.5px solid var(--border);
+      background: var(--surface-alt); color: var(--text); font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .chip.selected { background: var(--secondary); border-color: var(--secondary); color: #FFFFFF; }
+
+    #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 90; }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <header class="devbar">
+    <div class="devbar-group">
+      <a class="devbtn" href="./index.html">Galeri</a>
+      <strong>S1 SAHAJA v0.2 (Hybrid Neo-Playful)</strong>
+      <button class="devbtn active" id="btn-theme-light" onclick="setTheme('light')">Light Mode</button>
+      <button class="devbtn" id="btn-theme-dark" onclick="setTheme('dark')">Dark Mode</button>
+      <button class="devbtn active" id="btn-arm-exp" onclick="setArm('experiment')">Eksperimen</button>
+      <button class="devbtn" id="btn-arm-kon" onclick="setArm('control')">Kontrol</button>
+    </div>
+    <div class="devbar-group">
+      <button class="devbtn active" id="btn-vp-mobile" onclick="setViewport('mobile')">Ponsel 360 px</button>
+      <button class="devbtn" id="btn-vp-desktop" onclick="setViewport('desktop')">Desktop 1440 px</button>
+      <button class="devbtn" onclick="goScreen('onboarding')">Onboarding</button>
+      <button class="devbtn" onclick="goScreen('kuesioner')">Kenalan Awal</button>
+      <button class="devbtn" onclick="goScreen('beranda')">Beranda</button>
+      <button class="devbtn" onclick="goScreen('peta')">Peta Pulau</button>
+      <button class="devbtn" onclick="goScreen('sesi')">Sesi 3</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div id="shell-root" class="device-mobile"></div>
+  </main>
+
+  <script src="./shared-assets.js"></script>
+  <script>
+    const STATE = {
+      theme: 'light',
+      arm: 'experiment',
+      viewport: 'mobile',
+      screen: 'beranda',
+      avatar: 'av-penyu',
+      mascot: 'haja',
+      nickname: 'Bintang27',
+      sajaQuoteIdx: 0,
+      mood: 4,
+      moodSheetOpen: false,
+      moodChips: ['Sekolah'],
+      storyIdx: 0,
+      flipOpen: false,
+      chatStep: 0,
+      breathActive: false,
+      quizChoice: null,
+      kuesIdx: 0,
+      kuesAnswers: {},
+      hwChecked: [true, false],
+      forumPosted: false,
+    };
+
+    const SAJA_QUOTES = [
+      'Halo Bintang27! Sesi 3 tinggal sedikit lagi nih, yuk lanjut santai!',
+      'Keren, 2 lencana stiker sudah terkumpul di profilmu!',
+      'Kalau lagi capek mikir, coba Atur Napas 1 menit bareng aku ya.',
+    ];
+
+    const STORY_SLIDES = [
+      {
+        tag: 'Kartu 1 dari 3 · Pahami',
+        judul: 'Kenapa info yang benar itu bikin tenang?',
+        isi: '[CONTOH] Di media sosial banyak info simpang siur soal kesehatan remaja. Dengan tahu faktanya, kamu tidak mudah panik dan bisa menjaga diri dengan cerdas.',
+      },
+      {
+        tag: 'Kartu 2 dari 3 · Bukan Penularan',
+        judul: 'Aman kok berteman dan belajar bareng',
+        isi: '[CONTOH] Infeksi Menular Seksual (IMS) tidak menular lewat jabat tangan, duduk sebangku, makan bareng, atau gigitan nyamuk. Jadi teman tidak perlu dijauhi.',
+      },
+      {
+        tag: 'Kartu 3 dari 3 · Suara Remaja Pati',
+        judul: 'Cerita nyata dari sekitar kita',
+        isi: '[DATA BELUM ADA] Slot kutipan anonim hasil wawancara siswa SMP di Eks-Karesidenan Pati pada tahap Analysis.',
+      },
+    ];
+
+    const KUES_ITEMS = [
+      {
+        bagian: 'Bagian B · Info Singkat',
+        progres: 'Soal 1 dari 3 [CONTOH]',
+        teks: '[CONTOH] Infeksi Menular Seksual (IMS) bisa muncul tanpa gejala yang langsung terasa oleh tubuh.',
+        opsi: ['Benar', 'Salah', 'Tidak tahu'],
+      },
+      {
+        bagian: 'Bagian B · Info Singkat',
+        progres: 'Soal 2 dari 3 [CONTOH]',
+        teks: '[CONTOH] Berjabat tangan dan belajar di satu meja yang sama dapat menularkan IMS.',
+        opsi: ['Benar', 'Salah', 'Tidak tahu'],
+      },
+      {
+        bagian: 'Bagian C · Pendapatmu',
+        progres: 'Soal 3 dari 3 [CONTOH]',
+        teks: '[CONTOH] Aku merasa penting mengetahui cara menjaga kesehatan diri sejak SMP.',
+        opsi: ['Sangat tidak setuju', 'Tidak setuju', 'Ragu-ragu', 'Setuju', 'Sangat setuju'],
+      },
+    ];
+
+    function setTheme(theme) {
+      STATE.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      document.getElementById('btn-theme-light').classList.toggle('active', theme === 'light');
+      document.getElementById('btn-theme-dark').classList.toggle('active', theme === 'dark');
+      render();
+    }
+
+    function toggleTheme() {
+      setTheme(STATE.theme === 'light' ? 'dark' : 'light');
+    }
+
+    function setArm(arm) {
+      STATE.arm = arm;
+      document.getElementById('btn-arm-exp').classList.toggle('active', arm === 'experiment');
+      document.getElementById('btn-arm-kon').classList.toggle('active', arm === 'control');
+      STATE.screen = 'beranda';
+      render();
+    }
+
+    function setViewport(vp) {
+      STATE.viewport = vp;
+      document.getElementById('btn-vp-mobile').classList.toggle('active', vp === 'mobile');
+      document.getElementById('btn-vp-desktop').classList.toggle('active', vp === 'desktop');
+      render();
+    }
+
+    function goScreen(scr) {
+      STATE.screen = scr;
+      STATE.moodSheetOpen = false;
+      if (scr === 'kuesioner') STATE.kuesIdx = 0;
+      render();
+    }
+
+    // Konfeti ringan (< 30 baris, tanpa pustaka luar) untuk perayaan kuis benar.
+    function fireConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#0E9594', '#2D6CDF', '#F5B841', '#2FBF71', '#FFFFFF'];
+      const parts = Array.from({ length: 42 }, () => ({
+        x: canvas.width / 2, y: canvas.height / 2,
+        vx: (Math.random() - 0.5) * 14, vy: (Math.random() - 0.8) * 14,
+        size: 6 + Math.random() * 5, color: colors[Math.floor(Math.random() * colors.length)], life: 55,
+      }));
+      function step() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        parts.forEach((p) => {
+          if (p.life > 0) {
+            alive = true; p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.life--;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.size, p.size * 0.7);
+          }
+        });
+        if (alive) requestAnimationFrame(step);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      step();
+    }
+
+    function renderCloverMini() {
+      const ring = (pct, color, label, val) => {
+        const r = 18, c = 2 * Math.PI * r, off = c * (1 - pct);
+        return `<div style="display:flex;flex-direction:column;align-items:center;gap:2px;">
+          <svg width="46" height="46" viewBox="0 0 46 46">
+            <circle cx="23" cy="23" r="${r}" stroke="var(--border)" stroke-width="5.5" fill="none"/>
+            <circle cx="23" cy="23" r="${r}" stroke="${color}" stroke-width="5.5" fill="none"
+              stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 23 23)"/>
+            <text x="23" y="26.5" text-anchor="middle" font-size="10" font-weight="800" fill="var(--text)">${val}</text>
+          </svg>
+          <span style="font-size:10.5px;font-weight:700;color:var(--muted);">${label}</span>
+        </div>`;
+      };
+      return `<div class="card bento-teal">
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px;color:var(--primary-strong);">
+          ${window.SAHAJA_ASSETS.icon('sparkle', 18)}
+          <strong style="font-size:13px;color:var(--text);">Tiga Lingkaran</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:2px;">
+          ${ring(0.75, '#0E9594', 'Belajar', '3/4')}
+          ${ring(0.5, '#2D6CDF', 'Latih', '1/2')}
+          ${ring(0.67, '#F5B841', 'Renung', '2/3')}
+        </div>
+      </div>`;
+    }
+
+    function renderBeranda() {
+      if (STATE.arm === 'control') {
+        return `
+          <section class="companion-stage">
+            <img class="companion-bg" src="./assets/panggung-pesisir.png" alt="" />
+            <div class="companion-row">
+              <div>
+                <span class="tag" style="background:rgba(255,255,255,0.22);color:#FFFFFF;">SAHAJA · ${STATE.nickname}</span>
+                <h2 style="margin:6px 0 2px;font-size:21px;">Halo, ${STATE.nickname}!</h2>
+                <div style="font-size:13px;opacity:0.92;">Terima kasih sudah bergabung.</div>
+              </div>
+              <div class="mascot-tap" onclick="STATE.mascot=STATE.mascot==='saja'?'haja':'saja';STATE.sajaQuoteIdx=(STATE.sajaQuoteIdx+1)%SAJA_QUOTES.length;render();">${window.SAHAJA_ASSETS.maskotImg(76, '', STATE.mascot)}</div>
+            </div>
+            <div class="speech-pill">Materi serunya akan terbuka otomatis setelah jadwal Cek Info Akhir selesai ya!</div>
+          </section>
+          <div class="bento-2">
+            <div class="card bento-teal">
+              <span class="tag tag-mint">Tuntas</span>
+              <strong style="display:block;margin-top:8px;font-size:14.5px;">Kenalan Awal</strong>
+              <span style="font-size:12px;color:var(--muted);">Tersimpan aman</span>
+            </div>
+            <div class="card bento-blue">
+              <span class="tag tag-blue">Segera</span>
+              <strong style="display:block;margin-top:8px;font-size:14.5px;">8 Sesi Seru</strong>
+              <span style="font-size:12px;color:var(--muted);">Menunggu jadwal</span>
+            </div>
+          </div>
+          <div class="card">
+            <strong style="display:block;margin-bottom:6px;">Butuh teman cerita yang aman?</strong>
+            <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">Guru BK, Puskesmas PKPR, dan SAPA 129 selalu siap mendengarkan.</p>
+            <button class="btn btn-primary btn-block" onclick="alert('[CONTOH] Permintaan bicara dikirim diam-diam ke Guru BK.')">Aku ingin bicara dengan guru</button>
+          </div>`;
+      }
+
+      const bubbles = window.SAHAJA_ASSETS.emotionBubbles;
+      const bubbleBtn = (b, sz) => `
+        <button class="emo-bubble ${STATE.mood === b.level ? 'selected' : ''}"
+          style="width:${sz}px;height:${sz}px;background:${b.grad};color:${b.text};font-size:${sz >= 82 ? 12.5 : 11.5}px;"
+          onclick="STATE.mood=${b.level};STATE.moodSheetOpen=true;render();">
+          <span>${b.short}</span>
+        </button>`;
+      const bubblesHtml = `
+        <div class="bubble-cluster">
+          <div class="bubble-cluster-row">
+            ${bubbleBtn(bubbles[0], 76)}
+            ${bubbleBtn(bubbles[1], 86)}
+            ${bubbleBtn(bubbles[2], 76)}
+          </div>
+          <div class="bubble-cluster-row row-bottom">
+            ${bubbleBtn(bubbles[3], 82)}
+            ${bubbleBtn(bubbles[4], 78)}
+          </div>
+        </div>`;
+
+      return `
+        <section class="companion-stage">
+          <img class="companion-bg" src="./assets/panggung-pesisir.png" alt="" />
+          <div class="companion-row">
+            <div>
+              <span class="tag" style="background:rgba(255,255,255,0.22);color:#FFFFFF;">Minggu 3 · Fase II</span>
+              <h2 style="margin:6px 0 2px;font-size:21px;">Halo, ${STATE.nickname}!</h2>
+              <div style="font-size:12.5px;opacity:0.92;">Ketuk ${STATE.mascot === 'haja' ? 'Haja' : 'Saja'} untuk ganti teman atau sapaan</div>
+            </div>
+            <div class="mascot-tap" onclick="STATE.mascot=STATE.mascot==='saja'?'haja':'saja';STATE.sajaQuoteIdx=(STATE.sajaQuoteIdx+1)%SAJA_QUOTES.length;render();">
+              ${window.SAHAJA_ASSETS.maskotImg(80, '', STATE.mascot)}
+            </div>
+          </div>
+          <div class="speech-pill">"${SAJA_QUOTES[STATE.sajaQuoteIdx]}"</div>
+        </section>
+
+        <section class="card bento-blue">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="tag tag-blue">Misi Minggu Ini</span>
+            <span style="font-size:12px;font-weight:700;color:var(--muted);">Langkah 2 dari 6</span>
+          </div>
+          <h3 style="margin:0 0 4px;font-size:18px;">Sesi 3: Bagaimana IMS Menular</h3>
+          <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">Story Cards singkat, Flip Card Fakta/Mitos, dan Chat-Story bareng Saja.</p>
+          <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:14px;">
+            <div style="height:7px;border-radius:99px;background:var(--success);"></div>
+            <div style="height:7px;border-radius:99px;background:var(--secondary);"></div>
+            <div style="height:7px;border-radius:99px;background:var(--border);"></div>
+            <div style="height:7px;border-radius:99px;background:var(--border);"></div>
+            <div style="height:7px;border-radius:99px;background:var(--border);"></div>
+            <div style="height:7px;border-radius:99px;background:var(--border);"></div>
+          </div>
+          <button class="btn btn-primary btn-block" onclick="goScreen('sesi')">Lanjutkan Sesi 3</button>
+        </section>
+
+        <div class="bento-2">
+          ${renderCloverMini()}
+          <div class="card bento-gold" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;color:#B45309;">
+                ${window.SAHAJA_ASSETS.icon('wind', 18)}
+                <strong style="font-size:13px;color:var(--text);">Jeda Tenang</strong>
+              </div>
+              <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">Tarik napas 1 menit biar pikiran lebih segar.</p>
+            </div>
+            <button class="btn btn-gold" style="min-height:40px;font-size:12.5px;padding:8px 10px;" onclick="goScreen('sesi')">Atur Napas</button>
+          </div>
+        </div>
+
+        <section class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="font-size:14.5px;">Gimana rasamu hari ini?</strong>
+            <span style="font-size:11.5px;color:var(--muted);font-weight:700;">Ketuk gelembung</span>
+          </div>
+          ${bubblesHtml}
+        </section>
+
+        <section class="card" style="display:flex;gap:12px;align-items:flex-start;">
+          <div style="color:var(--secondary);margin-top:2px;">${window.SAHAJA_ASSETS.icon('forum', 22)}</div>
+          <div>
+            <strong style="font-size:13.5px;display:block;margin-bottom:2px;">Dari Gurumu (Kelas 8A)</strong>
+            <p style="margin:0;font-size:12.5px;color:var(--muted);">[CONTOH] Diskusi minggu lalu keren banget! Jangan lupa cek kartu obrolan keluarga di Bawa Pulang ya.</p>
+          </div>
+        </section>`;
+    }
+
+    function renderPeta() {
+      const nodes = [
+        [1, 'Kenalan Yuk', 'Selesai', 'done', 0],
+        [2, 'Remaja dan Reproduksi', 'Selesai', 'done', 46],
+        [3, 'Bagaimana IMS Menular', 'Aktif minggu ini', 'active', 16],
+        [4, 'Fakta atau Mitos?', 'Buka minggu depan', 'locked', 58],
+        [5, 'Aku yang Memutuskan', 'Fase II · CBT', 'locked', 22],
+        [6, 'Forum Sahabat', 'Fase III · Kolaborasi', 'locked', 52],
+        [7, 'Cari Info yang Tepat', 'Fase IV · Layanan', 'locked', 14],
+        [8, 'Aku Siap Mandiri', 'Sertifikat Digital', 'locked', 40],
+      ];
+      return `
+        <div>
+          <span class="tag tag-teal">Peta Perjalanan 8 Minggu</span>
+          <h2 style="margin:6px 0 4px;font-size:21px;">Pulau Belajar SAHAJA</h2>
+          <p style="margin:0;font-size:13px;color:var(--muted);">Setiap sesi yang tuntas membuka lencana stiker baru di profilmu.</p>
+        </div>
+        <div class="quest-map">
+          ${nodes.map(([no, judul, ket, st, offset]) => `
+            <div class="quest-row" style="padding-left:${offset}px;">
+              <button class="quest-node quest-${st}" onclick="${st !== 'locked' ? "goScreen('sesi')" : ''}">
+                ${st === 'done' ? window.SAHAJA_ASSETS.icon('check', 24) : st === 'locked' ? window.SAHAJA_ASSETS.icon('lock', 20) : no}
+                <span style="font-size:10px;opacity:0.9;">Sesi ${no}</span>
+              </button>
+              <div class="card" style="flex:1;padding:12px 14px;${st === 'active' ? 'border-color:var(--primary-strong);' : ''}">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                  <strong style="font-size:14px;">${judul}</strong>
+                  ${st === 'active' ? '<span class="tag tag-teal">Lanjut</span>' : ''}
+                </div>
+                <span style="font-size:12px;color:var(--muted);">${ket}</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>`;
+    }
+
+    function renderSesi() {
+      const slide = STORY_SLIDES[STATE.storyIdx];
+      const chatHtml = STATE.chatStep === 0
+        ? `<div class="chat-bubble chat-saja"><strong>Saja:</strong> [CONTOH] Kalau ada teman di grup chat ngajak hal berisiko sambil bilang "semua anak juga gitu", respon pertamamu gimana?</div>
+           <button class="choice-btn" onclick="STATE.chatStep=1;render();">A. Nolak sopan dan langsung alihkan obrolan</button>
+           <button class="choice-btn" onclick="STATE.chatStep=2;render();">B. Diam dulu, lalu tanya ke orang dewasa yang kupercaya</button>`
+        : `<div class="chat-bubble chat-saja"><strong>Saja:</strong> [CONTOH] Kalau ada teman di grup chat ngajak hal berisiko...</div>
+           <div class="chat-bubble chat-user">${STATE.chatStep === 1 ? 'Aku nolak sopan dan alihkan obrolan.' : 'Aku diam dulu, lalu cerita ke orang dewasa yang kupercaya.'}</div>
+           <div class="chat-bubble chat-saja"><strong>Saja:</strong> Keren! Kamu tetap pegang kendali atas dirimu sendiri.</div>
+           <button class="btn btn-outline" style="min-height:38px;font-size:12px;" onclick="STATE.chatStep=0;render();">Coba pilihan lain</button>`;
+
+      const quizFb = STATE.quizChoice === null ? '' : STATE.quizChoice === 'benar'
+        ? `<div class="card" style="background:var(--success-soft);border-color:var(--success);margin-top:8px;padding:12px;">
+             <strong style="color:var(--success-strong);">Tepat sekali!</strong>
+             <p style="margin:4px 0 0;font-size:12.5px;">[CONTOH] Belajar bareng atau pinjam buku tidak menularkan IMS.</p>
+           </div>`
+        : `<div class="card" style="background:var(--caution-soft);border-color:var(--caution);margin-top:8px;padding:12px;">
+             <strong style="color:#9A4E00;">Belum tepat, ini penjelasannya:</strong>
+             <p style="margin:4px 0 0;font-size:12.5px;">[CONTOH] Aktivitas sosial biasa tidak menularkan IMS. Tidak ada warna merah supaya tetap nyaman belajar.</p>
+           </div>`;
+
+      return `
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <span class="tag tag-teal">Sesi 3 · 6 Langkah L17</span>
+            <h2 style="margin:4px 0 0;font-size:19px;">Bagaimana IMS Menular</h2>
+          </div>
+          <button class="icon-pill" title="Keluar cepat ke beranda" onclick="goScreen('beranda')">X</button>
+        </div>
+
+        <section class="story-shell">
+          <div class="story-media">
+            <img src="./assets/ilustrasi-sesi3.png" alt="Ilustrasi dua siswa SMP berdiskusi" />
+            <div class="story-bars">
+              ${STORY_SLIDES.map((_, i) => `<div class="story-bar ${i <= STATE.storyIdx ? 'active' : ''}"></div>`).join('')}
+            </div>
+          </div>
+          <div style="padding:16px;">
+            <span class="tag tag-blue">${slide.tag}</span>
+            <h3 style="margin:8px 0 6px;font-size:17px;">${slide.judul}</h3>
+            <p style="margin:0 0 14px;font-size:13.5px;color:var(--muted);">${slide.isi}</p>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-outline" style="flex:1;min-height:42px;font-size:13px;" onclick="STATE.storyIdx=Math.max(0,STATE.storyIdx-1);render();">Kembali</button>
+              <button class="btn btn-primary" style="flex:2;min-height:42px;font-size:13px;" onclick="STATE.storyIdx=(STATE.storyIdx+1)%STORY_SLIDES.length;render();">Ketuk Lanjut</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="flip-scene" onclick="STATE.flipOpen=!STATE.flipOpen;render();">
+          <div class="flip-inner ${STATE.flipOpen ? 'is-flipped' : ''}">
+            <div class="flip-face flip-front">
+              <span class="tag" style="background:rgba(255,255,255,0.22);color:#FFFFFF;">FLIP CARD 3D · FAKTA ATAU MITOS?</span>
+              <p style="margin:10px 0 4px;font-weight:800;font-size:15.5px;">[CONTOH] "Makan dari piring yang sama bisa langsung bikin tertular IMS."</p>
+              <span style="font-size:12px;opacity:0.9;">Ketuk kartu untuk membalik</span>
+            </div>
+            <div class="flip-face flip-back">
+              <span class="tag tag-mint">JAWABAN: MITOS</span>
+              <p style="margin:8px 0 0;font-weight:700;font-size:14px;">[CONTOH] Mitos! Berbagi makanan, minum, atau duduk sebangku aman dan tidak menularkan IMS.</p>
+            </div>
+          </div>
+        </div>
+
+        <section class="card">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            ${window.SAHAJA_ASSETS.maskotImg(46, '', 'haja')}
+            <div>
+              <strong style="font-size:14.5px;">Chat-Story CBT: Keputusanku</strong>
+              <div style="font-size:12px;color:var(--muted);">Latihan respon asertif bareng Haja</div>
+            </div>
+          </div>
+          ${chatHtml}
+        </section>
+
+        <section class="card bento-teal" style="text-align:center;">
+          <strong style="font-size:14.5px;">Atur Napas 1 Menit</strong>
+          <div class="breath-orb ${STATE.breathActive ? 'expand' : ''}">${STATE.breathActive ? 'Tarik... 4' : 'Siap'}</div>
+          <button class="btn btn-primary" style="min-height:42px;font-size:13px;" onclick="STATE.breathActive=!STATE.breathActive;render();">${STATE.breathActive ? 'Hentikan' : 'Mulai Napas Tenang'}</button>
+        </section>
+
+        <section class="card">
+          <span class="tag tag-gold">Cek dan Renung · Kuis [CONTOH]</span>
+          <p style="font-weight:800;margin:8px 0 10px;font-size:14.5px;">Manakah yang BUKAN cara penularan IMS?</p>
+          <button class="choice-btn" onclick="STATE.quizChoice='benar';fireConfetti();render();">Belajar bareng dan pinjam alat tulis di kelas</button>
+          <button class="choice-btn" onclick="STATE.quizChoice='belum';render();">Perilaku berisiko tanpa perlindungan</button>
+          ${quizFb}
+        </section>`;
+    }
+
+    function renderOnboarding() {
+      const avGrid = window.SAHAJA_ASSETS.avatars.map((a) => `
+        <button onclick="STATE.avatar='${a.id}';render();" style="border:2px solid ${STATE.avatar === a.id ? 'var(--primary-strong)' : 'var(--border)'};background:${STATE.avatar === a.id ? 'var(--primary-soft)' : 'var(--surface)'};border-radius:16px;padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--text);">
+          ${window.SAHAJA_ASSETS.avatarHtml(a.id, 38)}
+          <span>${a.label}</span>
+        </button>
+      `).join('');
+      return `
+        <div class="card" style="text-align:center;">
+          ${window.SAHAJA_ASSETS.duoMaskotImg(78)}
+          <div style="margin-top:10px;"><span class="tag tag-teal">Duo Teman Belajar: Saja dan Haja</span></div>
+          <h2 style="margin:8px 0 6px;font-size:20px;">Pilih Avatar Stikermu</h2>
+          <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">Jangan pakai nama aslimu ya. Masuk ulang cukup pakai Nama Samaran dan PIN 4 digit.</p>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;">${avGrid}</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;background:var(--surface-alt);border:1.5px solid var(--border);border-radius:14px;padding:10px 14px;margin-bottom:14px;">
+            <strong style="font-size:16px;">${STATE.nickname}</strong>
+            <button class="btn btn-outline" style="min-height:36px;padding:6px 12px;font-size:12px;" onclick="acakNama()">Acak Nama</button>
+          </div>
+          <button class="btn btn-primary btn-block" onclick="goScreen('kuesioner')">Lanjut ke Kenalan Awal</button>
+        </div>`;
+    }
+
+    function renderKuesioner() {
+      if (STATE.kuesIdx >= KUES_ITEMS.length) {
+        return `<div class="card" style="text-align:center;max-width:560px;margin:0 auto;width:100%;">
+          ${window.SAHAJA_ASSETS.duoMaskotImg(84)}
+          <div style="margin-top:10px;"><span class="tag tag-mint">Tersimpan di perangkat dan terkirim</span></div>
+          <h2 style="margin:10px 0 6px;">Keren, Kenalan Awal Selesai!</h2>
+          <p style="margin:0 0 16px;font-size:13.5px;color:var(--muted);">Ingat ya, ini bukan ujian sekolah dan tidak ada nilai rapor. Yuk mulai petualanganmu!</p>
+          <button class="btn btn-primary btn-block" onclick="fireConfetti();goScreen('beranda')">Masuk ke Beranda SAHAJA</button>
+        </div>`;
+      }
+      const item = KUES_ITEMS[STATE.kuesIdx];
+      const pct = Math.round(((STATE.kuesIdx + 1) / KUES_ITEMS.length) * 100);
+      return `
+        <div class="card" style="max-width:560px;margin:0 auto;width:100%;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <span class="tag tag-teal">${item.bagian}</span>
+            <strong style="font-size:12px;color:var(--muted);">${item.progres}</strong>
+          </div>
+          <div style="height:8px;background:var(--surface-alt);border-radius:99px;overflow:hidden;margin-bottom:16px;">
+            <div style="height:100%;width:${pct}%;background:var(--primary-strong);border-radius:99px;transition:width 0.25s ease;"></div>
+          </div>
+          <p style="font-size:17px;font-weight:800;margin:0 0 16px;line-height:1.45;">${item.teks}</p>
+          ${item.opsi.map((op) => `<button class="choice-btn ${STATE.kuesAnswers[STATE.kuesIdx] === op ? 'selected' : ''}" onclick="STATE.kuesAnswers[${STATE.kuesIdx}]='${op}';render();">${op}</button>`).join('')}
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+            <button class="btn btn-outline" style="min-height:42px;font-size:13px;" onclick="STATE.kuesIdx++;render();">Lewati</button>
+            <button class="btn btn-primary" onclick="STATE.kuesIdx++;render();">Lanjut</button>
+          </div>
+          <p style="margin:12px 0 0;font-size:11.5px;color:var(--muted);text-align:center;">Satu butir per layar, tanpa tombol kembali, tanpa skor tampil (standar riset L05).</p>
+        </div>`;
+    }
+
+    function renderForum() {
+      return `
+        <div class="card bento-teal" style="display:flex;gap:10px;align-items:center;padding:12px 14px;">
+          <div style="color:var(--primary-strong);">${window.SAHAJA_ASSETS.icon('shield', 22)}</div>
+          <strong style="font-size:12.5px;">Forum ini dijaga guru pendamping supaya tetap aman dan sopan.</strong>
+        </div>
+        <div class="card bento-blue">
+          <span class="tag tag-blue">Topik Pemantik Guru (Sesi 6)</span>
+          <h3 style="margin:8px 0 4px;font-size:16px;">Gimana cara sopan nolak ajakan teman yang bikin tidak nyaman?</h3>
+          <p style="margin:0;font-size:12.5px;color:var(--muted);">Jangan tulis nama asli, nomor HP, atau akun media sosial ya.</p>
+        </div>
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            ${window.SAHAJA_ASSETS.avatarHtml('av-kancil', 34)}
+            <div><strong>KancilPesisir</strong> <span class="tag tag-mint">Disetujui</span></div>
+          </div>
+          <p style="margin:0;font-size:13.5px;">[CONTOH] Aku biasanya bilang "maaf aku nggak ikut dulu ya, lagi ada urusan rumah" sambil senyum santai.</p>
+        </div>
+        ${STATE.forumPosted ? `<div class="card" style="border-color:var(--accent);">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+            ${window.SAHAJA_ASSETS.avatarHtml(STATE.avatar, 34)}
+            <div><strong>${STATE.nickname}</strong> <span class="tag tag-caution">Menunggu persetujuan guru</span></div>
+          </div>
+          <p style="margin:0;font-size:13px;color:var(--muted);">[CONTOH] Kirimanmu sudah diterima dan menunggu persetujuan guru.</p>
+        </div>` : ''}
+        <button class="btn btn-primary btn-block" onclick="STATE.forumPosted=true;render();">Kirim Pendapat Contoh</button>`;
+    }
+
+    function renderAku() {
+      const badges = ['Kenalan', 'Reproduksi', 'Penularan', 'Fakta', 'Keputusan', 'Forum', 'Info', 'Mandiri'];
+      return `
+        <div class="card bento-teal" style="display:flex;align-items:center;gap:14px;">
+          ${window.SAHAJA_ASSETS.avatarHtml(STATE.avatar, 62)}
+          <div style="flex:1;">
+            <h2 style="margin:0;font-size:19px;">${STATE.nickname}</h2>
+            <div style="font-size:12.5px;color:var(--muted);">Kelas 8A [CONTOH] · PIN Aktif</div>
+            <div style="display:flex;gap:6px;margin-top:8px;">
+              <button class="btn btn-outline" style="min-height:34px;padding:5px 10px;font-size:11.5px;" onclick="toggleTheme()">Ganti Tema</button>
+              <button class="btn btn-outline" style="min-height:34px;padding:5px 10px;font-size:11.5px;" onclick="goScreen('onboarding')">Ganti Akun (Lab)</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px;color:var(--accent);">
+            ${window.SAHAJA_ASSETS.icon('trophy', 20)}
+            <strong style="font-size:14.5px;color:var(--text);">Koleksi Lencana Stiker (2 dari 8)</strong>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+            ${badges.map((b, i) => `
+              <div style="border:1.5px solid ${i < 2 ? 'var(--accent)' : 'var(--border)'};background:${i < 2 ? 'var(--accent-soft)' : 'var(--surface-alt)'};border-radius:16px;padding:10px 4px;text-align:center;font-size:11px;font-weight:700;">
+                <div style="color:${i < 2 ? '#D97706' : 'var(--muted)'};margin-bottom:4px;">${window.SAHAJA_ASSETS.icon(i < 2 ? 'sparkle' : 'lock', 18)}</div>
+                ${b}
+              </div>
+            `).join('')}
+          </div>
+        </div>`;
+    }
+
+    function renderMoodSheet() {
+      if (!STATE.moodSheetOpen) return '';
+      const active = window.SAHAJA_ASSETS.emotionBubbles.find((x) => x.level === STATE.mood) || window.SAHAJA_ASSETS.emotionBubbles[1];
+      const chips = ['Sekolah', 'Teman', 'Keluarga', 'Kesehatan', 'Media sosial', 'Lainnya'].map((c) => `
+        <button class="chip ${STATE.moodChips.includes(c) ? 'selected' : ''}" onclick="toggleChip('${c}')">${c}</button>
+      `).join('');
+      return `
+        <div class="sheet-backdrop" onclick="if(event.target===this){STATE.moodSheetOpen=false;render();}">
+          <div class="sheet-body">
+            <div class="sheet-handle"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span class="tag" style="background:${active.grad};color:${active.text};">${active.label}</span>
+              <button class="icon-pill" style="min-height:34px;min-width:34px;" onclick="STATE.moodSheetOpen=false;render();">X</button>
+            </div>
+            <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted);">${active.desc} Apa yang paling berpengaruh hari ini?</p>
+            <div class="chip-wrap">${chips}</div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">
+              <button class="btn btn-primary btn-block" onclick="STATE.moodSheetOpen=false;render();">Simpan ke Jurnalku (Pribadi)</button>
+              <button class="btn btn-outline btn-block" style="font-size:13px;" onclick="alert('[CONTOH] Permintaan bicara dikirim diam-diam ke Guru BK sekolahmu.');STATE.moodSheetOpen=false;render();">Aku ingin bicara dengan guru</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function toggleChip(c) {
+      if (STATE.moodChips.includes(c)) STATE.moodChips = STATE.moodChips.filter((x) => x !== c);
+      else STATE.moodChips.push(c);
+      render();
+    }
+
+    function acakNama() {
+      const pool = ['Bintang27', 'PenyuBiru14', 'KancilCeria8', 'OmbakTenang5', 'JalakPati19'];
+      STATE.nickname = pool[(pool.indexOf(STATE.nickname) + 1) % pool.length];
+      render();
+    }
+
+    function getMain() {
+      if (STATE.screen === 'onboarding') return renderOnboarding();
+      if (STATE.screen === 'kuesioner') return renderKuesioner();
+      if (STATE.screen === 'peta') return renderPeta();
+      if (STATE.screen === 'sesi') return renderSesi();
+      if (STATE.screen === 'forum') return renderForum();
+      if (STATE.screen === 'aku') return renderAku();
+      return renderBeranda();
+    }
+
+    function render() {
+      const root = document.getElementById('shell-root');
+      const isImmersive = STATE.screen === 'kuesioner' || STATE.screen === 'onboarding';
+      const content = getMain();
+      const themeIcon = window.SAHAJA_ASSETS.icon(STATE.theme === 'light' ? 'moon' : 'sun', 18);
+
+      if (STATE.viewport === 'mobile') {
+        root.className = 'device-mobile';
+        root.innerHTML = `
+          ${isImmersive ? '' : `<div class="topbar">
+            <div class="brand">${window.SAHAJA_ASSETS.logoSemanggi(32)} SAHAJA</div>
+            <div style="display:flex;gap:6px;">
+              <button class="icon-pill" title="Ganti Light atau Dark Mode" onclick="toggleTheme()">${themeIcon}</button>
+              <button class="icon-pill" onclick="alert('[CONTOH] Butuh Bantuan: Guru BK, Puskesmas PKPR, SAPA 129')">${window.SAHAJA_ASSETS.icon('heart', 18)}</button>
+            </div>
+          </div>`}
+          <div class="main-scroll">${content}</div>
+          ${isImmersive || STATE.arm === 'control' ? '' : `<div class="bottom-dock-wrap"><nav class="floating-dock">
+            <button class="dock-btn ${STATE.screen === 'beranda' ? 'active' : ''}" onclick="goScreen('beranda')">${window.SAHAJA_ASSETS.icon('home', 20)}<span>Beranda</span></button>
+            <button class="dock-btn ${STATE.screen === 'peta' || STATE.screen === 'sesi' ? 'active' : ''}" onclick="goScreen('peta')">${window.SAHAJA_ASSETS.icon('map', 20)}<span>Belajar</span></button>
+            <button class="dock-btn ${STATE.screen === 'forum' ? 'active' : ''}" onclick="goScreen('forum')">${window.SAHAJA_ASSETS.icon('forum', 20)}<span>Forum</span></button>
+            <button class="dock-btn ${STATE.screen === 'aku' ? 'active' : ''}" onclick="goScreen('aku')">${window.SAHAJA_ASSETS.icon('user', 20)}<span>Aku</span></button>
+          </nav></div>`}
+          ${renderMoodSheet()}`;
+      } else {
+        root.className = 'device-desktop';
+        root.innerHTML = `
+          <aside class="sidebar">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <div class="brand">${window.SAHAJA_ASSETS.logoSemanggi(34)} SAHAJA</div>
+              <button class="icon-pill" title="Ganti tema" onclick="toggleTheme()">${themeIcon}</button>
+            </div>
+            <button class="nav-item ${STATE.screen === 'beranda' ? 'active' : ''}" onclick="goScreen('beranda')">${window.SAHAJA_ASSETS.icon('home', 19)} Beranda</button>
+            <button class="nav-item ${STATE.screen === 'peta' || STATE.screen === 'sesi' ? 'active' : ''}" onclick="goScreen('peta')">${window.SAHAJA_ASSETS.icon('map', 19)} Pulau Belajar</button>
+            <button class="nav-item ${STATE.screen === 'forum' ? 'active' : ''}" onclick="goScreen('forum')">${window.SAHAJA_ASSETS.icon('forum', 19)} Forum Kelas</button>
+            <button class="nav-item ${STATE.screen === 'aku' ? 'active' : ''}" onclick="goScreen('aku')">${window.SAHAJA_ASSETS.icon('user', 19)} Aku dan Lencana</button>
+            <button class="nav-item ${STATE.screen === 'kuesioner' ? 'active' : ''}" onclick="goScreen('kuesioner')">${window.SAHAJA_ASSETS.icon('book', 19)} Kenalan Awal</button>
+            <button class="nav-item ${STATE.screen === 'onboarding' ? 'active' : ''}" onclick="goScreen('onboarding')">${window.SAHAJA_ASSETS.icon('shield', 19)} Ganti Akun (Lab)</button>
+          </aside>
+          <section class="main-scroll">${content}</section>
+          <aside class="context-panel">
+            ${STATE.arm === 'experiment' ? `
+              ${renderCloverMini()}
+              <div class="card">
+                <strong style="font-size:14px;display:block;margin-bottom:8px;">Misi Rumah Minggu Ini</strong>
+                <label style="display:flex;gap:8px;font-size:13px;margin-bottom:6px;cursor:pointer;">
+                  <input type="checkbox" ${STATE.hwChecked[0] ? 'checked' : ''} onchange="STATE.hwChecked[0]=this.checked;render();"/>
+                  <span>Coba Atur Napas 1 menit di rumah</span>
+                </label>
+                <label style="display:flex;gap:8px;font-size:13px;cursor:pointer;">
+                  <input type="checkbox" ${STATE.hwChecked[1] ? 'checked' : ''} onchange="STATE.hwChecked[1]=this.checked;render();"/>
+                  <span>Catat 1 situasi yang perlu diwaspadai</span>
+                </label>
+              </div>
+              <div class="card bento-teal">
+                <strong style="font-size:13.5px;display:block;margin-bottom:4px;">Butuh bantuan?</strong>
+                <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">Guru BK, Puskesmas PKPR, dan SAPA 129 selalu siap mendengarkan.</p>
+                <button class="btn btn-primary btn-block" style="min-height:42px;font-size:13px;" onclick="alert('[CONTOH] Membuka kontak layanan bantuan sekolah.')">Hubungi Bantuan</button>
+              </div>
+            ` : '<div class="card"><strong>Jadwal Program</strong><p style="font-size:13px;color:var(--muted);">Materi akan terbuka setelah jadwal Cek Info Akhir selesai.</p></div>'}
+          </aside>
+          ${renderMoodSheet()}`;
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>

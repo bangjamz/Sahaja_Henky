@@ -1,0 +1,11 @@
+{
+  "name": "SAHAJA Pendamping",
+  "short_name": "Pendamping",
+  "description": "Aplikasi pendamping untuk fasilitator, guru BK, dan peneliti program SAHAJA.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F7F9FB",
+  "theme_color": "#2D6CDF",
+  "lang": "id"
+}

@@ -1,11 +1,13 @@
 import type { ItemNav, KelompokNav } from '@sahaja/ui'
 import {
+  Award,
   BarChart3,
   BookOpenCheck,
   ClipboardCheck,
   Download,
   FileStack,
   Home,
+  LineChart,
   MoreHorizontal,
   NotebookPen,
   School,
@@ -16,8 +18,7 @@ import {
 } from 'lucide-react'
 import { t } from '../teks'
 
-// Sidebar dikelompokkan menurut pekerjaan (dokumen 02 bagian 3.5).
-// Penyaringan kelompok menurut peran dikerjakan di M1-05 bersama masuk staf dan peran bercakupan.
+// Sidebar dikelompokkan menurut pekerjaan (dokumen 02 bagian 3.5 dan dokumen 14).
 export const navSamping: KelompokNav[] = [
   {
     judul: t('kelompok.pendampingan'),
@@ -34,6 +35,8 @@ export const navSamping: KelompokNav[] = [
     judul: t('kelompok.penelitian'),
     item: [
       { ke: '/dasbor', label: t('nav.dasbor'), ikon: BarChart3 },
+      { ke: '/validasi', label: t('nav.validasi'), ikon: Award },
+      { ke: '/statistik', label: t('nav.statistik'), ikon: LineChart },
       { ke: '/kelengkapan', label: t('nav.kelengkapan'), ikon: ClipboardCheck },
       { ke: '/ekspor', label: t('nav.ekspor'), ikon: Download },
     ],

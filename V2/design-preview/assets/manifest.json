@@ -1,0 +1,15 @@
+{
+  "versi": "0.2",
+  "tanggal": "2026-12-07",
+  "catatan": "Aset pratinjau desain SAHAJA v0.2 (Arah C: Hybrid Neo-Playful). Seluruh aset lokal tanpa pelacak eksternal.",
+  "ikon_referensi_lisensi_bebas": [
+    { "nama": "Phosphor Icons Duotone (@phosphor-icons/react)", "lisensi": "MIT", "dipakai_untuk": "Rujukan gaya ikon duotone 2 lapis pada navigasi dan komponen S1" },
+    { "nama": "Open Peeps / unDraw", "lisensi": "CC0 1.0 / Open Source", "dipakai_untuk": "Rujukan ilustrasi keadaan kosong dan onboarding tahap produksi" }
+  ],
+  "aset_lokal": [
+    { "kode": "MS-01", "berkas": "maskot-saja.png", "ukuran": "512x512", "asal": "Generator gambar AI (sesi 7 Des 2026)", "status": "pratinjau_v0.2" },
+    { "kode": "MS-01B", "berkas": "maskot-haja.png", "ukuran": "512x512", "asal": "Generator gambar AI (sesi 7 Des 2026)", "status": "pratinjau_v0.2", "catatan": "Maskot remaja perempuan berhijab (pasangan Saja)" },
+    { "kode": "BG-01", "berkas": "panggung-pesisir.png", "ukuran": "960x536", "asal": "Generator gambar AI (sesi 7 Des 2026)", "status": "pratinjau_v0.2" },
+    { "kode": "SS-03", "berkas": "ilustrasi-sesi3.png", "ukuran": "750x560", "asal": "Generator gambar AI (sesi 7 Des 2026)", "status": "pratinjau_v0.2" }
+  ]
+}

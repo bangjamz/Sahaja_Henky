@@ -1,6 +1,11 @@
 <?php
 
+use App\Http\Controllers\Situs\SitusController;
 use Illuminate\Support\Facades\Route;
 
-// Situs SAHAJA (S3) dikerjakan di M3-10. Sementara hanya halaman penanda tanpa skrip atau fon pihak ketiga.
-Route::view('/', 'situs.sementara')->name('situs.beranda');
+// S3 Situs SAHAJA (Blade ringan tanpa pelacak pihak ketiga).
+Route::get('/', [SitusController::class, 'beranda'])->name('situs.beranda');
+Route::get('/keluarga/{token}', [SitusController::class, 'keluarga'])->name('situs.keluarga');
+Route::get('/privasi', [SitusController::class, 'privasi'])->name('situs.privasi');
+Route::get('/hapus-akun', [SitusController::class, 'hapusAkun'])->name('situs.hapus-akun');
+Route::get('/.well-known/assetlinks.json', [SitusController::class, 'assetLinks'])->name('situs.assetlinks');
