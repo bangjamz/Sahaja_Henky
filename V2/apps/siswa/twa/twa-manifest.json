@@ -8,7 +8,7 @@
   "navigationColor": "#FFFFFF",
   "backgroundColor": "#F7F9FB",
   "enableNotifications": true,
-  "startUrl": "/",
+  "startUrl": "/siswa/",
   "iconUrl": "https://appsahaja.my.id/aset/maskot-saja.png",
   "maskableIconUrl": "https://appsahaja.my.id/aset/maskot-saja.png",
   "appVersionName": "0.2.0",

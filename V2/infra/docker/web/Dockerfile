@@ -7,7 +7,7 @@ COPY packages ./packages
 COPY apps ./apps
 COPY tools ./tools
 RUN pnpm install --frozen-lockfile
-RUN pnpm --filter siswa build
+RUN VITE_BASE_PATH=/siswa/ pnpm --filter siswa build
 RUN VITE_BASE_PATH=/pendamping/ pnpm --filter pendamping build
 
 FROM nginx:1.29-alpine

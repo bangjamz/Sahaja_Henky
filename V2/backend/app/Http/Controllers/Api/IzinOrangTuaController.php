@@ -95,7 +95,7 @@ class IzinOrangTuaController extends Controller
             'resp_code' => $student->resp_code,
             'kode_aktivasi' => $plainCode,
             'berlaku_hingga' => now()->addDays(14)->toIso8601String(),
-            'tautan_aktivasi_siswa' => $appUrl.'/aktivasi?kode='.$plainCode,
+            'tautan_aktivasi_siswa' => $appUrl.'/siswa/aktivasi?kode='.$plainCode,
             'tautan_cetak_bukti' => $appUrl.'/izin-orangtua/cetak/'.$consent->consent_code,
         ], 201);
     }
