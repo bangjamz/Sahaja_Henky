@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>SAHAJA: Sahabat Remaja Jaga Diri</title>
-  <meta name="description" content="Aplikasi edukasi kesehatan remaja dan pencegahan Infeksi Menular Seksual (IMS) berbasis web untuk siswa SMP di Eks-Karesidenan Pati." />
+  <meta name="description" content="Aplikasi belajar kesehatan remaja yang seru, aman, dan ramah untuk siswa SMP bersama maskot Saja dan Haja." />
   <style>
     :root {
       --bg: #f4faf9;
@@ -12,10 +12,8 @@
       --primary: #0f766e;
       --primary-dark: #115e59;
       --primary-soft: #e6f6f4;
-      --accent: #f59e0b;
+      --accent: #d97706;
       --accent-soft: #fef3c7;
-      --cobalt: #1d4ed8;
-      --cobalt-soft: #eff6ff;
       --text: #0f172a;
       --muted: #475569;
       --border: #dbe7e5;
@@ -30,9 +28,8 @@
       line-height: 1.6;
     }
     a { text-decoration: none; color: inherit; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -93,9 +90,7 @@
     .btn:active { transform: scale(0.98); }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-dark); }
-    .btn-cobalt { background: var(--cobalt); color: #fff; }
-    .btn-cobalt:hover { background: #1e40af; }
-    .btn-amber { background: #d97706; color: #fff; }
+    .btn-amber { background: var(--accent); color: #fff; }
     .btn-amber:hover { background: #b45309; }
     .btn-outline {
       background: #fff;
@@ -104,10 +99,7 @@
     }
     .btn-outline:hover { background: var(--primary-soft); }
 
-    /* Hero */
-    .hero {
-      padding: 40px 0 28px;
-    }
+    .hero { padding: 40px 0 28px; }
     .hero-grid {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -184,7 +176,6 @@
     .mascot-card strong { display: block; font-size: 14px; color: var(--text); }
     .mascot-card span { font-size: 12px; color: var(--muted); }
 
-    /* Sections */
     section { padding: 28px 0; }
     .section-title {
       margin: 0 0 6px;
@@ -197,21 +188,20 @@
       font-size: 15px;
     }
 
-    /* Role Cards */
-    .cards-3 {
+    .cards-2 {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
     }
     .role-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 18px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
     .role-tag {
@@ -224,12 +214,10 @@
     }
     .tag-parent { background: var(--accent-soft); color: #92400e; }
     .tag-student { background: var(--primary-soft); color: var(--primary-dark); }
-    .tag-staff { background: var(--cobalt-soft); color: #1e40af; }
-    .role-card h3 { margin: 0 0 8px; font-size: 19px; }
+    .role-card h3 { margin: 0 0 8px; font-size: 20px; }
     .role-card p { margin: 0; font-size: 14px; color: var(--muted); }
-    .role-actions { display: flex; flex-direction: column; gap: 8px; }
+    .role-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    /* Steps */
     .steps {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -256,7 +244,6 @@
     .step-box h4 { margin: 0 0 6px; font-size: 16px; }
     .step-box p { margin: 0; font-size: 14px; color: var(--muted); }
 
-    /* Sessions grid */
     .sessions-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -277,7 +264,6 @@
     }
     .session-pill strong { font-size: 14px; display: block; line-height: 1.4; }
 
-    /* Trust dan PWA box */
     .info-panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -291,7 +277,6 @@
     .info-panel ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
     .info-panel li { margin-bottom: 6px; }
 
-    /* Footer */
     footer {
       margin-top: 24px;
       padding: 28px 0 40px;
@@ -311,7 +296,7 @@
     .footer-links a:hover { color: var(--primary); }
 
     @media (max-width: 860px) {
-      .hero-grid, .cards-3, .steps, .info-panel { grid-template-columns: 1fr; }
+      .hero-grid, .cards-2, .steps, .info-panel { grid-template-columns: 1fr; }
       .sessions-grid { grid-template-columns: repeat(2, 1fr); }
       .nav-links { display: none; }
     }
@@ -325,12 +310,12 @@
         <span>SAHAJA</span>
       </a>
       <nav class="nav-links" aria-label="Navigasi utama">
-        <a href="#peran">Pilih Peran</a>
-        <a href="#cara-mulai">Cara Mulai</a>
-        <a href="#sesi">8 Sesi Belajar</a>
+        <a href="#mulai">Mulai</a>
+        <a href="#cara-mulai">Cara Pakai</a>
+        <a href="#sesi">8 Topik Seru</a>
         <a href="/privasi">Privasi</a>
       </nav>
-      <a href="/pendamping/akun" class="btn btn-outline">Masuk Staf</a>
+      <a href="/siswa/aktivasi" class="btn btn-primary">Masuk Siswa</a>
     </div>
   </header>
 
@@ -338,15 +323,14 @@
     <section class="hero">
       <div class="hero-grid">
         <div>
-          <span class="badge">Edukasi Kesehatan Remaja SMP | Eks-Karesidenan Pati</span>
+          <span class="badge">Teman Belajar Kesehatan Remaja SMP</span>
           <h1>SAHAJA: Sahabat Remaja Jaga Diri</h1>
           <p>
-            Aplikasi edukasi kesehatan remaja dan pencegahan Infeksi Menular Seksual (IMS) berbasis web untuk siswa SMP. Dirancang ramah remaja bersama maskot Saja dan Haja, privat memakai nama samaran, tanpa iklan, dan tanpa pelacak pihak ketiga.
+            Ruang belajar kesehatan remaja yang seru, hangat, dan aman untuk siswa SMP. Belajar lewat cerita interaktif, kartu fakta dan mitos, serta kuis ringan bersama maskot Saja dan Haja, tanpa iklan dan tetap menjaga privasimu.
           </p>
           <div class="hero-actions">
-            <a href="/izin-orangtua" class="btn btn-amber">Isi Izin Orang Tua (L02)</a>
-            <a href="/siswa/aktivasi" class="btn btn-primary">Aktivasi Akun Siswa</a>
-            <a href="/pendamping/akun" class="btn btn-cobalt">Dasbor Peneliti dan Guru</a>
+            <a href="/siswa/aktivasi" class="btn btn-primary">Aktivasi atau Masuk Siswa</a>
+            <a href="/izin-orangtua" class="btn btn-amber">Izin Orang Tua</a>
           </div>
         </div>
 
@@ -368,89 +352,75 @@
       </div>
     </section>
 
-    <section id="peran">
-      <h2 class="section-title">Mulai Sesuai Peran Anda</h2>
-      <p class="section-sub">Pilih pintu masuk di bawah ini agar langsung diarahkan ke halaman yang tepat.</p>
+    <section id="mulai">
+      <h2 class="section-title">Mulai dari Sini</h2>
+      <p class="section-sub">Pilih pintu masuk untuk siswa SMP atau untuk orang tua yang ingin memberikan persetujuan.</p>
 
-      <div class="cards-3">
+      <div class="cards-2">
         <article class="role-card">
           <div>
-            <span class="role-tag tag-parent">Orang Tua atau Wali</span>
-            <h3>Persetujuan Digital (L02)</h3>
+            <span class="role-tag tag-student">Untuk Siswa SMP</span>
+            <h3>Buka Aplikasi SAHAJA</h3>
             <p>
-              Isi formulir izin orang tua secara online memakai email aktif. Setelah disetujui, sistem langsung menampilkan Kode Aktivasi 6 karakter anak serta bukti L02 yang dapat dicetak.
+              Sudah punya kode 6 karakter dari orang tua atau guru? Aktifkan akunmu, pilih nama samaran seru, buat PIN 4 digit, lalu jelajahi 8 topik belajar bersama Saja dan Haja.
+            </p>
+          </div>
+          <div class="role-actions">
+            <a href="/siswa/aktivasi" class="btn btn-primary">Aktivasi atau Masuk dengan PIN</a>
+            <a href="/siswa/" class="btn btn-outline">Buka Beranda</a>
+          </div>
+        </article>
+
+        <article class="role-card">
+          <div>
+            <span class="role-tag tag-parent">Untuk Orang Tua atau Wali</span>
+            <h3>Persetujuan Orang Tua</h3>
+            <p>
+              Berikan izin agar putra/putri Bapak/Ibu dapat mengikuti program belajar kesehatan remaja SAHAJA. Begitu disetujui, kode aktivasi 6 karakter anak langsung tampil di layar.
             </p>
           </div>
           <div class="role-actions">
             <a href="/izin-orangtua" class="btn btn-amber">Isi Izin Orang Tua Sekarang</a>
           </div>
         </article>
-
-        <article class="role-card">
-          <div>
-            <span class="role-tag tag-student">Siswa SMP</span>
-            <h3>Aplikasi Belajar SAHAJA</h3>
-            <p>
-              Masukkan Kode Aktivasi 6 karakter dari orang tua atau guru, buat Nama Samaran dan PIN 4 digit, lalu ikuti 8 sesi belajar interaktif, kuis, dan ruang tanya yang aman.
-            </p>
-          </div>
-          <div class="role-actions">
-            <a href="/siswa/aktivasi" class="btn btn-primary">Aktivasi atau Masuk dengan PIN</a>
-            <a href="/siswa/" class="btn btn-outline">Buka Beranda Siswa</a>
-          </div>
-        </article>
-
-        <article class="role-card">
-          <div>
-            <span class="role-tag tag-staff">Peneliti, Guru, dan Konselor</span>
-            <h3>SAHAJA Pendamping</h3>
-            <p>
-              Dasbor khusus dr. Henky, fasilitator kelas, dan guru BK untuk memantau izin L02, mencetak bukti etik, memimpin sesi kelas, moderasi forum, serta analisis statistik dan ekspor Excel.
-            </p>
-          </div>
-          <div class="role-actions">
-            <a href="/pendamping/akun" class="btn btn-cobalt">Masuk Dasbor Pendamping</a>
-            <a href="/pendamping/bantuan" class="btn btn-outline">Lihat Panduan Staf</a>
-          </div>
-        </article>
       </div>
     </section>
 
     <section id="cara-mulai">
-      <h2 class="section-title">Cara Mulai dalam 3 Langkah</h2>
-      <p class="section-sub">Alur singkat dari persetujuan orang tua sampai anak aktif belajar di HP atau komputer sekolah.</p>
+      <h2 class="section-title">Cara Mulai dalam 3 Langkah Mudah</h2>
+      <p class="section-sub">Cukup beberapa menit untuk langsung siap belajar di HP atau komputer.</p>
 
       <div class="steps">
         <div class="step-box">
           <div class="step-num">1</div>
-          <h4>Orang Tua Mengisi Izin L02</h4>
-          <p>Orang tua membuka menu Izin Orang Tua, mengisi data singkat dan email, lalu mencentang persetujuan. Bukti L02 otomatis masuk ke dasbor peneliti.</p>
+          <h4>Izin Orang Tua</h4>
+          <p>Orang tua mengisi formulir persetujuan singkat, lalu langsung menerima kode aktivasi 6 karakter untuk diberikan ke anak.</p>
         </div>
         <div class="step-box">
           <div class="step-num">2</div>
-          <h4>Anak Aktivasi Kode 6 Karakter</h4>
-          <p>Anak memasukkan kode 6 karakter, membaca 4 kartu persetujuan remaja (Assent), lalu memilih Nama Samaran dan PIN 4 digit (tanpa email anak).</p>
+          <h4>Buat Nama Samaran dan PIN</h4>
+          <p>Siswa memasukkan kode 6 karakter, memilih nama samaran keren, dan membuat PIN 4 digit agar privasi tetap terjaga.</p>
         </div>
         <div class="step-box">
           <div class="step-num">3</div>
-          <h4>Belajar 8 Sesi Bersama Kelas</h4>
-          <p>Anak mengikuti pretest dan 8 sesi mingguan berisi Story Cards, Fakta/Mitos, Chat-Story, Kuis, serta kartu obrolan keluarga.</p>
+          <h4>Jelajahi 8 Sesi Interaktif</h4>
+          <p>Belajar seru lewat kartu cerita, flip card fakta dan mitos, obrolan interaktif, jeda napas tenang, dan kuis ringan.</p>
         </div>
       </div>
     </section>
 
     <section id="sesi">
-      <h2 class="section-title">8 Sesi Edukasi SAHAJA</h2>
-      <p class="section-sub">Disusun berdasarkan model penelitian disertasi S3 Kesehatan Masyarakat FK Universitas Negeri Semarang.</p>
+      <h2 class="section-title">8 Topik Seru di SAHAJA</h2>
+      <p class="section-sub">Materi singkat dan mudah dipahami untuk menemani masa remaja yang sehat dan percaya diri.</p>
 
       <div class="sessions-grid">
         <div class="session-pill"><small>Sesi 1</small><strong>Kenalan dan Rasa Aman Remaja</strong></div>
         <div class="session-pill"><small>Sesi 2</small><strong>Perubahan Masa Remaja dan Kesehatan Diri</strong></div>
-        <div class="session-pill"><small>Sesi 3</small><strong>Bagaimana IMS Menular</strong></div>
-        <div class="session-pill"><small>Sesi 4</small><strong>Memilah Fakta dan Mitos IMS</strong></div>
+        <div class="session-pill"><small>Sesi 3</small><strong>Mengenal Kesehatan Reproduksi Remaja</strong></div>
+        <div class="session-pill"><small>Sesi 4</small><strong>Memilah Fakta dan Mitos Kesehatan</strong></div>
         <div class="session-pill"><small>Sesi 5</small><strong>Berani Mengambil Keputusan Sehat</strong></div>
         <div class="session-pill"><small>Sesi 6</small><strong>Pertemanan Positif dan Batasan Diri</strong></div>
-        <div class="session-pill"><small>Sesi 7</small><strong>Mengenal Layanan PKPR Puskesmas</strong></div>
+        <div class="session-pill"><small>Sesi 7</small><strong>Mengenal Layanan Kesehatan Remaja</strong></div>
         <div class="session-pill"><small>Sesi 8</small><strong>Komitmen Jaga Diri dan Refleksi</strong></div>
       </div>
     </section>
@@ -458,19 +428,19 @@
     <section>
       <div class="info-panel">
         <div>
-          <h3>Perlindungan Data Anak dan Etik Penelitian</h3>
+          <h3>Aman dan Ramah untuk Remaja</h3>
           <ul>
-            <li>Disetujui KEPK FK UNNES No. <strong>700/KEPK/FK/KLE/2026</strong> (peneliti utama: dr. Henky Yoga Prasetya, NIM 2409050082).</li>
-            <li>Siswa memakai <strong>Nama Samaran</strong>; identitas asli orang tua dan anak disimpan terenkripsi terpisah dari jawaban kuesioner.</li>
-            <li>Bebas iklan, bebas analitik komersial, dan bebas pelacak pihak ketiga.</li>
+            <li><strong>Pakai Nama Samaran:</strong> Siswa tidak perlu memasukkan email atau nomor HP saat belajar.</li>
+            <li><strong>Bebas Iklan dan Pelacak:</strong> Tidak ada iklan mengganggu dan tidak membagikan data ke pihak ketiga.</li>
+            <li><strong>Ruang Tanya Terjaga:</strong> Setiap pertanyaan di ruang diskusi diperiksa terlebih dahulu agar tetap sopan dan nyaman.</li>
           </ul>
         </div>
         <div>
-          <h3>Pasang SAHAJA di HP Seperti Aplikasi</h3>
+          <h3>Pasang SAHAJA di Layar Utama HP</h3>
           <ul>
-            <li><strong>HP Android (Chrome):</strong> buka <strong>/siswa/</strong> -> ketuk titik tiga kanan atas -> pilih <strong>Tambahkan ke Layar Utama (Install App)</strong>.</li>
-            <li><strong>iPhone (Safari):</strong> buka <strong>/siswa/</strong> -> ketuk ikon Bagikan -> pilih <strong>Tambah ke Layar Utama</strong>.</li>
-            <li>Dapat berjalan ringan di jaringan sekolah dan tetap menyimpan progres kuesioner saat sinyal lemah.</li>
+            <li><strong>HP Android (Chrome):</strong> buka <strong>Aplikasi SAHAJA</strong> -> ketuk titik tiga kanan atas -> pilih <strong>Tambahkan ke Layar Utama (Install App)</strong>.</li>
+            <li><strong>iPhone (Safari):</strong> buka <strong>Aplikasi SAHAJA</strong> -> ketuk ikon Bagikan -> pilih <strong>Tambah ke Layar Utama</strong>.</li>
+            <li>Ringan digunakan di HP dan tetap nyaman dipakai meski sinyal internet sedang lemah.</li>
           </ul>
         </div>
       </div>
@@ -480,12 +450,11 @@
   <footer>
     <div class="container footer-flex">
       <div>
-        <strong>SAHAJA</strong> | Program Edukasi Kesehatan Remaja SMP (Eks-Karesidenan Pati)
+        <strong>SAHAJA</strong> | Sahabat Remaja Jaga Diri
       </div>
       <div class="footer-links">
-        <a href="/izin-orangtua">Izin Orang Tua (L02)</a>
         <a href="/siswa/">Aplikasi Siswa</a>
-        <a href="/pendamping/akun">Dasbor Staf</a>
+        <a href="/izin-orangtua">Izin Orang Tua</a>
         <a href="/privasi">Kebijakan Privasi</a>
         <a href="/hapus-akun">Hapus Akun</a>
       </div>
