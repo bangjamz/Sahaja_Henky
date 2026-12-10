@@ -30,7 +30,7 @@
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-primary);
+    outline: 2px solid var(--sj-color-primary);
     outline-offset: 2px;
   }
 
@@ -44,23 +44,35 @@
   }
 }
 
-/* Unlayered CSS: wajib berada di luar @layer base agar menang atas :root pada tokens.css */
+/* Unlayered CSS: menang atas :root pada tokens.css */
+
+/* Kartu Hero Sesi (Mode Terang: Royal SMP Blue gradien segar) */
+.sahaja-hero-sesi {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 60%, #2563eb 100%);
+  color: #ffffff;
+}
+
+.sahaja-hero-cta {
+  background-color: #ffffff;
+  color: #1e3a8a;
+}
+
+.sahaja-hero-cta:hover {
+  background-color: #eff6ff;
+}
 
 /* Bilah Navigasi Bawah: Biru SMP Solid (Mode Terang) dengan ikon terang */
 .sahaja-nav-bawah {
   background-color: #1e3a8a;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 -6px 24px rgba(30, 58, 138, 0.22);
-  padding-top: 4px;
-  padding-left: 6px;
-  padding-right: 6px;
-  gap: 4px;
+  padding: 6px 8px 6px;
+  gap: 6px;
 }
 
 .sahaja-nav-bawah-item {
   color: #bfdbfe;
   border-radius: 14px;
-  margin-bottom: 4px;
 }
 
 .sahaja-nav-bawah-item:hover {
@@ -68,58 +80,91 @@
   background-color: rgba(255, 255, 255, 0.10);
 }
 
+.sahaja-nav-bawah-item:focus,
+.sahaja-nav-bawah-item:focus-visible {
+  outline: none;
+}
+
 .sahaja-nav-bawah-aktif {
   color: #ffffff;
-  background-color: rgba(255, 255, 255, 0.20);
+  background-color: rgba(255, 255, 255, 0.18);
   box-shadow: inset 0 2px 0 #38bdf8;
 }
 
-/* Mode Malam (Dark Mode Midnight Indigo + Electric Neon) untuk S1 Siswa dan S2 Panel */
+/*
+ * Mode Malam Anti-Silau (standar Material Design 3 / Apple HIG / Linear Dark):
+ * - Permukaan charcoal-navy lembut (#0D1117 & #161B26), bukan hitam pekat OLED
+ * - Teks off-white tenang (#E6EDF3), aksen sky desaturated (#7DD3FC) agar mata tidak lelah
+ * - Kartu hero gelap elegan dengan border tipis (BUKAN blok biru terang raksasa yang menyilaukan)
+ */
 html[data-tema='gelap'] {
-  --sj-color-bg: #090e1a;
-  --sj-color-surface: #111a2e;
-  --sj-color-border: #1e2d4a;
-  --sj-color-text: #f1f5f9;
-  --sj-color-text-muted: #94a3b8;
-  --sj-color-primary: #38bdf8;
+  --sj-color-bg: #0d1117;
+  --sj-color-surface: #161b26;
+  --sj-color-border: #263043;
+  --sj-color-text: #e6edf3;
+  --sj-color-text-muted: #8b949e;
+  --sj-color-primary: #60a5fa;
   --sj-color-primary-strong: #2563eb;
-  --sj-color-primary-soft: #172554;
-  --sj-color-secondary: #22d3ee;
-  --sj-color-secondary-soft: #162440;
-  --sj-color-caution-soft: #3a2b12;
+  --sj-color-primary-soft: #172542;
+  --sj-color-secondary: #38bdf8;
+  --sj-color-secondary-soft: #142238;
+  --sj-color-caution-soft: #2e2414;
   --sj-color-success-strong: #34d399;
-  background-color: #090e1a;
-  color: #f1f5f9;
+  --sj-color-on-primary: #f8fafc;
+  background-color: #0d1117;
+  color: #e6edf3;
   color-scheme: dark;
 }
 
 html[data-tema='gelap'] body {
-  background-color: #090e1a;
-  color: #f1f5f9;
+  background-color: #0d1117;
+  color: #e6edf3;
 }
 
+/* Teks/ikon aksen di mode malam memakai sky lembut (#7DD3FC), bukan biru gelap #2563EB */
+html[data-tema='gelap'] .text-primary-strong {
+  color: #7dd3fc;
+}
+
+/* Kartu hero di mode malam: permukaan navy-slate tenang + aksen tepi halus (ZERO silau) */
+html[data-tema='gelap'] .sahaja-hero-sesi {
+  background: linear-gradient(145deg, #131e33 0%, #192844 100%);
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  color: #e6edf3;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.40);
+}
+
+html[data-tema='gelap'] .sahaja-hero-cta {
+  background-color: #38bdf8;
+  color: #09111e;
+}
+
+html[data-tema='gelap'] .sahaja-hero-cta:hover {
+  background-color: #7dd3fc;
+}
+
+/* Bilah bawah di mode malam: tenang dengan aksen cyan lembut */
 html[data-tema='gelap'] .sahaja-nav-bawah {
-  background-color: #0b1224;
-  border-top: 1px solid rgba(56, 189, 248, 0.30);
-  box-shadow: 0 -8px 28px rgba(14, 165, 233, 0.18);
+  background-color: #111622;
+  border-top: 1px solid #263043;
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.45);
 }
 
 html[data-tema='gelap'] .sahaja-nav-bawah-item {
-  color: #94a3b8;
+  color: #8b949e;
 }
 
 html[data-tema='gelap'] .sahaja-nav-bawah-aktif {
-  color: #38bdf8;
-  background-color: rgba(56, 189, 248, 0.14);
-  box-shadow: inset 0 2px 0 #22d3ee;
-  text-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+  color: #7dd3fc;
+  background-color: rgba(125, 211, 252, 0.12);
+  box-shadow: inset 0 2px 0 #38bdf8;
 }
 
 html[data-tema='gelap'] .sahaja-nav-bawah-aktif svg {
-  filter: drop-shadow(0 0 6px rgba(34, 211, 238, 0.75));
+  filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.45));
 }
 
 html[data-tema='gelap'] th {
-  background-color: #16233d !important;
-  color: #f1f5f9 !important;
+  background-color: #1c2434 !important;
+  color: #e6edf3 !important;
 }

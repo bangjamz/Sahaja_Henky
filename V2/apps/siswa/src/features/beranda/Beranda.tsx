@@ -51,30 +51,30 @@ export function Beranda() {
       </section>
 
       {/* 2. Satu Fokus Utama: Lanjutkan Sesi Berikutnya */}
-      <section className="relative overflow-hidden rounded-card bg-primary-strong p-6 text-on-primary shadow-2">
+      <section className="sahaja-hero-sesi relative overflow-hidden rounded-card p-6 shadow-2">
         <img
           src="/aset/panggung-pesisir.png"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 size-full object-cover opacity-20 mix-blend-luminosity"
+          className="pointer-events-none absolute inset-0 size-full object-cover opacity-12 mix-blend-luminosity"
         />
         <div className="relative z-10 flex flex-col gap-4">
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-pill bg-surface/20 px-3 py-1 text-label font-semibold">
+            <span className="inline-flex items-center gap-1.5 rounded-pill bg-white/15 px-3 py-1 text-label font-semibold">
               <Sparkles aria-hidden className="size-3.5" />
               Sesi Berikutnya · ±15 Menit
             </span>
           </div>
           <div>
             <h2 className="text-title leading-snug">Sesi 3: Bagaimana IMS Menular</h2>
-            <p className="mt-1.5 text-small text-on-primary/90">
+            <p className="mt-1.5 text-small opacity-85">
               Pahami fakta penularan lewat cerita singkat, kartu Fakta atau Mitos, dan kuis ringan tanpa takut salah.
             </p>
           </div>
           <div className="flex flex-col gap-2.5 pt-1">
             <Link
               to="/belajar/sesi/3"
-              className="inline-flex min-h-touch w-full items-center justify-center gap-2 rounded-button bg-surface px-5 text-body-strong font-bold text-primary-strong shadow-1 transition hover:opacity-95"
+              className="sahaja-hero-cta inline-flex min-h-touch w-full items-center justify-center gap-2 rounded-button px-5 text-body-strong font-bold shadow-1 transition"
             >
               <span>Mulai Sesi 3 Sekarang</span>
               <ArrowRight aria-hidden className="size-5" />
@@ -82,7 +82,7 @@ export function Beranda() {
             <button
               type="button"
               onClick={() => setDialogKelas(true)}
-              className="min-h-touch w-full rounded-button border border-on-primary/35 bg-surface/10 px-4 text-small font-semibold text-on-primary transition hover:bg-surface/20"
+              className="min-h-touch w-full rounded-button border border-white/25 bg-white/10 px-4 text-small font-semibold transition hover:bg-white/15"
             >
               Sedang di kelas? Masukkan Kode Kelas
             </button>

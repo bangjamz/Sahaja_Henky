@@ -18,7 +18,7 @@ export function Forum() {
     {
       id: 'p1',
       penulis: 'KancilPesisir',
-      isi: '[CONTOH] Aku biasanya bilang maaf belum bisa ikut sambil langsung ganti topik obrolan.',
+      isi: 'Aku biasanya bilang maaf belum bisa ikut sambil langsung ganti topik obrolan biar tetap sopan.',
       status: 'disetujui',
     },
   ])
@@ -33,7 +33,8 @@ export function Forum() {
       return
     }
     setPeringatan(null)
-    setDaftar((prev) => [{ id: `p-${Date.now()}`, penulis: 'Bintang27', isi: bersih, status: 'menunggu' }, ...prev])
+    const namaAktif = localStorage.getItem('sahaja.siswa.nama') || 'Sahabat'
+    setDaftar((prev) => [{ id: `p-${Date.now()}`, penulis: namaAktif, isi: bersih, status: 'menunggu' }, ...prev])
     setTeks('')
   }
 
