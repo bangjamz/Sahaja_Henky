@@ -165,6 +165,113 @@ class IzinOrangTuaController extends Controller
         ]);
     }
 
+    /**
+     * Impor massal (Bulk) siswa yang persetujuan orang tuanya (L02) sudah terkumpul.
+     */
+    public function imporMassal(Request $request): JsonResponse
+    {
+        /** @var User|null $user */
+        $user = $request->user();
+        if (! $user instanceof User) {
+            abort(403);
+        }
+
+        $boleh = $user->roleAssignments()
+            ->active()
+            ->whereIn('role', [
+                Role::SuperAdmin->value,
+                Role::ProgramAdmin->value,
+                Role::Researcher->value,
+                Role::ResearcherPii->value,
+                Role::SchoolAdmin->value,
+            ])
+            ->exists();
+
+        if (! $boleh) {
+            abort(403, 'Hanya Admin atau Peneliti yang dapat melakukan impor massal siswa.');
+        }
+
+        $data = $request->validate([
+            'baris' => ['required', 'array', 'min:1', 'max:200'],
+            'baris.*.student_name' => ['required', 'string', 'min:2', 'max:120'],
+            'baris.*.school_name' => ['required', 'string', 'min:2', 'max:120'],
+            'baris.*.class_name' => ['required', 'string', 'min:1', 'max:60'],
+            'baris.*.parent_name' => ['required', 'string', 'min:2', 'max:120'],
+            'baris.*.parent_email' => ['nullable', 'email', 'max:255'],
+            'baris.*.relation' => ['nullable', 'string', 'in:ayah,ibu,wali'],
+        ]);
+
+        $hasil = DB::transaction(function () use ($data, $user): array {
+            $keluaran = [];
+            foreach ($data['baris'] as $row) {
+                $class = self::siapkanKelasUntuk((string) $row['school_name'], (string) $row['class_name']);
+                $urutan = Student::query()->count() + 1;
+                $respCode = sprintf('SHJ-%04d', $urutan);
+                while (Student::query()->where('resp_code', $respCode)->exists()) {
+                    $urutan++;
+                    $respCode = sprintf('SHJ-%04d', $urutan);
+                }
+
+                $plainCode = AuthSiswaController::buatKodeEnamKarakter();
+                $consentCode = 'L02-'.strtoupper(Str::random(10));
+
+                $student = Student::query()->create([
+                    'class_id' => $class->id,
+                    'resp_code' => $respCode,
+                    'status' => 'invited',
+                    'parent_consent_at' => now(),
+                ]);
+
+                ParentConsent::query()->create([
+                    'student_id' => $student->id,
+                    'consent_code' => $consentCode,
+                    'parent_name_enc' => trim((string) $row['parent_name']),
+                    'parent_email_enc' => strtolower(trim((string) ($row['parent_email'] ?? 'tercatat-offline@appsahaja.my.id'))),
+                    'student_name_enc' => trim((string) $row['student_name']),
+                    'relation' => (string) ($row['relation'] ?? 'ibu'),
+                    'school_name' => trim((string) $row['school_name']),
+                    'class_name' => trim((string) $row['class_name']),
+                    'agreed_at' => now(),
+                ]);
+
+                DB::table('activation_codes')->insert([
+                    'code_hash' => hash('sha256', $plainCode),
+                    'student_id' => $student->id,
+                    'expires_at' => now()->addDays(30),
+                    'used_at' => null,
+                ]);
+
+                $keluaran[] = [
+                    'student_name' => trim((string) $row['student_name']),
+                    'school_name' => trim((string) $row['school_name']),
+                    'class_name' => trim((string) $row['class_name']),
+                    'resp_code' => $respCode,
+                    'consent_code' => $consentCode,
+                    'kode_aktivasi' => $plainCode,
+                ];
+            }
+
+            DB::table('audit_log')->insert([
+                'user_id' => $user->id,
+                'action' => 'student.bulk_imported',
+                'target' => 'count:'.count($keluaran),
+                'created_at' => now(),
+            ]);
+
+            return $keluaran;
+        });
+
+        return response()->json([
+            'total_dibuat' => count($hasil),
+            'kartu' => $hasil,
+        ], 201);
+    }
+
+    public static function siapkanKelasUntuk(string $schoolName, string $className): SchoolClass
+    {
+        return (new self)->siapkanKelas($schoolName, $className);
+    }
+
     private function siapkanKelas(string $schoolName, string $className): SchoolClass
     {
         $org = Organization::query()->firstOrCreate(

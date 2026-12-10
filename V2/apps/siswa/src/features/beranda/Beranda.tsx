@@ -38,7 +38,9 @@ export function Beranda() {
             <span className="inline-block rounded-pill bg-surface/20 px-3 py-1 text-label">
               {t('beranda.tahap_contoh')}
             </span>
-            <h1 className="mt-2 text-title">{t('beranda.sapaan', { nama: 'Bintang27' })}</h1>
+            <h1 className="mt-2 text-title">
+              {t('beranda.sapaan', { nama: localStorage.getItem('sahaja.siswa.nama') || 'Bintang27' })}
+            </h1>
             <p className="mt-0.5 text-small text-on-primary/90">
               {t('beranda.ketuk_maskot', { maskot: namaMaskot })}
             </p>
@@ -80,14 +82,14 @@ export function Beranda() {
           <div className="h-2 rounded-pill bg-border" />
           <div className="h-2 rounded-pill bg-border" />
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-1 gap-2.5 tablet:grid-cols-2">
           <Link
             to="/belajar"
-            className="inline-flex min-h-touch flex-1 items-center justify-center rounded-button bg-primary-strong px-4 text-body-strong text-on-primary shadow-1"
+            className="inline-flex min-h-touch w-full items-center justify-center rounded-button bg-primary-strong px-4 text-center text-body-strong text-on-primary shadow-1"
           >
             {t('beranda.lanjut_sesi')}
           </Link>
-          <Tombol varian="kedua" onClick={() => setDialogKelas(true)}>
+          <Tombol varian="kedua" className="w-full justify-center" onClick={() => setDialogKelas(true)}>
             {t('beranda.gabung_kelas')}
           </Tombol>
         </div>

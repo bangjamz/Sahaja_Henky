@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Situs;
 
 use App\Http\Controllers\Controller;
 use App\Models\ParentConsent;
+use App\Models\Student;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
 use Illuminate\View\View;
@@ -62,6 +63,27 @@ class SitusController extends Controller
 
         return response()
             ->view('situs.izin-orangtua-cetak', ['consent' => $consent])
+            ->header('X-Robots-Tag', 'noindex, nofollow');
+    }
+
+    public function sertifikat(string $kode): Response
+    {
+        $student = Student::query()
+            ->where('certificate_code', strtoupper(trim($kode)))
+            ->firstOrFail();
+
+        $consent = ParentConsent::query()
+            ->where('student_id', $student->id)
+            ->latest('agreed_at')
+            ->first();
+
+        $namaTampil = $consent?->student_name_enc ?: ($student->pseudonym ?: $student->resp_code);
+
+        return response()
+            ->view('situs.sertifikat', [
+                'student' => $student,
+                'namaTampil' => $namaTampil,
+            ])
             ->header('X-Robots-Tag', 'noindex, nofollow');
     }
 

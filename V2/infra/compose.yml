@@ -21,6 +21,8 @@ services:
         condition: service_healthy
       redis:
         condition: service_started
+    volumes:
+      - uploads-data:/var/www/backend/public/unggahan
     networks: [internal]
 
   web:
@@ -28,6 +30,8 @@ services:
       context: ..
       dockerfile: infra/docker/web/Dockerfile
     depends_on: [php]
+    volumes:
+      - uploads-data:/var/www/backend/public/unggahan:ro
     networks: [internal]
 
   queue:
@@ -66,3 +70,4 @@ networks:
 volumes:
   db-data:
   redis-data:
+  uploads-data:

@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\AuthStafController;
 use App\Http\Controllers\Api\IzinOrangTuaController;
 use App\Http\Controllers\Api\KelasController;
 use App\Http\Controllers\Api\KelolaStafController;
+use App\Http\Controllers\Api\KontenSesiController;
 use App\Http\Controllers\Api\ModerasiController;
 use App\Http\Controllers\Api\PenelitianController;
 use App\Http\Controllers\Api\SiswaSayaController;
@@ -21,7 +22,8 @@ Route::middleware('throttle:20,1')->group(function (): void {
     Route::post('/auth/lupa-sandi', [AuthStafController::class, 'lupaSandi'])->name('auth.lupa-sandi');
     Route::post('/auth/reset-sandi', [AuthStafController::class, 'resetSandi'])->name('auth.reset-sandi');
 
-    // Aktivasi dan masuk ulang siswa (tanpa email anak).
+    // Aktivasi, daftar 1 pintu ala EULA, dan masuk ulang siswa.
+    Route::post('/siswa/daftar', [AuthSiswaController::class, 'daftar'])->name('siswa.daftar');
     Route::post('/siswa/aktivasi', [AuthSiswaController::class, 'aktivasi'])->name('siswa.aktivasi');
     Route::post('/siswa/masuk', [AuthSiswaController::class, 'masuk'])->name('siswa.masuk');
 
@@ -29,8 +31,14 @@ Route::middleware('throttle:20,1')->group(function (): void {
     Route::post('/izin-orangtua', [IzinOrangTuaController::class, 'simpan'])->name('izin-orangtua.simpan');
 });
 
+// Konten edukasi 8 sesi (publik baca untuk S1 siswa dan proyektor S2).
+Route::get('/konten/sesi', [KontenSesiController::class, 'index'])->name('konten.sesi.index');
+Route::get('/konten/sesi/{nomor}', [KontenSesiController::class, 'show'])->name('konten.sesi.show');
+
 Route::middleware(['auth:sanctum', 'siswa'])->group(function (): void {
     Route::get('/siswa/saya', SiswaSayaController::class)->name('siswa.saya');
+    Route::post('/siswa/profil', [AuthSiswaController::class, 'perbaruiProfil'])->name('siswa.profil');
+    Route::post('/siswa/sertifikat', [AuthSiswaController::class, 'terbitkanSertifikat'])->name('siswa.sertifikat');
     Route::post('/siswa/perasaan', [AktivitasSiswaController::class, 'simpanPerasaan'])->name('siswa.perasaan');
     Route::post('/siswa/bantuan', [AktivitasSiswaController::class, 'mintaBicaraGuru'])->name('siswa.bantuan');
     Route::post('/siswa/forum', [AktivitasSiswaController::class, 'kirimForum'])->name('siswa.forum');
@@ -46,7 +54,10 @@ Route::middleware(['auth:sanctum', 'staf'])->group(function (): void {
     Route::delete('/staf/{user}/peran/{assignment}', [KelolaStafController::class, 'revokeRole'])->name('staf.revoke-role');
 
     Route::get('/staf/izin-orangtua', [IzinOrangTuaController::class, 'daftar'])->name('staf.izin-orangtua.index');
+    Route::post('/staf/siswa/bulk', [IzinOrangTuaController::class, 'imporMassal'])->name('staf.siswa.bulk');
     Route::post('/staf/siswa/{student}/reset-pin', [AuthSiswaController::class, 'resetPin'])->name('staf.siswa.reset-pin');
+    Route::put('/staf/konten/sesi/{nomor}', [KontenSesiController::class, 'update'])->name('staf.konten.sesi.update');
+    Route::post('/staf/konten/unggah-gambar', [KontenSesiController::class, 'unggahGambar'])->name('staf.konten.unggah-gambar');
 
     Route::get('/kelas/{kelas}', [KelasController::class, 'show'])->name('kelas.show');
     Route::get('/moderasi/{kelas}', [ModerasiController::class, 'antreanKelas'])->name('moderasi.kelas');

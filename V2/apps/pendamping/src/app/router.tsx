@@ -3,6 +3,7 @@ import { AkunDanMasuk } from '../features/auth/AkunDanMasuk'
 import { BerandaPendamping } from '../features/beranda/BerandaPendamping'
 import { LogbookObservasi } from '../features/kelas/LogbookObservasi'
 import { SesiDanKelas } from '../features/kelas/SesiDanKelas'
+import { KelolaKonten } from '../features/kelola/KelolaKonten'
 import { KelolaPengguna } from '../features/kelola/KelolaPengguna'
 import { KelolaSiswa } from '../features/kelola/KelolaSiswa'
 import { Lainnya } from '../features/lainnya/Lainnya'
@@ -41,7 +42,7 @@ export const rute: RouteObject[] = [
       { path: 'ekspor', element: <EksporData /> },
       sementara('kelola/sekolah', 'nav.sekolah'),
       { path: 'kelola/siswa', element: <KelolaSiswa /> },
-      sementara('kelola/konten', 'nav.konten'),
+      { path: 'kelola/konten', element: <KelolaKonten /> },
       { path: 'kelola/pengguna', element: <KelolaPengguna /> },
       { path: 'bantuan', element: <BantuanDanPanduan /> },
       sementara('notifikasi', 'nav.notifikasi'),

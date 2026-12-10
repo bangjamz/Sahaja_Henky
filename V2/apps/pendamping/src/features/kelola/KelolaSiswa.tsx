@@ -21,11 +21,26 @@ interface ItemConsent {
   tautan_cetak_bukti: string
 }
 
+interface KartuBulk {
+  student_name: string
+  school_name: string
+  class_name: string
+  resp_code: string
+  consent_code: string
+  kode_aktivasi: string
+}
+
 export function KelolaSiswa() {
   const token = ambilTokenStaf()
   const [daftar, setDaftar] = useState<ItemConsent[]>([])
   const [pesan, setPesan] = useState<string | null>(null)
   const [galat, setGalat] = useState<string | null>(null)
+  const [tampilBulk, setTampilBulk] = useState(false)
+  const [teksBulk, setTeksBulk] = useState(
+    'Andi Saputra, SMPN 1 Pati, 8A, Ibu Rina, rina@contoh.id\nSiti Rahma, SMPN 1 Pati, 8A, Bapak Budi, budi@contoh.id',
+  )
+  const [kartuBulk, setKartuBulk] = useState<KartuBulk[]>([])
+  const [memuatBulk, setMemuatBulk] = useState(false)
   const tautanL02 = `${window.location.origin}/izin-orangtua`
 
   const [segarkan, setSegarkan] = useState(0)
@@ -77,18 +92,72 @@ export function KelolaSiswa() {
     }
   }
 
+  async function prosesBulk() {
+    if (!token) {
+      setGalat('Silakan masuk sebagai Admin atau Peneliti untuk melakukan impor massal.')
+      return
+    }
+    const baris = teksBulk
+      .split('\n')
+      .map((l) => l.trim())
+      .filter(Boolean)
+      .map((line) => {
+        const [student_name = '', school_name = '', class_name = '', parent_name = '', parent_email = ''] =
+          line.split(/[,;\t]/).map((s) => s.trim())
+        return {
+          student_name,
+          school_name,
+          class_name,
+          parent_name,
+          parent_email: parent_email || undefined,
+          relation: 'ibu',
+        }
+      })
+      .filter((r) => r.student_name && r.school_name && r.class_name && r.parent_name)
+
+    if (baris.length === 0) {
+      setGalat('Format minimal per baris: Nama Siswa, Nama Sekolah, Kelas, Nama Orang Tua, Email Orang Tua (opsional).')
+      return
+    }
+
+    setMemuatBulk(true)
+    setGalat(null)
+    setPesan(null)
+    try {
+      const res = await fetch('/api/staf/siswa/bulk', {
+        method: 'POST',
+        headers: headerAuthStaf(),
+        body: JSON.stringify({ baris }),
+      })
+      const data = (await res.json()) as { total_dibuat?: number; kartu?: KartuBulk[]; message?: string }
+      if (!res.ok) {
+        throw new Error(data.message ?? 'Gagal melakukan impor massal siswa.')
+      }
+      setKartuBulk(data.kartu ?? [])
+      setPesan(`Berhasil mendaftarkan ${data.total_dibuat ?? 0} siswa sekaligus. Kartu kode siap dicetak di bawah.`)
+      setSegarkan((n) => n + 1)
+    } catch (err) {
+      setGalat(err instanceof Error ? err.message : 'Gagal impor massal.')
+    } finally {
+      setMemuatBulk(false)
+    }
+  }
+
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h1 className="text-title text-text">{t('nav.siswa')}</h1>
           <p className="mt-1 text-small text-text-muted">
-            Daftar persetujuan orang tua digital (Informed Consent L02), bukti cetak KEPK, dan reset PIN siswa.
+            Daftar persetujuan orang tua (Informed Consent L02), impor massal (bulk) siswa, bukti cetak KEPK, dan reset PIN siswa.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <Tombol varian="kedua" onClick={() => setTampilBulk((v) => !v)}>
+            {tampilBulk ? 'Tutup Impor Massal (Bulk)' : 'Impor Massal Siswa (Bulk)'}
+          </Tombol>
           <Tombol varian="kedua" onClick={() => void salinTautanL02()}>
-            Salin Tautan Izin Orang Tua (L02)
+            Salin Tautan Izin Orang Tua
           </Tombol>
           <a
             href="/izin-orangtua"
@@ -100,6 +169,46 @@ export function KelolaSiswa() {
           </a>
         </div>
       </div>
+
+      {tampilBulk && (
+        <Kartu className="flex flex-col gap-3">
+          <h2 className="text-subtitle text-text">Impor Massal (Bulk) Siswa dengan Persetujuan Orang Tua</h2>
+          <p className="text-small text-text-muted">
+            Tempel daftar dari Excel atau CSV (satu siswa per baris, dipisah koma atau tab):{' '}
+            <strong>Nama Siswa, Nama Sekolah, Kelas, Nama Orang Tua, Email Orang Tua (opsional)</strong>.
+          </p>
+          <textarea
+            rows={5}
+            value={teksBulk}
+            onChange={(e) => setTeksBulk(e.target.value)}
+            className="w-full rounded-input border border-border bg-surface p-3 font-mono text-small text-text"
+          />
+          <div className="flex flex-wrap gap-2">
+            <Tombol memuat={memuatBulk} onClick={() => void prosesBulk()}>
+              Daftarkan Semua Siswa dan Buat Kode Aktivasi
+            </Tombol>
+            {kartuBulk.length > 0 && (
+              <Tombol varian="kedua" onClick={() => window.print()}>
+                Cetak Kartu Kode ({kartuBulk.length} siswa)
+              </Tombol>
+            )}
+          </div>
+          {kartuBulk.length > 0 && (
+            <div className="grid grid-cols-1 gap-3 pt-2 tablet:grid-cols-2 desktop:grid-cols-4">
+              {kartuBulk.map((k) => (
+                <div key={k.resp_code} className="rounded-card border-2 border-dashed border-primary-strong bg-bg p-3 text-center">
+                  <div className="text-label font-semibold text-text-muted">{k.school_name} · {k.class_name}</div>
+                  <div className="mt-1 font-bold text-text">{k.student_name}</div>
+                  <div className="my-2 rounded-button bg-surface py-1.5 text-heading font-extrabold tracking-widest text-primary-strong">
+                    {k.kode_aktivasi}
+                  </div>
+                  <div className="text-label text-text-muted">Kode: {k.resp_code}</div>
+                </div>
+              ))}
+            </div>
+          )}
+        </Kartu>
+      )}
 
       {pesan && <LabelStatus jenis="terkirim" teks={pesan} />}
       {galat && <LabelStatus jenis="menunggu" teks={galat} />}

@@ -1,34 +1,68 @@
 import { Imersif, Kartu, LabelStatus, Tombol } from '@sahaja/ui'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { t } from '../../teks'
 
-const KARTU_PAHAMI = [
-  {
-    judul: 'Kenapa info yang tepat bikin tenang?',
-    isi: '[CONTOH] Banyak kabar soal kesehatan remaja beredar di media sosial. Dengan tahu faktanya, kamu tidak mudah panik dan bisa menjaga diri.',
-  },
-  {
-    judul: 'Bukan cara penularan IMS',
-    isi: '[CONTOH] Infeksi Menular Seksual (IMS) tidak menular lewat jabat tangan, makan bersama, duduk sebangku, atau gigitan nyamuk.',
-  },
-  {
-    judul: 'Suara Remaja Pati',
-    isi: '[DATA BELUM ADA] Slot kutipan anonim hasil wawancara siswa SMP di Eks-Karesidenan Pati pada tahap Analysis.',
-  },
-]
+interface KartuFaktaMitos {
+  pernyataan: string
+  status: string
+  penjelasan: string
+}
+
+interface SoalKuis {
+  pertanyaan: string
+  opsi: string[]
+  benar: number
+  penjelasan: string
+}
+
+interface KontenSesiApi {
+  session_number: number
+  title: string
+  summary: string
+  body_html: string
+  steps: string[]
+  myth_facts: KartuFaktaMitos[]
+  quiz: SoalKuis[]
+}
 
 export function DetailSesi() {
   const { no = '3' } = useParams()
   const navigate = useNavigate()
+  const [konten, setKonten] = useState<KontenSesiApi | null>(null)
   const [langkah, setLangkah] = useState(0)
-  const [kartuIdx, setKartuIdx] = useState(0)
-  const [flipTerbuka, setFlipTerbuka] = useState(false)
-  const [chatPilihan, setChatPilihan] = useState<number | null>(null)
-  const [kuisPilihan, setKuisPilihan] = useState<'benar' | 'belum' | null>(null)
+  const [flipTerbuka, setFlipTerbuka] = useState<Record<number, boolean>>({})
+  const [jawabanKuis, setJawabanKuis] = useState<Record<number, number>>({})
   const [tugasSelesai, setTugasSelesai] = useState(false)
 
-  const daftarLangkah = ['Buka', 'Pahami', 'Latih', 'Bahas', 'Cek dan Renung', 'Bawa Pulang']
+  useEffect(() => {
+    let batal = false
+    async function ambil() {
+      try {
+        const res = await fetch(`/api/konten/sesi/${no}`, { headers: { Accept: 'application/json' } })
+        if (!batal && res.ok) {
+          const data = (await res.json()) as KontenSesiApi
+          setKonten(data)
+        }
+      } catch {
+        // Tetap tampilkan cadangan lokal jika offline.
+      }
+    }
+    void ambil()
+    return () => {
+      batal = true
+    }
+  }, [no])
+
+  const daftarLangkah = ['Buka', 'Pahami', 'Fakta/Mitos', 'Bahas', 'Kuis', 'Bawa Pulang']
+  const judulSesi = konten?.title ?? `Sesi ${no}`
+  const ringkasanSesi =
+    konten?.summary ?? 'Materi edukasi kesehatan remaja bersama Saja dan Haja.'
+  const htmlMateri =
+    konten?.body_html ??
+    '<p>Tarik napas pelan dan nikmati sesi belajarmu bersama Saja dan Haja hari ini.</p>'
+  const faktaMitos = konten?.myth_facts ?? []
+  const daftarKuis = konten?.quiz ?? []
 
   return (
     <Imersif
@@ -38,7 +72,7 @@ export function DetailSesi() {
         total: 6,
         label: `Sesi ${no} · Langkah ${langkah + 1} dari 6 (${daftarLangkah[langkah]})`,
       }}
-      keluar={{ label: t('umum.keluar'), onKlik: () => navigate('/belajar') }}
+      keluar={{ label: t('umum.keluar'), onKlik: () => void navigate('/belajar') }}
     >
       <div className="flex flex-col gap-4">
         <div className="grid grid-cols-6 gap-1.5" aria-hidden="true">
@@ -58,136 +92,141 @@ export function DetailSesi() {
 
         {langkah === 0 && (
           <Kartu className="flex flex-col gap-3">
-            <h1 className="text-title text-text">Langkah 1: Buka (10 menit)</h1>
-            <p className="text-body text-text-muted">
-              [CONTOH] Tarik napas pelan, ingat kesepakatan kelas untuk saling menghargai, dan pastikan kamu merasa aman selama belajar hari ini.
-            </p>
-            <Tombol onClick={() => setLangkah(1)}>Lanjut ke Pahami</Tombol>
+            <span className="w-fit rounded-pill bg-secondary-soft px-3 py-1 text-label text-secondary">
+              Sesi {no}
+            </span>
+            <h1 className="text-title text-text">{judulSesi}</h1>
+            <p className="text-body text-text-muted">{ringkasanSesi}</p>
+            <Tombol onClick={() => setLangkah(1)}>Lanjut ke Materi</Tombol>
           </Kartu>
         )}
 
         {langkah === 1 && (
           <Kartu className="flex flex-col gap-4 overflow-hidden p-0">
-            <img src="/aset/ilustrasi-sesi3.png" alt="Ilustrasi diskusi siswa SMP" className="h-48 w-full object-cover" />
+            <img src="/aset/ilustrasi-sesi3.png" alt="Ilustrasi belajar remaja" className="h-44 w-full object-cover" />
             <div className="flex flex-col gap-3 p-5 pt-0">
-              <span className="w-fit rounded-pill bg-secondary-soft px-3 py-1 text-label text-secondary">
-                Kartu {kartuIdx + 1} dari {KARTU_PAHAMI.length}
-              </span>
-              <h1 className="text-heading text-text">{KARTU_PAHAMI[kartuIdx]?.judul}</h1>
-              <p className="text-body text-text-muted">{KARTU_PAHAMI[kartuIdx]?.isi}</p>
-              <div className="flex gap-2">
-                <Tombol varian="kedua" disabled={kartuIdx === 0} onClick={() => setKartuIdx((i) => Math.max(0, i - 1))}>
+              <h1 className="text-heading text-text">Materi Inti: {judulSesi}</h1>
+              <div
+                className="space-y-3 text-body text-text [&_img]:max-w-full [&_img]:rounded-card [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5"
+                dangerouslySetInnerHTML={{ __html: htmlMateri }}
+              />
+              <div className="grid grid-cols-2 gap-2.5 pt-2">
+                <Tombol varian="kedua" className="w-full justify-center" onClick={() => setLangkah(0)}>
                   {t('umum.kembali')}
                 </Tombol>
-                {kartuIdx < KARTU_PAHAMI.length - 1 ? (
-                  <Tombol onClick={() => setKartuIdx((i) => i + 1)}>Kartu berikutnya</Tombol>
-                ) : (
-                  <Tombol onClick={() => setLangkah(2)}>Lanjut ke Latih (CBT)</Tombol>
-                )}
+                <Tombol className="w-full justify-center" onClick={() => setLangkah(2)}>
+                  Lanjut Fakta/Mitos
+                </Tombol>
               </div>
             </div>
           </Kartu>
         )}
 
         {langkah === 2 && (
-          <div className="flex flex-col gap-4">
-            <Kartu className="flex flex-col gap-3">
-              <span className="w-fit rounded-pill bg-secondary-soft px-3 py-1 text-label text-secondary">
-                Fakta atau Mitos?
-              </span>
-              <button
-                type="button"
-                onClick={() => setFlipTerbuka((f) => !f)}
-                className="rounded-button border border-border bg-primary-soft/60 p-4 text-left"
-              >
-                <p className="text-body-strong text-text">
-                  {flipTerbuka
-                    ? '[CONTOH] Mitos! Makan bersama atau berbagi buku tidak menularkan IMS.'
-                    : '[CONTOH] "Makan dari piring yang sama bisa langsung menularkan IMS." (Ketuk untuk membuka jawaban)'}
-                </p>
-              </button>
-            </Kartu>
-
-            <Kartu className="flex flex-col gap-3">
-              <div className="flex items-center gap-3">
-                <img src="/aset/maskot-haja.png" alt="Haja" className="size-12 rounded-button object-cover" />
-                <div>
-                  <h1 className="text-body-strong text-text">Chat-Story CBT: Keputusanku</h1>
-                  <p className="text-small text-text-muted">Latihan respon asertif bareng Haja</p>
-                </div>
-              </div>
-              <p className="rounded-input bg-primary-soft p-3 text-small text-text">
-                [CONTOH] Haja: Kalau ada teman ngajak hal yang bikin kamu tidak nyaman sambil bilang semua anak juga melakukannya, responmu apa?
-              </p>
-              <div className="flex flex-col gap-2">
-                <Tombol varian="kedua" onClick={() => setChatPilihan(1)}>
-                  A. Menolak sopan dan alihkan pembicaraan
-                </Tombol>
-                <Tombol varian="kedua" onClick={() => setChatPilihan(2)}>
-                  B. Menjauh dulu lalu cerita ke orang dewasa yang kupercaya
-                </Tombol>
-              </div>
-              {chatPilihan !== null && (
-                <LabelStatus jenis="terkirim" teks="Pilihanmu mantap! Kamu tetap pegang kendali atas keputusanmu sendiri." />
-              )}
-              <Tombol onClick={() => setLangkah(3)}>Lanjut ke Bahas</Tombol>
-            </Kartu>
+          <div className="flex flex-col gap-3">
+            <h1 className="text-title text-text">Fakta atau Mitos?</h1>
+            {faktaMitos.map((item, idx) => (
+              <Kartu key={idx} className="flex flex-col gap-3">
+                <p className="text-body-strong text-text">{item.pernyataan}</p>
+                {flipTerbuka[idx] ? (
+                  <div className="rounded-input border border-border bg-bg p-3 text-small text-text">
+                    <span className="inline-block rounded-pill bg-primary-soft px-2.5 py-0.5 text-label font-semibold text-primary-strong">
+                      {item.status}
+                    </span>
+                    <p className="mt-1.5 text-text-muted">{item.penjelasan}</p>
+                  </div>
+                ) : (
+                  <Tombol
+                    varian="kedua"
+                    onClick={() => setFlipTerbuka((f) => ({ ...f, [idx]: true }))}
+                  >
+                    Ketuk untuk Lihat Penjelasan
+                  </Tombol>
+                )}
+              </Kartu>
+            ))}
+            <Tombol onClick={() => setLangkah(3)}>Lanjut ke Diskusi</Tombol>
           </div>
         )}
 
         {langkah === 3 && (
           <Kartu className="flex flex-col gap-3">
-            <h1 className="text-title text-text">Langkah 4: Bahas di Kelas (15 menit)</h1>
+            <h1 className="text-title text-text">Bahas Bersama Kelas</h1>
             <p className="text-body text-text-muted">
-              [CONTOH] Pertanyaan pemantik: Menurutmu, kenapa mitos soal kesehatan remaja cepat menyebar di media sosial, dan bagaimana cara mengecek kebenarannya?
+              Punya pertanyaan yang masih bikin penasaran soal {judulSesi}? Kamu bisa menanyakannya dengan aman memakai nama samaran di Ruang Forum.
             </p>
-            <Tombol onClick={() => setLangkah(4)}>Lanjut ke Cek dan Renung</Tombol>
+            <div className="grid grid-cols-2 gap-2.5">
+              <Tombol varian="kedua" className="w-full justify-center" onClick={() => void navigate('/forum')}>
+                Buka Forum
+              </Tombol>
+              <Tombol className="w-full justify-center" onClick={() => setLangkah(4)}>
+                Lanjut ke Kuis
+              </Tombol>
+            </div>
           </Kartu>
         )}
 
         {langkah === 4 && (
-          <Kartu className="flex flex-col gap-3">
-            <h1 className="text-title text-text">Langkah 5: Kuis Singkat [CONTOH]</h1>
-            <p className="text-body-strong text-text">Manakah yang BUKAN cara penularan IMS?</p>
-            <Tombol varian="kedua" onClick={() => setKuisPilihan('benar')}>
-              Belajar bareng dan pinjam alat tulis di kelas
-            </Tombol>
-            <Tombol varian="kedua" onClick={() => setKuisPilihan('belum')}>
-              Perilaku berisiko tanpa perlindungan
-            </Tombol>
-            {kuisPilihan === 'benar' && (
-              <LabelStatus jenis="terkirim" teks="Tepat sekali! Aktivitas sosial biasa di sekolah tidak menularkan IMS." />
-            )}
-            {kuisPilihan === 'belum' && (
-              <div className="rounded-input border border-caution bg-caution-soft p-3 text-small text-text">
-                Belum tepat. Aktivitas sehari-hari seperti belajar bersama tidak menularkan IMS.
-              </div>
-            )}
+          <div className="flex flex-col gap-3">
+            <h1 className="text-title text-text">Kuis Ringan</h1>
+            {daftarKuis.map((soal, sIdx) => {
+              const dipilih = jawabanKuis[sIdx]
+              return (
+                <Kartu key={sIdx} className="flex flex-col gap-3">
+                  <p className="text-body-strong text-text">
+                    {sIdx + 1}. {soal.pertanyaan}
+                  </p>
+                  <div className="flex flex-col gap-2">
+                    {soal.opsi.map((teksOpsi, oIdx) => (
+                      <button
+                        key={oIdx}
+                        type="button"
+                        onClick={() => setJawabanKuis((j) => ({ ...j, [sIdx]: oIdx }))}
+                        className={[
+                          'min-h-touch rounded-button border px-3 py-2 text-left text-small transition',
+                          dipilih === oIdx
+                            ? 'border-primary-strong bg-primary-soft font-semibold text-primary-strong'
+                            : 'border-border bg-surface text-text hover:bg-bg',
+                        ].join(' ')}
+                      >
+                        {teksOpsi}
+                      </button>
+                    ))}
+                  </div>
+                  {dipilih !== undefined && (
+                    <LabelStatus
+                      jenis={dipilih === soal.benar ? 'terkirim' : 'menunggu'}
+                      teks={
+                        dipilih === soal.benar
+                          ? `Tepat sekali! ${soal.penjelasan}`
+                          : `Hampir tepat, yuk simak penjelasannya: ${soal.penjelasan}`
+                      }
+                    />
+                  )}
+                </Kartu>
+              )
+            })}
             <Tombol onClick={() => setLangkah(5)}>Lanjut ke Bawa Pulang</Tombol>
-          </Kartu>
+          </div>
         )}
 
         {langkah === 5 && (
           <Kartu className="flex flex-col gap-3">
-            <h1 className="text-title text-text">Langkah 6: Bawa Pulang</h1>
-            <ul className="list-disc space-y-1 pl-5 text-small text-text-muted">
-              <li>IMS tidak menular lewat aktivitas sosial sehari-hari.</li>
-              <li>Kamu berhak menolak ajakan yang membuat tidak nyaman.</li>
-              <li>Selalu cek informasi dari sumber tepercaya atau Guru BK.</li>
-            </ul>
-            <label className="flex cursor-pointer items-center gap-2 text-small text-text">
-              <input
-                type="checkbox"
-                checked={tugasSelesai}
-                onChange={(e) => setTugasSelesai(e.target.checked)}
-                className="size-5 accent-primary-strong"
-              />
-              <span>Aku siap menjalankan tugas rumah minggu ini</span>
-            </label>
-            <div className="rounded-input border border-border bg-primary-soft/50 p-3 text-small text-text">
-              Ajak ngobrol orang di rumah: bagikan tautan Kartu Obrolan Keluarga minggu ke-{no} (tanpa akun dan tanpa data pribadimu).
+            <h1 className="text-title text-text">Sesi {no} Tuntas!</h1>
+            <p className="text-body text-text-muted">
+              Keren! Kamu sudah menyelesaikan seluruh langkah pada {judulSesi}.
+            </p>
+            {tugasSelesai && (
+              <LabelStatus jenis="terkirim" teks="Progres sesi tercatat di perangkatmu." />
+            )}
+            <div className="grid grid-cols-2 gap-2.5">
+              <Tombol varian="kedua" className="w-full justify-center" onClick={() => setTugasSelesai(true)}>
+                Tandai Selesai
+              </Tombol>
+              <Tombol className="w-full justify-center" onClick={() => void navigate('/belajar')}>
+                Kembali ke Peta
+              </Tombol>
             </div>
-            <Tombol onClick={() => navigate('/belajar')}>Selesaikan Sesi {no}</Tombol>
           </Kartu>
         )}
       </div>
