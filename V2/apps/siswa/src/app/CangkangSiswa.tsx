@@ -1,5 +1,6 @@
 import { Cangkang, PitaOffline } from '@sahaja/ui'
-import { Bell, LifeBuoy } from 'lucide-react'
+import { Bell, LifeBuoy, Moon, Sun, User } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { PanelMingguIni } from '../features/beranda/PanelMingguIni'
 import { t } from '../teks'
@@ -7,10 +8,34 @@ import { navSamping, navUtama } from './nav'
 import { Tautan } from './Tautan'
 
 const kelasAksi =
-  'inline-flex size-touch items-center justify-center rounded-pill text-text hover:bg-bg'
+  'inline-flex size-10 items-center justify-center rounded-full text-text hover:bg-bg transition'
+
+function bacaTemaGelap(): boolean {
+  try {
+    return localStorage.getItem('sahaja.tema') === 'gelap'
+  } catch {
+    return false
+  }
+}
 
 export function CangkangSiswa() {
   const { pathname } = useLocation()
+  const [gelap, setGelap] = useState(bacaTemaGelap)
+
+  useEffect(() => {
+    const el = document.documentElement
+    if (gelap) {
+      el.setAttribute('data-tema', 'gelap')
+    } else {
+      el.removeAttribute('data-tema')
+    }
+    try {
+      localStorage.setItem('sahaja.tema', gelap ? 'gelap' : 'terang')
+    } catch {
+      // Abaikan di mode privat.
+    }
+  }, [gelap])
+
   return (
     <>
       <PitaOffline teks={t('umum.offline')} />
@@ -28,16 +53,33 @@ export function CangkangSiswa() {
           lompatKeIsi: t('cangkang.lompat'),
         }}
         aksiAtas={
-          <>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setGelap((g) => !g)}
+              aria-label={gelap ? 'Aktifkan mode terang' : 'Aktifkan mode malam'}
+              title={gelap ? 'Mode Terang' : 'Mode Malam'}
+              className={kelasAksi}
+            >
+              {gelap ? <Sun aria-hidden className="size-5" /> : <Moon aria-hidden className="size-5" />}
+            </button>
             <Tautan href="/bantuan" className={kelasAksi}>
-              <LifeBuoy aria-hidden className="size-6" />
+              <LifeBuoy aria-hidden className="size-5" />
               <span className="sr-only">{t('cangkang.bantuan')}</span>
             </Tautan>
             <Tautan href="/notifikasi" className={kelasAksi}>
-              <Bell aria-hidden className="size-6" />
+              <Bell aria-hidden className="size-5" />
               <span className="sr-only">{t('cangkang.notifikasi')}</span>
             </Tautan>
-          </>
+            <Tautan
+              href="/aku"
+              title="Akun"
+              className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-strong text-on-primary transition hover:opacity-90"
+            >
+              <User aria-hidden className="size-5" />
+              <span className="sr-only">{t('nav.aku')}</span>
+            </Tautan>
+          </div>
         }
         panelKonteks={pathname === '/' ? <PanelMingguIni /> : undefined}
       >

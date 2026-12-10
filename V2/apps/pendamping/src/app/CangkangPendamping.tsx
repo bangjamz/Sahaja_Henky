@@ -1,17 +1,49 @@
 import { Cangkang, PitaOffline } from '@sahaja/ui'
-import { Bell, CircleUserRound, HelpCircle } from 'lucide-react'
+import { Bell, HelpCircle, Moon, Sun, User } from 'lucide-react'
+import { useEffect, useState } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { ambilProfilStaf } from '../features/auth/authStore'
 import { t } from '../teks'
 import { navSamping, navUtama } from './nav'
 import { Tautan } from './Tautan'
 
-const kelasAksi =
-  'inline-flex min-h-touch items-center justify-center gap-2 rounded-button px-3 text-small font-semibold text-text hover:bg-bg'
+const kelasIkon =
+  'inline-flex size-10 items-center justify-center rounded-full text-text hover:bg-bg transition'
+
+function bacaTemaGelap(): boolean {
+  try {
+    return localStorage.getItem('sahaja.tema') === 'gelap'
+  } catch {
+    return false
+  }
+}
 
 export function CangkangPendamping() {
   const { pathname } = useLocation()
   const profil = ambilProfilStaf()
+  const [gelap, setGelap] = useState(bacaTemaGelap)
+
+  useEffect(() => {
+    const el = document.documentElement
+    if (gelap) {
+      el.setAttribute('data-tema', 'gelap')
+    } else {
+      el.removeAttribute('data-tema')
+    }
+    try {
+      localStorage.setItem('sahaja.tema', gelap ? 'gelap' : 'terang')
+    } catch {
+      // Abaikan di mode privat.
+    }
+  }, [gelap])
+
+  const inisial = profil?.name
+    ? profil.name
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((w) => w[0]?.toUpperCase() ?? '')
+        .join('')
+    : null
 
   return (
     <>
@@ -19,11 +51,14 @@ export function CangkangPendamping() {
       <Cangkang
         lebar="penuh"
         merek={
-          <span className="inline-flex items-center gap-2.5 text-body-strong text-text">
-            <span className="inline-flex size-8 items-center justify-center rounded-button bg-[#1E40AF] text-small font-bold text-white">
+          <span className="inline-flex items-center gap-2.5 text-body-strong font-bold text-text">
+            <span
+              className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-small font-extrabold shadow-sm"
+              style={{ backgroundColor: '#1E40AF', color: '#FFFFFF' }}
+            >
               S
             </span>
-            <span>{t('aplikasi.nama')}</span>
+            <span className="whitespace-nowrap">{t('aplikasi.nama')}</span>
           </span>
         }
         navUtama={navUtama}
@@ -38,21 +73,33 @@ export function CangkangPendamping() {
           lompatKeIsi: t('cangkang.lompat'),
         }}
         aksiAtas={
-          <div className="flex items-center gap-1.5">
-            <Tautan href="/bantuan" className={kelasAksi} title="Panduan dan Bantuan">
-              <HelpCircle aria-hidden className="size-5 text-text-muted" />
-              <span className="hidden tablet:inline">Panduan</span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setGelap((g) => !g)}
+              aria-label={gelap ? 'Aktifkan mode terang' : 'Aktifkan mode malam'}
+              title={gelap ? 'Mode Terang' : 'Mode Malam'}
+              className={kelasIkon}
+            >
+              {gelap ? <Sun aria-hidden className="size-5" /> : <Moon aria-hidden className="size-5" />}
+            </button>
+            <Tautan href="/bantuan" className={kelasIkon} title="Panduan dan Bantuan">
+              <HelpCircle aria-hidden className="size-5" />
+              <span className="sr-only">Panduan</span>
             </Tautan>
-            <Tautan href="/notifikasi" className={kelasAksi}>
-              <Bell aria-hidden className="size-5 text-text-muted" />
+            <Tautan href="/notifikasi" className={kelasIkon} title={t('cangkang.notifikasi')}>
+              <Bell aria-hidden className="size-5" />
               <span className="sr-only">{t('cangkang.notifikasi')}</span>
             </Tautan>
             <Tautan
               href="/akun"
-              className="inline-flex min-h-touch items-center gap-2 rounded-button border border-border bg-surface px-3 text-small font-semibold text-text hover:bg-bg"
+              title={profil ? `${profil.name} (${profil.email})` : 'Masuk Akun Staf'}
+              className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-[#1E40AF] text-small font-bold text-on-primary shadow-sm transition hover:opacity-90"
             >
-              <CircleUserRound aria-hidden className="size-5 text-[#1E40AF]" />
-              <span className="max-w-44 truncate">{profil ? profil.name : 'Masuk Staf'}</span>
+              <span style={{ color: '#FFFFFF' }}>
+                {inisial ? inisial : <User aria-hidden className="size-5" />}
+              </span>
+              <span className="sr-only">{t('cangkang.akun')}</span>
             </Tautan>
           </div>
         }

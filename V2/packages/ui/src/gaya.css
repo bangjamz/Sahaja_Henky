@@ -27,6 +27,23 @@
     line-height: var(--text-body--line-height);
   }
 
+  /* Mode Malam (Dark Mode) untuk S1 Siswa dan S2 Panel */
+  html[data-tema='gelap'] {
+    --color-bg: #0b1320;
+    --color-surface: #131f33;
+    --color-text: #f1f5f9;
+    --color-text-muted: #94a3b8;
+    --color-border: #24344d;
+    --color-primary-soft: #13383a;
+    --color-secondary-soft: #172a4d;
+    --color-caution-soft: #3a2b12;
+  }
+
+  html[data-tema='gelap'] th {
+    background-color: #1c2c45 !important;
+    color: #f1f5f9 !important;
+  }
+
   :focus-visible {
     outline: 3px solid var(--color-primary);
     outline-offset: 2px;
