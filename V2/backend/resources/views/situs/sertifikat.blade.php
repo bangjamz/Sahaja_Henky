@@ -50,20 +50,28 @@
     }
     .btn-cetak:hover { filter: brightness(1.06); }
 
-    /* Kanvas A4 Landscape presisi 297:210 */
-    .kanvas {
+    /* Pembungkus skala responsif: menjaga proporsi A4 Landscape 100% utuh di HP maupun desktop */
+    .stage {
       width: 100%;
-      max-width: 1120px;
-      aspect-ratio: 297 / 210;
-      background: #ffffff;
-      border-radius: 18px;
+      max-width: 1122px;
       position: relative;
       overflow: hidden;
+      border-radius: 14px;
       box-shadow: 0 28px 65px rgba(2, 6, 23, 0.55);
+    }
+
+    /* Kanvas A4 Landscape presisi tetap 1122x794px (297:210) lalu diskalakan halus mengikuti lebar layar */
+    .kanvas {
+      width: 1122px;
+      height: 794px;
+      transform-origin: top left;
+      background: #ffffff;
+      position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 48px 64px 44px;
+      padding: 52px 72px 48px;
     }
 
     /* Aksen geometris modern Bright Coastal Youth (ramah Gen Z) */
@@ -141,7 +149,7 @@
     }
     .judul {
       margin: 16px 0 4px;
-      font-size: clamp(28px, 3.6vw, 44px);
+      font-size: 44px;
       font-weight: 800;
       letter-spacing: 0.04em;
       color: #0f172a;
@@ -180,7 +188,7 @@
       margin: 0;
       width: 100%;
       text-align: center;
-      font-size: clamp(30px, 4.2vw, 50px);
+      font-size: 48px;
       font-weight: 800;
       color: #0f766e;
       letter-spacing: -0.02em;
@@ -287,12 +295,17 @@
         padding: 0;
       }
       .toolbar { display: none; }
-      .kanvas {
+      .stage {
         max-width: none;
-        width: 297mm;
-        height: 210mm;
+        width: 297mm !important;
+        height: 210mm !important;
         border-radius: 0;
         box-shadow: none;
+      }
+      .kanvas {
+        transform: none !important;
+        width: 297mm;
+        height: 210mm;
       }
     }
   </style>
@@ -303,7 +316,8 @@
     <button type="button" class="btn-cetak" onclick="window.print()">Unduh PDF atau Cetak Sertifikat</button>
   </div>
 
-  <div class="kanvas">
+  <div class="stage" id="sertifikat-stage">
+  <div class="kanvas" id="sertifikat-kanvas">
     <div class="pita-atas"></div>
     <div class="bingkai"></div>
     <div class="aksen-kiri-atas"></div>
@@ -345,5 +359,21 @@
       </div>
     </footer>
   </div>
+  </div>
+
+  <script>
+    (function () {
+      const stage = document.getElementById('sertifikat-stage');
+      const kanvas = document.getElementById('sertifikat-kanvas');
+      function sesuaikanSkala() {
+        const lebar = stage.clientWidth;
+        const skala = Math.min(1, lebar / 1122);
+        kanvas.style.transform = 'scale(' + skala + ')';
+        stage.style.height = Math.round(794 * skala) + 'px';
+      }
+      sesuaikanSkala();
+      window.addEventListener('resize', sesuaikanSkala);
+    })();
+  </script>
 </body>
 </html>
