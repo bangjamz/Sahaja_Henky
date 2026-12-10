@@ -9,7 +9,18 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
+/**
+ * @property int $id
+ * @property int $user_id
+ * @property Role $role
+ * @property ScopeType $scope_type
+ * @property int|null $scope_id
+ * @property int|null $granted_by
+ * @property Carbon|null $granted_at
+ * @property Carbon|null $revoked_at
+ */
 class RoleAssignment extends Model
 {
     /** @use HasFactory<RoleAssignmentFactory> */

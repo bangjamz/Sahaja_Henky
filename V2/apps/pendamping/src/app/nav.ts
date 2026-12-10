@@ -6,6 +6,7 @@ import {
   ClipboardCheck,
   Download,
   FileStack,
+  HelpCircle,
   Home,
   LineChart,
   MoreHorizontal,
@@ -48,6 +49,7 @@ export const navSamping: KelompokNav[] = [
       { ke: '/kelola/siswa', label: t('nav.siswa'), ikon: Users },
       { ke: '/kelola/konten', label: t('nav.konten'), ikon: FileStack },
       { ke: '/kelola/pengguna', label: t('nav.pengguna'), ikon: UserCog },
+      { ke: '/bantuan', label: 'Panduan dan Bantuan', ikon: HelpCircle },
     ],
   },
 ]

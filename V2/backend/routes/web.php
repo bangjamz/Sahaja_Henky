@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [SitusController::class, 'beranda'])->name('situs.beranda');
 Route::get('/situs', [SitusController::class, 'beranda'])->name('situs.halaman');
 Route::get('/keluarga/{token}', [SitusController::class, 'keluarga'])->name('situs.keluarga');
+Route::get('/izin-orangtua', [SitusController::class, 'izinOrangTua'])->name('situs.izin-orangtua');
+Route::get('/izin-orangtua/cetak/{kode}', [SitusController::class, 'cetakIzinOrangTua'])->name('situs.izin-orangtua.cetak');
 Route::get('/privasi', [SitusController::class, 'privasi'])->name('situs.privasi');
 Route::get('/hapus-akun', [SitusController::class, 'hapusAkun'])->name('situs.hapus-akun');
 Route::get('/.well-known/assetlinks.json', [SitusController::class, 'assetLinks'])->name('situs.assetlinks');

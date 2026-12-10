@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Situs;
 
 use App\Http\Controllers\Controller;
+use App\Models\ParentConsent;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Response;
 use Illuminate\View\View;
 
 /**
@@ -44,6 +46,23 @@ class SitusController extends Controller
     public function hapusAkun(): View
     {
         return view('situs.hapus-akun');
+    }
+
+    public function izinOrangTua(): View
+    {
+        return view('situs.izin-orangtua');
+    }
+
+    public function cetakIzinOrangTua(string $kode): Response
+    {
+        $consent = ParentConsent::query()
+            ->with('student')
+            ->where('consent_code', strtoupper(trim($kode)))
+            ->firstOrFail();
+
+        return response()
+            ->view('situs.izin-orangtua-cetak', ['consent' => $consent])
+            ->header('X-Robots-Tag', 'noindex, nofollow');
     }
 
     /**

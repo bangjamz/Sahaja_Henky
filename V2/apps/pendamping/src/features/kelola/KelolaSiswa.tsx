@@ -1,9 +1,81 @@
 import { Kartu, LabelStatus, Tombol } from '@sahaja/ui'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Tautan } from '../../app/Tautan'
 import { t } from '../../teks'
+import { ambilTokenStaf, headerAuthStaf } from '../auth/authStore'
+
+interface ItemConsent {
+  id: number
+  consent_code: string
+  student_id: number
+  resp_code: string | null
+  student_status: string | null
+  pseudonym: string | null
+  parent_name: string
+  parent_email: string
+  student_name: string
+  relation: string
+  school_name: string
+  class_name: string
+  agreed_at: string
+  tautan_cetak_bukti: string
+}
 
 export function KelolaSiswa() {
+  const token = ambilTokenStaf()
+  const [daftar, setDaftar] = useState<ItemConsent[]>([])
   const [pesan, setPesan] = useState<string | null>(null)
+  const [galat, setGalat] = useState<string | null>(null)
+  const tautanL02 = `${window.location.origin}/izin-orangtua`
+
+  const [segarkan, setSegarkan] = useState(0)
+
+  useEffect(() => {
+    if (!token) return
+    let batal = false
+    async function ambil() {
+      try {
+        const res = await fetch('/api/staf/izin-orangtua', { headers: headerAuthStaf() })
+        if (batal || !res.ok) return
+        const data = (await res.json()) as { daftar: ItemConsent[] }
+        setDaftar(data.daftar ?? [])
+      } catch {
+        if (!batal) setGalat('Gagal memuat daftar izin orang tua dari server.')
+      }
+    }
+    void ambil()
+    return () => {
+      batal = true
+    }
+  }, [token, segarkan])
+
+  async function salinTautanL02() {
+    try {
+      await navigator.clipboard.writeText(tautanL02)
+      setPesan('Tautan Izin Orang Tua (L02) berhasil disalin. Silakan bagikan ke grup orang tua.')
+    } catch {
+      setPesan(`Tautan Izin Orang Tua (L02): ${tautanL02}`)
+    }
+  }
+
+  async function resetPinSiswa(studentId: number, respCode: string | null) {
+    setGalat(null)
+    try {
+      const res = await fetch(`/api/staf/siswa/${studentId}/reset-pin`, {
+        method: 'POST',
+        headers: headerAuthStaf(),
+      })
+      const data = (await res.json()) as { kode_aktivasi_baru?: string; message?: string }
+      if (!res.ok) {
+        throw new Error(data.message ?? 'Gagal mereset PIN siswa.')
+      }
+      setPesan(
+        `PIN siswa ${respCode ?? studentId} diatur ulang. Berikan kode aktivasi baru ini: ${data.kode_aktivasi_baru ?? ''}`,
+      )
+    } catch (err) {
+      setGalat(err instanceof Error ? err.message : 'Gagal mereset PIN siswa.')
+    }
+  }
 
   return (
     <div className="flex flex-col gap-5">
@@ -11,50 +83,111 @@ export function KelolaSiswa() {
         <div>
           <h1 className="text-title text-text">{t('nav.siswa')}</h1>
           <p className="mt-1 text-small text-text-muted">
-            Kode aktivasi hanya dibuat setelah persetujuan orang tua tertulis (L02) dicentang.
+            Daftar persetujuan orang tua digital (Informed Consent L02), bukti cetak KEPK, dan reset PIN siswa.
           </p>
         </div>
-        <Tombol onClick={() => setPesan('[CONTOH] Kartu kode aktivasi kelas 8A siap dicetak (8 kartu per A4).')}>
-          Cetak Kartu Kode (PDF)
-        </Tombol>
+        <div className="flex flex-wrap gap-2">
+          <Tombol varian="kedua" onClick={() => void salinTautanL02()}>
+            Salin Tautan Izin Orang Tua (L02)
+          </Tombol>
+          <a
+            href="/izin-orangtua"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-touch items-center rounded-button bg-primary-strong px-4 text-small font-semibold text-white"
+          >
+            Buka Form L02
+          </a>
+        </div>
       </div>
 
       {pesan && <LabelStatus jenis="terkirim" teks={pesan} />}
+      {galat && <LabelStatus jenis="menunggu" teks={galat} />}
+
+      {!token && (
+        <Kartu className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-small text-text-muted">
+            Masuk sebagai Peneliti atau Super Admin untuk melihat nama orang tua, email, dan mencetak bukti L02 yang masuk.
+          </p>
+          <Tautan
+            href="/akun"
+            className="inline-flex min-h-touch items-center rounded-button bg-primary-strong px-4 text-small font-semibold text-white"
+          >
+            Masuk Akun Staf
+          </Tautan>
+        </Kartu>
+      )}
 
       <Kartu className="overflow-x-auto">
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="text-subtitle text-text">Persetujuan Orang Tua (L02) Tercatat ({daftar.length})</h2>
+          {token && (
+            <Tombol varian="teks" onClick={() => setSegarkan((n) => n + 1)}>
+              Muat Ulang
+            </Tombol>
+          )}
+        </div>
         <table className="w-full border-collapse text-left text-small">
           <thead>
             <tr className="bg-bg text-text">
-              <th className="border border-border px-3 py-2">Kode Responden</th>
-              <th className="border border-border px-3 py-2">Nama Samaran</th>
-              <th className="border border-border px-3 py-2">Consent Orang Tua (L02)</th>
-              <th className="border border-border px-3 py-2">Assent (L03)</th>
+              <th className="border border-border px-3 py-2">Kode / Bukti L02</th>
+              <th className="border border-border px-3 py-2">Siswa dan Sekolah</th>
+              <th className="border border-border px-3 py-2">Orang Tua dan Email</th>
+              <th className="border border-border px-3 py-2">Status Akun Anak</th>
               <th className="border border-border px-3 py-2">Aksi</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td className="border border-border px-3 py-2 font-semibold">E1-001</td>
-              <td className="border border-border px-3 py-2">Bintang27</td>
-              <td className="border border-border px-3 py-2 text-success-strong">Tercatat</td>
-              <td className="border border-border px-3 py-2 text-success-strong">Setuju</td>
-              <td className="border border-border px-3 py-2">
-                <Tombol varian="teks" onClick={() => setPesan('PIN siswa E1-001 diatur ulang [CONTOH].')}>
-                  Reset PIN
-                </Tombol>
-              </td>
-            </tr>
-            <tr>
-              <td className="border border-border px-3 py-2 font-semibold">E1-002</td>
-              <td className="border border-border px-3 py-2">PenyuBiru14</td>
-              <td className="border border-border px-3 py-2 text-success-strong">Tercatat</td>
-              <td className="border border-border px-3 py-2 text-success-strong">Setuju</td>
-              <td className="border border-border px-3 py-2">
-                <Tombol varian="teks" onClick={() => setPesan('PIN siswa E1-002 diatur ulang [CONTOH].')}>
-                  Reset PIN
-                </Tombol>
-              </td>
-            </tr>
+            {daftar.map((item) => (
+              <tr key={item.id}>
+                <td className="border border-border px-3 py-2">
+                  <div className="font-semibold">{item.resp_code ?? '-'}</div>
+                  <div className="text-label text-text-muted">{item.consent_code}</div>
+                </td>
+                <td className="border border-border px-3 py-2">
+                  <div className="font-semibold">{item.student_name}</div>
+                  <div className="text-label text-text-muted">
+                    {item.school_name} / Kelas {item.class_name}
+                  </div>
+                </td>
+                <td className="border border-border px-3 py-2">
+                  <div>{item.parent_name}</div>
+                  <div className="text-label text-text-muted">{item.parent_email}</div>
+                </td>
+                <td className="border border-border px-3 py-2">
+                  <span className="font-semibold text-success-strong">
+                    {item.student_status === 'active'
+                      ? `Aktif (${item.pseudonym ?? '-'})`
+                      : 'Menunggu aktivasi anak'}
+                  </span>
+                </td>
+                <td className="border border-border px-3 py-2">
+                  <div className="flex flex-wrap gap-2">
+                    <a
+                      href={item.tautan_cetak_bukti}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-touch items-center rounded-button border border-border px-3 text-label font-semibold text-primary-strong hover:bg-bg"
+                    >
+                      Cetak Bukti L02
+                    </a>
+                    <Tombol
+                      varian="teks"
+                      onClick={() => void resetPinSiswa(item.student_id, item.resp_code)}
+                    >
+                      Reset PIN
+                    </Tombol>
+                  </div>
+                </td>
+              </tr>
+            ))}
+            {daftar.length === 0 && (
+              <tr>
+                <td colSpan={5} className="border border-border px-3 py-4 text-center text-text-muted">
+                  Belum ada persetujuan orang tua digital (L02) yang masuk. Bagikan tautan {tautanL02} untuk memulai.
+                </td>
+              </tr>
+            )}
           </tbody>
         </table>
       </Kartu>

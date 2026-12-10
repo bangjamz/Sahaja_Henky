@@ -217,6 +217,938 @@
                 }
             }
         },
+        "/siswa/aktivasi": {
+            "post": {
+                "operationId": "siswa.aktivasi",
+                "tags": [
+                    "AuthSiswa"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "code": {
+                                        "type": "string",
+                                        "minLength": 6,
+                                        "maxLength": 12
+                                    },
+                                    "pseudonym": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 40
+                                    },
+                                    "pin": {
+                                        "type": "string",
+                                        "pattern": "^[0-9]{4}$"
+                                    },
+                                    "avatar": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "maxLength": 40
+                                    }
+                                },
+                                "required": [
+                                    "code",
+                                    "pseudonym",
+                                    "pin"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "token": {
+                                            "type": "string"
+                                        },
+                                        "siswa": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer"
+                                                },
+                                                "resp_code": {
+                                                    "type": "string"
+                                                },
+                                                "pseudonym": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "avatar": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "status": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "resp_code",
+                                                "pseudonym",
+                                                "avatar",
+                                                "status"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "token",
+                                        "siswa"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    }
+                }
+            }
+        },
+        "/siswa/masuk": {
+            "post": {
+                "operationId": "siswa.masuk",
+                "tags": [
+                    "AuthSiswa"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "pseudonym": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 40
+                                    },
+                                    "pin": {
+                                        "type": "string",
+                                        "pattern": "^[0-9]{4}$"
+                                    }
+                                },
+                                "required": [
+                                    "pseudonym",
+                                    "pin"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "token": {
+                                            "type": "string"
+                                        },
+                                        "siswa": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer"
+                                                },
+                                                "resp_code": {
+                                                    "type": "string"
+                                                },
+                                                "pseudonym": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "avatar": {
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
+                                                "status": {
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "resp_code",
+                                                "pseudonym",
+                                                "avatar",
+                                                "status"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "token",
+                                        "siswa"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/staf/siswa/{student}/reset-pin": {
+            "post": {
+                "operationId": "staf.siswa.reset-pin",
+                "tags": [
+                    "AuthSiswa"
+                ],
+                "parameters": [
+                    {
+                        "name": "student",
+                        "in": "path",
+                        "required": true,
+                        "description": "The student ID",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "resp_code": {
+                                            "type": "string"
+                                        },
+                                        "kode_aktivasi_baru": {
+                                            "type": "string",
+                                            "const": ""
+                                        },
+                                        "berlaku_hingga": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "resp_code",
+                                        "kode_aktivasi_baru",
+                                        "berlaku_hingga"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "An error\n\nAn error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "message": {
+                                                    "type": "string",
+                                                    "description": "Error overview.",
+                                                    "examples": [
+                                                        ""
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "message"
+                                            ]
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "message": {
+                                                    "type": "string",
+                                                    "description": "Error overview.",
+                                                    "examples": [
+                                                        "Tidak berwenang mereset PIN siswa."
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "message"
+                                            ]
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/auth/masuk": {
+            "post": {
+                "operationId": "auth.masuk",
+                "tags": [
+                    "AuthStaf"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "maxLength": 255
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "minLength": 8,
+                                        "maxLength": 200
+                                    }
+                                },
+                                "required": [
+                                    "email",
+                                    "password"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "token": {
+                                            "type": "string"
+                                        },
+                                        "pengguna": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "integer"
+                                                },
+                                                "name": {
+                                                    "type": "string"
+                                                },
+                                                "email": {
+                                                    "type": "string"
+                                                },
+                                                "roles": {
+                                                    "type": "string"
+                                                },
+                                                "is_super_admin": {
+                                                    "type": "boolean"
+                                                },
+                                                "is_researcher": {
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "required": [
+                                                "id",
+                                                "name",
+                                                "email",
+                                                "roles",
+                                                "is_super_admin",
+                                                "is_researcher"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "token",
+                                        "pengguna"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/auth/lupa-sandi": {
+            "post": {
+                "operationId": "auth.lupa-sandi",
+                "tags": [
+                    "AuthStaf"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "maxLength": 255
+                                    }
+                                },
+                                "required": [
+                                    "email"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "pesan": {
+                                            "type": "string",
+                                            "const": "Jika email terdaftar, tautan pengaturan ulang kata sandi telah dikirimkan ke kotak masuk Anda."
+                                        }
+                                    },
+                                    "required": [
+                                        "pesan"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/auth/reset-sandi": {
+            "post": {
+                "operationId": "auth.reset-sandi",
+                "tags": [
+                    "AuthStaf"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "maxLength": 255
+                                    },
+                                    "token": {
+                                        "type": "string",
+                                        "minLength": 32,
+                                        "maxLength": 128
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "minLength": 10,
+                                        "maxLength": 200
+                                    },
+                                    "password_confirmation": {
+                                        "type": "string",
+                                        "minLength": 10,
+                                        "maxLength": 200
+                                    }
+                                },
+                                "required": [
+                                    "email",
+                                    "token",
+                                    "password",
+                                    "password_confirmation"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "pesan": {
+                                            "type": "string",
+                                            "const": "Kata sandi berhasil diperbarui. Silakan masuk dengan kata sandi baru Anda."
+                                        }
+                                    },
+                                    "required": [
+                                        "pesan"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "pesan": {
+                                            "type": "string",
+                                            "const": "Akun tidak ditemukan."
+                                        }
+                                    },
+                                    "required": [
+                                        "pesan"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/auth/saya": {
+            "get": {
+                "operationId": "auth.saya",
+                "tags": [
+                    "AuthStaf"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "integer"
+                                        },
+                                        "name": {
+                                            "type": "string"
+                                        },
+                                        "email": {
+                                            "type": "string"
+                                        },
+                                        "roles": {
+                                            "type": "string"
+                                        },
+                                        "is_super_admin": {
+                                            "type": "boolean"
+                                        },
+                                        "is_researcher": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "name",
+                                        "email",
+                                        "roles",
+                                        "is_super_admin",
+                                        "is_researcher"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/auth/keluar": {
+            "post": {
+                "operationId": "auth.keluar",
+                "tags": [
+                    "AuthStaf"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "keluar"
+                                        }
+                                    },
+                                    "required": [
+                                        "status"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/auth/ganti-sandi": {
+            "post": {
+                "operationId": "auth.ganti-sandi",
+                "tags": [
+                    "AuthStaf"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "current_password": {
+                                        "type": "string"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "minLength": 10,
+                                        "maxLength": 200
+                                    },
+                                    "password_confirmation": {
+                                        "type": "string",
+                                        "minLength": 10,
+                                        "maxLength": 200
+                                    }
+                                },
+                                "required": [
+                                    "current_password",
+                                    "password",
+                                    "password_confirmation"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "pesan": {
+                                            "type": "string",
+                                            "const": "Kata sandi berhasil diperbarui."
+                                        }
+                                    },
+                                    "required": [
+                                        "pesan"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/izin-orangtua": {
+            "post": {
+                "operationId": "izin-orangtua.simpan",
+                "tags": [
+                    "IzinOrangTua"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "parent_name": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 120
+                                    },
+                                    "parent_email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "maxLength": 255
+                                    },
+                                    "student_name": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 120
+                                    },
+                                    "relation": {
+                                        "type": "string",
+                                        "enum": [
+                                            "ayah",
+                                            "ibu",
+                                            "wali"
+                                        ]
+                                    },
+                                    "school_name": {
+                                        "type": "string",
+                                        "minLength": 3,
+                                        "maxLength": 120
+                                    },
+                                    "class_name": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 60
+                                    },
+                                    "agreed": {
+                                        "enum": [
+                                            "yes",
+                                            "on",
+                                            "1",
+                                            1,
+                                            "true",
+                                            true
+                                        ]
+                                    }
+                                },
+                                "required": [
+                                    "parent_name",
+                                    "parent_email",
+                                    "student_name",
+                                    "relation",
+                                    "school_name",
+                                    "class_name",
+                                    "agreed"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "disetujui"
+                                        },
+                                        "consent_code": {
+                                            "type": "string"
+                                        },
+                                        "resp_code": {
+                                            "type": "string"
+                                        },
+                                        "kode_aktivasi": {
+                                            "type": "string",
+                                            "const": ""
+                                        },
+                                        "berlaku_hingga": {
+                                            "type": "string"
+                                        },
+                                        "tautan_aktivasi_siswa": {
+                                            "type": "string"
+                                        },
+                                        "tautan_cetak_bukti": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "status",
+                                        "consent_code",
+                                        "resp_code",
+                                        "kode_aktivasi",
+                                        "berlaku_hingga",
+                                        "tautan_aktivasi_siswa",
+                                        "tautan_cetak_bukti"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    }
+                }
+            }
+        },
+        "/staf/izin-orangtua": {
+            "get": {
+                "operationId": "staf.izin-orangtua.index",
+                "tags": [
+                    "IzinOrangTua"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "total": {
+                                            "type": "integer"
+                                        },
+                                        "daftar": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer"
+                                                    },
+                                                    "consent_code": {
+                                                        "type": "string"
+                                                    },
+                                                    "student_id": {
+                                                        "type": "integer"
+                                                    },
+                                                    "resp_code": {
+                                                        "type": "string"
+                                                    },
+                                                    "student_status": {
+                                                        "type": "string"
+                                                    },
+                                                    "pseudonym": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "parent_name": {
+                                                        "type": "string"
+                                                    },
+                                                    "parent_email": {
+                                                        "type": "string"
+                                                    },
+                                                    "student_name": {
+                                                        "type": "string"
+                                                    },
+                                                    "relation": {
+                                                        "type": "string"
+                                                    },
+                                                    "school_name": {
+                                                        "type": "string"
+                                                    },
+                                                    "class_name": {
+                                                        "type": "string"
+                                                    },
+                                                    "agreed_at": {
+                                                        "type": "string"
+                                                    },
+                                                    "tautan_cetak_bukti": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "consent_code",
+                                                    "student_id",
+                                                    "resp_code",
+                                                    "student_status",
+                                                    "pseudonym",
+                                                    "parent_name",
+                                                    "parent_email",
+                                                    "student_name",
+                                                    "relation",
+                                                    "school_name",
+                                                    "class_name",
+                                                    "agreed_at",
+                                                    "tautan_cetak_bukti"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "total",
+                                        "daftar"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "An error\n\nAn error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "anyOf": [
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "message": {
+                                                    "type": "string",
+                                                    "description": "Error overview.",
+                                                    "examples": [
+                                                        ""
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "message"
+                                            ]
+                                        },
+                                        {
+                                            "type": "object",
+                                            "properties": {
+                                                "message": {
+                                                    "type": "string",
+                                                    "description": "Error overview.",
+                                                    "examples": [
+                                                        "Tidak berwenang melihat daftar izin orang tua."
+                                                    ]
+                                                }
+                                            },
+                                            "required": [
+                                                "message"
+                                            ]
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
         "/kelas/{kelas}": {
             "get": {
                 "operationId": "kelas.show",
@@ -256,6 +1188,335 @@
                     },
                     "403": {
                         "$ref": "#/components/responses/AuthorizationException"
+                    },
+                    "404": {
+                        "$ref": "#/components/responses/ModelNotFoundException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/staf": {
+            "get": {
+                "operationId": "staf.index",
+                "tags": [
+                    "KelolaStaf"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "staf": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer"
+                                                    },
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "email": {
+                                                        "type": "string"
+                                                    },
+                                                    "created_at": {
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
+                                                    "roles": {
+                                                        "type": "array",
+                                                        "items": {
+                                                            "type": "object",
+                                                            "properties": {
+                                                                "id": {
+                                                                    "type": "integer"
+                                                                },
+                                                                "role": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "super_admin",
+                                                                        "program_admin",
+                                                                        "researcher",
+                                                                        "researcher_pii",
+                                                                        "school_admin",
+                                                                        "facilitator",
+                                                                        "counselor",
+                                                                        "validator",
+                                                                        "content_author",
+                                                                        "content_reviewer"
+                                                                    ]
+                                                                },
+                                                                "scope_type": {
+                                                                    "type": "string",
+                                                                    "enum": [
+                                                                        "platform",
+                                                                        "organization",
+                                                                        "program",
+                                                                        "school",
+                                                                        "cohort",
+                                                                        "class"
+                                                                    ]
+                                                                },
+                                                                "scope_id": {
+                                                                    "type": [
+                                                                        "integer",
+                                                                        "null"
+                                                                    ]
+                                                                },
+                                                                "granted_at": {
+                                                                    "type": [
+                                                                        "string",
+                                                                        "null"
+                                                                    ]
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "id",
+                                                                "role",
+                                                                "scope_type",
+                                                                "scope_id",
+                                                                "granted_at"
+                                                            ]
+                                                        }
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "name",
+                                                    "email",
+                                                    "created_at",
+                                                    "roles"
+                                                ]
+                                            }
+                                        }
+                                    },
+                                    "required": [
+                                        "staf"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            },
+            "post": {
+                "operationId": "staf.store",
+                "tags": [
+                    "KelolaStaf"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "maxLength": 120
+                                    },
+                                    "email": {
+                                        "type": "string",
+                                        "format": "email",
+                                        "maxLength": 255
+                                    },
+                                    "role": {
+                                        "$ref": "#/components/schemas/Role"
+                                    },
+                                    "scope_type": {
+                                        "$ref": "#/components/schemas/ScopeType"
+                                    },
+                                    "scope_id": {
+                                        "type": [
+                                            "integer",
+                                            "null"
+                                        ],
+                                        "minimum": 1
+                                    },
+                                    "password": {
+                                        "type": [
+                                            "string",
+                                            "null"
+                                        ],
+                                        "minLength": 10,
+                                        "maxLength": 200
+                                    }
+                                },
+                                "required": [
+                                    "name",
+                                    "email",
+                                    "role",
+                                    "scope_type"
+                                ]
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": {
+                                            "type": "integer"
+                                        },
+                                        "name": {
+                                            "type": "string"
+                                        },
+                                        "email": {
+                                            "type": "string"
+                                        },
+                                        "role_assignment_id": {
+                                            "type": "integer"
+                                        },
+                                        "role": {
+                                            "type": "string",
+                                            "enum": [
+                                                "super_admin",
+                                                "program_admin",
+                                                "researcher",
+                                                "researcher_pii",
+                                                "school_admin",
+                                                "facilitator",
+                                                "counselor",
+                                                "validator",
+                                                "content_author",
+                                                "content_reviewer"
+                                            ]
+                                        },
+                                        "akun_baru": {
+                                            "type": "boolean"
+                                        },
+                                        "sandi_sementara": {
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "name",
+                                        "email",
+                                        "role_assignment_id",
+                                        "role",
+                                        "akun_baru",
+                                        "sandi_sementara"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "An error",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "description": "Error overview.",
+                                            "examples": [
+                                                "Hanya Super Admin yang dapat menetapkan peran Super Admin."
+                                            ]
+                                        }
+                                    },
+                                    "required": [
+                                        "message"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "$ref": "#/components/responses/ValidationException"
+                    },
+                    "401": {
+                        "$ref": "#/components/responses/AuthenticationException"
+                    }
+                }
+            }
+        },
+        "/staf/{user}/peran/{assignment}": {
+            "delete": {
+                "operationId": "staf.revoke-role",
+                "tags": [
+                    "KelolaStaf"
+                ],
+                "parameters": [
+                    {
+                        "name": "user",
+                        "in": "path",
+                        "required": true,
+                        "description": "The user ID",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "assignment",
+                        "in": "path",
+                        "required": true,
+                        "description": "The assignment ID",
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "const": "dicabut"
+                                        }
+                                    },
+                                    "required": [
+                                        "status"
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "pesan": {
+                                            "type": "string",
+                                            "const": "Super Admin tidak dapat mencabut perannya sendiri."
+                                        }
+                                    },
+                                    "required": [
+                                        "pesan"
+                                    ]
+                                }
+                            }
+                        }
                     },
                     "404": {
                         "$ref": "#/components/responses/ModelNotFoundException"
@@ -1104,6 +2365,36 @@
                 ],
                 "title": "KelasResource"
             },
+            "Role": {
+                "type": "string",
+                "description": "Peran staf (dokumen 04 bagian 4, role_assignments.role).\n",
+                "enum": [
+                    "super_admin",
+                    "program_admin",
+                    "researcher",
+                    "researcher_pii",
+                    "school_admin",
+                    "facilitator",
+                    "counselor",
+                    "validator",
+                    "content_author",
+                    "content_reviewer"
+                ],
+                "title": "Role"
+            },
+            "ScopeType": {
+                "type": "string",
+                "description": "Cakupan peran, dari yang paling luas ke paling sempit.\n",
+                "enum": [
+                    "platform",
+                    "organization",
+                    "program",
+                    "school",
+                    "cohort",
+                    "class"
+                ],
+                "title": "ScopeType"
+            },
             "SimpanValidasiAhliRequest": {
                 "type": "object",
                 "properties": {
@@ -1184,25 +2475,6 @@
             }
         },
         "responses": {
-            "AuthenticationException": {
-                "description": "Unauthenticated",
-                "content": {
-                    "application/json": {
-                        "schema": {
-                            "type": "object",
-                            "properties": {
-                                "message": {
-                                    "type": "string",
-                                    "description": "Error overview."
-                                }
-                            },
-                            "required": [
-                                "message"
-                            ]
-                        }
-                    }
-                }
-            },
             "ValidationException": {
                 "description": "Validation error",
                 "content": {
@@ -1233,8 +2505,8 @@
                     }
                 }
             },
-            "AuthorizationException": {
-                "description": "Authorization error",
+            "ModelNotFoundException": {
+                "description": "Not found",
                 "content": {
                     "application/json": {
                         "schema": {
@@ -1252,8 +2524,27 @@
                     }
                 }
             },
-            "ModelNotFoundException": {
-                "description": "Not found",
+            "AuthenticationException": {
+                "description": "Unauthenticated",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "message": {
+                                    "type": "string",
+                                    "description": "Error overview."
+                                }
+                            },
+                            "required": [
+                                "message"
+                            ]
+                        }
+                    }
+                }
+            },
+            "AuthorizationException": {
+                "description": "Authorization error",
                 "content": {
                     "application/json": {
                         "schema": {

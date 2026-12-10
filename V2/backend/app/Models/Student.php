@@ -17,6 +17,7 @@ use Laravel\Sanctum\HasApiTokens;
  * @property string $resp_code
  * @property string|null $pseudonym
  * @property string|null $avatar
+ * @property string|null $pin_hash
  * @property string $status
  * @property Carbon|null $parent_consent_at
  * @property Carbon|null $assent_at
@@ -30,9 +31,9 @@ class Student extends Authenticatable
     /** @use HasFactory<StudentFactory> */
     use HasApiTokens, HasFactory;
 
-    protected $fillable = ['class_id', 'resp_code', 'pseudonym', 'avatar', 'status'];
+    protected $fillable = ['class_id', 'resp_code', 'pseudonym', 'avatar', 'pin_hash', 'status'];
 
-    protected $hidden = ['remember_token'];
+    protected $hidden = ['remember_token', 'pin_hash'];
 
     protected function casts(): array
     {

@@ -1,7 +1,9 @@
 import { createBrowserRouter, type RouteObject } from 'react-router'
+import { AkunDanMasuk } from '../features/auth/AkunDanMasuk'
 import { BerandaPendamping } from '../features/beranda/BerandaPendamping'
 import { LogbookObservasi } from '../features/kelas/LogbookObservasi'
 import { SesiDanKelas } from '../features/kelas/SesiDanKelas'
+import { KelolaPengguna } from '../features/kelola/KelolaPengguna'
 import { KelolaSiswa } from '../features/kelola/KelolaSiswa'
 import { Lainnya } from '../features/lainnya/Lainnya'
 import { Eskalasi } from '../features/moderasi/Eskalasi'
@@ -10,6 +12,7 @@ import { AnalisisStatistik } from '../features/riset/AnalisisStatistik'
 import { DasborPeneliti } from '../features/riset/DasborPeneliti'
 import { EksporData } from '../features/riset/EksporData'
 import { ValidasiDanUsability } from '../features/riset/ValidasiDanUsability'
+import { BantuanDanPanduan } from '../features/umum/BantuanDanPanduan'
 import { Disiapkan } from '../features/umum/Disiapkan'
 import { TidakDitemukan } from '../features/umum/TidakDitemukan'
 import { t, type KunciTeks } from '../teks'
@@ -39,9 +42,13 @@ export const rute: RouteObject[] = [
       sementara('kelola/sekolah', 'nav.sekolah'),
       { path: 'kelola/siswa', element: <KelolaSiswa /> },
       sementara('kelola/konten', 'nav.konten'),
-      sementara('kelola/pengguna', 'nav.pengguna'),
+      { path: 'kelola/pengguna', element: <KelolaPengguna /> },
+      { path: 'bantuan', element: <BantuanDanPanduan /> },
       sementara('notifikasi', 'nav.notifikasi'),
-      sementara('akun', 'nav.akun'),
+      { path: 'akun', element: <AkunDanMasuk modeAwal="masuk" /> },
+      { path: 'masuk', element: <AkunDanMasuk modeAwal="masuk" /> },
+      { path: 'lupa-sandi', element: <AkunDanMasuk modeAwal="lupa" /> },
+      { path: 'reset-sandi', element: <AkunDanMasuk modeAwal="reset" /> },
       { path: 'lainnya', element: <Lainnya /> },
       { path: '*', element: <TidakDitemukan /> },
     ],
