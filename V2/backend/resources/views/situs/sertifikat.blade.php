@@ -6,157 +6,344 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>Sertifikat Digital SAHAJA {{ $student->certificate_code }}</title>
   <style>
-    @page { size: A4 landscape; margin: 10mm; }
-    * { box-sizing: border-box; }
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
     body {
       margin: 0;
-      padding: 24px;
-      background: #e2e8f0;
-      font-family: Georgia, "Times New Roman", serif;
+      padding: 28px 20px 44px;
+      background: #0f172a;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       color: #0f172a;
-    }
-    .aksi {
-      max-width: 1020px;
-      margin: 0 auto 14px;
       display: flex;
-      justify-content: flex-end;
-      gap: 10px;
-      font-family: system-ui, sans-serif;
+      flex-direction: column;
+      align-items: center;
     }
-    .btn {
-      background: #0f766e;
-      color: #fff;
+    .toolbar {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      color: #e2e8f0;
+      font-size: 14px;
+    }
+    .btn-cetak {
+      background: linear-gradient(135deg, #14b8a6, #0f766e);
+      color: #ffffff;
       border: none;
-      padding: 10px 18px;
-      border-radius: 10px;
+      padding: 11px 22px;
+      border-radius: 12px;
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
+      box-shadow: 0 6px 20px rgba(20, 184, 166, 0.35);
     }
-    .sertifikat {
-      max-width: 1020px;
+    .btn-cetak:hover { filter: brightness(1.06); }
+
+    /* Kanvas A4 Landscape presisi 297:210 */
+    .kanvas {
+      width: 100%;
+      max-width: 1120px;
       aspect-ratio: 297 / 210;
-      margin: 0 auto;
-      background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 55%, #fefce8 100%);
-      border: 10px solid #0f766e;
-      outline: 3px solid #d97706;
-      outline-offset: -18px;
-      border-radius: 12px;
-      padding: 44px 64px;
+      background: #ffffff;
+      border-radius: 18px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 28px 65px rgba(2, 6, 23, 0.55);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      text-align: center;
-      position: relative;
-      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+      padding: 48px 64px 44px;
     }
-    .atas { font-family: system-ui, sans-serif; }
-    .lencana {
-      display: inline-block;
-      background: #0f766e;
-      color: #fff;
-      padding: 6px 18px;
+
+    /* Aksen geometris modern Bright Coastal Youth (ramah Gen Z) */
+    .aksen-kiri-atas {
+      position: absolute;
+      top: -90px;
+      left: -90px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(20, 184, 166, 0.22) 0%, rgba(20, 184, 166, 0) 70%);
+      pointer-events: none;
+    }
+    .aksen-kanan-bawah {
+      position: absolute;
+      bottom: -110px;
+      right: -90px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.20) 0%, rgba(245, 158, 11, 0) 70%);
+      pointer-events: none;
+    }
+    .pita-atas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 12px;
+      background: linear-gradient(90deg, #0f766e 0%, #14b8a6 48%, #f59e0b 100%);
+    }
+    .bingkai {
+      position: absolute;
+      inset: 22px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    /* Header Sertifikat (100% centered) */
+    .header {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 100%;
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      color: #0f766e;
+      padding: 6px 18px 6px 8px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
-    h1 {
-      margin: 14px 0 4px;
-      font-size: 38px;
-      letter-spacing: 0.06em;
+    .brand-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #0f766e, #14b8a6);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .judul {
+      margin: 16px 0 4px;
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 800;
+      letter-spacing: 0.04em;
       color: #0f172a;
       text-transform: uppercase;
+      line-height: 1.1;
     }
-    .nomor {
-      font-family: system-ui, sans-serif;
+    .subjudul {
+      margin: 0;
       font-size: 13px;
-      color: #475569;
-      margin: 0;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: #64748b;
+      text-transform: uppercase;
     }
-    .penerima-label {
-      font-size: 16px;
-      color: #475569;
-      margin: 18px 0 6px;
+
+    /* Isi Utama (Nama 100% simetris di tengah) */
+    .utama {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 8px 24px;
     }
-    .nama {
-      font-size: 40px;
+    .label-penerima {
+      margin: 0 0 10px;
+      font-size: 13px;
       font-weight: 700;
-      color: #0f766e;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+    .nama-penerima {
       margin: 0;
-      padding-bottom: 8px;
-      border-bottom: 2px solid #cbd5e1;
-      display: inline-block;
-      min-width: 420px;
+      width: 100%;
+      text-align: center;
+      font-size: clamp(30px, 4.2vw, 50px);
+      font-weight: 800;
+      color: #0f766e;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .garis-aksen {
+      width: 120px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #14b8a6, #f59e0b);
+      margin: 14px auto 18px;
     }
     .deskripsi {
+      margin: 0 auto;
       max-width: 720px;
-      margin: 16px auto 0;
       font-size: 16px;
       line-height: 1.65;
       color: #334155;
+      font-weight: 500;
     }
-    .bawah {
+    .deskripsi strong { color: #0f172a; font-weight: 700; }
+
+    /* Footer: QR Verifikasi di kiri + Penandatangan dr. Henky di kanan */
+    .footer {
+      position: relative;
+      z-index: 2;
+      width: 100%;
       display: flex;
-      justify-content: space-between;
       align-items: flex-end;
-      margin-top: 24px;
-      font-family: system-ui, sans-serif;
-      font-size: 13px;
-      color: #334155;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 0 12px;
+    }
+    .qr-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+    .qr-img {
+      width: 76px;
+      height: 76px;
+      border-radius: 8px;
+      background: #ffffff;
+      padding: 4px;
+      border: 1px solid #e2e8f0;
+      display: block;
+    }
+    .qr-meta {
       text-align: left;
-    }
-    .ttd-kanan { text-align: right; }
-    .cap {
-      display: inline-block;
-      border: 2px solid #0f766e;
-      color: #0f766e;
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-weight: 800;
       font-size: 12px;
-      margin-bottom: 6px;
+      line-height: 1.45;
+      color: #475569;
     }
+    .qr-meta strong {
+      display: block;
+      color: #0f766e;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .qr-kode {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .ttd-box {
+      text-align: center;
+      min-width: 240px;
+    }
+    .tanggal {
+      font-size: 13px;
+      color: #475569;
+      margin-bottom: 36px;
+    }
+    .garis-ttd {
+      width: 210px;
+      height: 1.5px;
+      background: #0f172a;
+      margin: 0 auto 8px;
+    }
+    .nama-ttd {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0;
+    }
+    .jabatan-ttd {
+      font-size: 12px;
+      font-weight: 600;
+      color: #64748b;
+      margin: 2px 0 0;
+    }
+
     @media print {
-      body { background: #fff; padding: 0; }
-      .aksi { display: none; }
-      .sertifikat { box-shadow: none; max-width: none; width: 100%; height: 100%; }
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .toolbar { display: none; }
+      .kanvas {
+        max-width: none;
+        width: 297mm;
+        height: 210mm;
+        border-radius: 0;
+        box-shadow: none;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="aksi">
-    <button class="btn" onclick="window.print()">Unduh PDF atau Cetak Sertifikat</button>
+  <div class="toolbar">
+    <div>Sertifikat Digital Resmi SAHAJA · Format A4 Landscape</div>
+    <button type="button" class="btn-cetak" onclick="window.print()">Unduh PDF atau Cetak Sertifikat</button>
   </div>
 
-  <div class="sertifikat">
-    <div class="atas">
-      <span class="lencana">SAHAJA · Sahabat Remaja Jaga Diri</span>
-      <h1>Sertifikat Penghargaan</h1>
-      <p class="nomor">Nomor: {{ $student->certificate_code }}</p>
-    </div>
+  <div class="kanvas">
+    <div class="pita-atas"></div>
+    <div class="bingkai"></div>
+    <div class="aksen-kiri-atas"></div>
+    <div class="aksen-kanan-bawah"></div>
 
-    <div>
-      <p class="penerima-label">Diberikan dengan bangga kepada:</p>
-      <div class="nama">{{ $namaTampil }}</div>
+    <header class="header">
+      <div class="brand-pill">
+        <span class="brand-icon">S</span>
+        <span>SAHAJA · Sahabat Remaja Jaga Diri</span>
+      </div>
+      <h1 class="judul">Sertifikat Penghargaan</h1>
+      <p class="subjudul">Program Edukasi Kesehatan Remaja</p>
+    </header>
+
+    <main class="utama">
+      <p class="label-penerima">Diberikan dengan bangga kepada</p>
+      <div class="nama-penerima">{{ $namaTampil }}</div>
+      <div class="garis-aksen"></div>
       <p class="deskripsi">
-        Atas partisipasi aktif dan keberhasilannya menyelesaikan program edukasi kesehatan remaja <strong>SAHAJA (Sahabat Remaja Jaga Diri)</strong> secara mandiri dan penuh tanggung jawab.
+        Atas semangat belajar, partisipasi aktif, dan keberhasilannya menyelesaikan rangkaian program edukasi kesehatan remaja <strong>SAHAJA (Sahabat Remaja Jaga Diri)</strong> sebagai langkah nyata menjadi generasi muda yang sehat, cerdas, dan percaya diri.
       </p>
-    </div>
+    </main>
 
-    <div class="bawah">
-      <div>
-        <div>Diterbitkan secara digital pada:</div>
-        <strong>{{ ($student->certificate_issued_at ?? now())->timezone('Asia/Jakarta')->format('d/m/Y') }}</strong><br />
-        <span>Kode Peserta: {{ $student->resp_code }}</span>
+    <footer class="footer">
+      <div class="qr-box">
+        <img src="{{ $qrDataUri }}" alt="QR Verifikasi Sertifikat {{ $student->certificate_code }}" class="qr-img" />
+        <div class="qr-meta">
+          <strong>Terverifikasi Digital</strong>
+          <span>Pindai QR untuk cek keaslian</span><br />
+          <span class="qr-kode">{{ $student->certificate_code }}</span>
+        </div>
       </div>
-      <div class="ttd-kanan">
-        <div class="cap">TERVERIFIKASI DIGITAL</div><br />
-        <strong>Tim Program SAHAJA</strong><br />
-        <span>appsahaja.my.id</span>
+
+      <div class="ttd-box">
+        <div class="tanggal">{{ ($student->certificate_issued_at ?? now())->timezone('Asia/Jakarta')->translatedFormat('d F Y') }}</div>
+        <div class="garis-ttd"></div>
+        <p class="nama-ttd">dr. Henky Yoga Prasetya</p>
+        <p class="jabatan-ttd">Inisiator Program SAHAJA</p>
       </div>
-    </div>
+    </footer>
   </div>
 </body>
 </html>

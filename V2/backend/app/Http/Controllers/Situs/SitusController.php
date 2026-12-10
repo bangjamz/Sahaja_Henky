@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Situs;
 use App\Http\Controllers\Controller;
 use App\Models\ParentConsent;
 use App\Models\Student;
+use chillerlan\QRCode\QRCode;
+use chillerlan\QRCode\QROptions;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Response;
 use Illuminate\View\View;
@@ -78,11 +80,22 @@ class SitusController extends Controller
             ->first();
 
         $namaTampil = $consent?->student_name_enc ?: ($student->pseudonym ?: $student->resp_code);
+        $appUrl = rtrim((string) config('app.url', 'https://appsahaja.my.id'), '/');
+        $verifyUrl = $appUrl.'/sertifikat/'.$student->certificate_code;
+
+        $qrOptions = new QROptions([
+            'outputBase64' => true,
+            'scale' => 5,
+            'quietzoneSize' => 2,
+        ]);
+        $qrDataUri = (string) (new QRCode($qrOptions))->render($verifyUrl);
 
         return response()
             ->view('situs.sertifikat', [
                 'student' => $student,
                 'namaTampil' => $namaTampil,
+                'verifyUrl' => $verifyUrl,
+                'qrDataUri' => $qrDataUri,
             ])
             ->header('X-Robots-Tag', 'noindex, nofollow');
     }
