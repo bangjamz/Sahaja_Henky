@@ -34,8 +34,10 @@ export async function muatAsetCover() {
 }
 
 /**
- * Menghasilkan HTML halaman sampul bergaya ramah remaja SAHAJA dengan
- * logo institusi di atas dan aksen warna khas per buku.
+ * Menghasilkan HTML halaman sampul buku profesional bergaya editorial (Swiss Grid):
+ * - Bersih, kalem, banyak ruang napas (whitespace), tanpa ornamen kartu UI yang ramai
+ * - Logo SAHAJA (Opsi C) di kiri atas dan logo resmi UNNES, Kemdikbud, Kemenkes di kanan atas
+ * - Pita punggung vertikal + komposisi geometris halus dengan warna aksen berbeda tiap seri buku
  */
 export function buatCoverHtml({
   tema = 'peneliti',
@@ -46,6 +48,7 @@ export function buatCoverHtml({
   kakiBaris = [],
   aset,
 }) {
+  const nomorSeri = tema === 'peneliti' ? '01' : tema === 'pendamping' ? '02' : '03'
   const metaHtml = metaBaris
     .map((m) => `<div class="cover-meta-row"><span class="cover-meta-k">${m.k}</span><span class="cover-meta-v">${m.v}</span></div>`)
     .join('')
@@ -53,46 +56,49 @@ export function buatCoverHtml({
 
   return `
   <section class="cover tema-${tema}">
-    <div class="cover-band"></div>
-    <div class="cover-top">
-      <div class="cover-brand">
-        <div class="cover-logo">
-          <img src="${aset.logoSahaja}" alt="Logo SAHAJA" />
+    <div class="cover-spine"></div>
+
+    <!-- Dekorasi geometris editorial halus (tanpa kartu tempelan) -->
+    <svg class="cover-geo" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+      <circle cx="330" cy="95" r="150" fill="var(--c-geo-1)" />
+      <circle cx="360" cy="245" r="88" stroke="var(--c-geo-2)" stroke-width="1.5" />
+      <rect x="245" y="175" width="130" height="130" rx="22" stroke="var(--c-geo-2)" stroke-width="1.5" />
+      <circle cx="245" cy="175" r="7" fill="var(--c-accent)" />
+    </svg>
+
+    <div class="cover-inner">
+      <!-- Baris Logo Atas: SAHAJA (Kiri) dan Institusi (Kanan) -->
+      <div class="cover-top">
+        <div class="cover-brand">
+          <img class="cover-logo-img" src="${aset.logoSahaja}" alt="Logo SAHAJA" />
+          <div>
+            <div class="cover-brand-name">SAHAJA</div>
+            <div class="cover-brand-sub">Sahabat Remaja Jaga Diri</div>
+          </div>
         </div>
-        <div>
-          <div class="cover-brand-name">SAHAJA</div>
-          <div class="cover-brand-sub">Sahabat Remaja Jaga Diri</div>
+        <div class="cover-inst-logos">
+          <img src="${aset.unnes}" alt="Logo UNNES" />
+          <img src="${aset.kemdikbud}" alt="Logo Kemdikbud" />
+          <img src="${aset.kemenkes}" alt="Logo Kemenkes" />
         </div>
       </div>
-      <div class="cover-inst-logos">
-        <img src="${aset.unnes}" alt="Logo UNNES" />
-        <img src="${aset.kemdikbud}" alt="Logo Kemdikbud" />
-        <img src="${aset.kemenkes}" alt="Logo Kemenkes" />
+
+      <!-- Blok Judul Editorial Utama -->
+      <div class="cover-main">
+        <div class="cover-seri-row">
+          <span class="cover-seri-num">${nomorSeri}</span>
+          <span class="cover-pill">${labelBuku}</span>
+        </div>
+        <h1 class="cover-title">${judul}</h1>
+        <p class="cover-subtitle">${subjudul}</p>
+      </div>
+
+      <!-- Blok Metadata dan Kaki Buku -->
+      <div class="cover-bottom">
+        <div class="cover-meta-box">${metaHtml}</div>
+        <div class="cover-footer">${kakiHtml}</div>
       </div>
     </div>
-
-    <div class="cover-hero-card">
-      <img class="cover-hero-bg" src="${aset.pesisir}" alt="Ilustrasi Pesisir SAHAJA" />
-      <div class="cover-hero-mascots">
-        <div class="cover-mascot-pill">
-          <img src="${aset.saja}" alt="Maskot Saja" />
-          <span>Saja · Teman Belajar</span>
-        </div>
-        <div class="cover-mascot-pill">
-          <img src="${aset.haja}" alt="Maskot Haja" />
-          <span>Haja · Teman Refleksi</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="cover-main">
-      <div class="cover-pill">${labelBuku}</div>
-      <h1 class="cover-title">${judul}</h1>
-      <p class="cover-subtitle">${subjudul}</p>
-      <div class="cover-meta-box">${metaHtml}</div>
-    </div>
-
-    <div class="cover-footer">${kakiHtml}</div>
   </section>`
 }
 
@@ -162,222 +168,190 @@ export function cssDasar(ukuran = 'A4') {
       print-color-adjust: exact;
     }
 
-    /* Halaman Sampul (Cover) Ceria Khas SAHAJA dengan 3 Aksen Warna Berbeda */
+    /* Halaman Sampul Buku Profesional Editorial (Swiss Grid) - Kalem dan Berkelas */
     .cover {
       width: 100%;
       height: ${isA5 ? '210mm' : '297mm'};
       position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: ${isA5 ? '11mm 12mm 11mm 12mm' : '16mm 20mm 16mm 20mm'};
-      background: #F8FAFC;
+      background: #FAF9F6;
       color: #0F172A;
       page-break-after: always;
       overflow: hidden;
     }
     .cover.tema-peneliti {
-      --c-primary: #1D4ED8;
-      --c-dark: #1E3A8A;
-      --c-soft: #DBEAFE;
-      --c-bg: #F4F7FC;
+      --c-primary: #1E3A8A;
+      --c-dark: #172554;
+      --c-soft: #E0E7FF;
       --c-accent: #2563EB;
-      background: linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 48%, #F4F7FC 100%);
+      --c-geo-1: rgba(30, 58, 138, 0.06);
+      --c-geo-2: rgba(30, 58, 138, 0.16);
+      background: #FAF9F6;
     }
     .cover.tema-pendamping {
       --c-primary: #0F766E;
-      --c-dark: #115E59;
+      --c-dark: #134E4A;
       --c-soft: #CCFBF1;
-      --c-bg: #F0FDFA;
       --c-accent: #0D9488;
-      background: linear-gradient(180deg, #F0FDFA 0%, #FFFFFF 48%, #ECFDF5 100%);
+      --c-geo-1: rgba(15, 118, 110, 0.065);
+      --c-geo-2: rgba(15, 118, 110, 0.17);
+      background: #F8FAF9;
     }
     .cover.tema-siswa {
-      --c-primary: #EA580C;
-      --c-dark: #C2410C;
-      --c-soft: #FFEDD5;
-      --c-bg: #FFFBEB;
-      --c-accent: #F59E0B;
-      background: linear-gradient(180deg, #FFF7ED 0%, #FFFFFF 48%, #FEF3C7 100%);
+      --c-primary: #1D4ED8;
+      --c-dark: #1E3A8A;
+      --c-soft: #FEF3C7;
+      --c-accent: #D97706;
+      --c-geo-1: rgba(245, 158, 11, 0.10);
+      --c-geo-2: rgba(29, 78, 216, 0.18);
+      background: #FBFBF8;
     }
-    .cover-band {
+    .cover-spine {
       position: absolute;
       top: 0;
       left: 0;
-      right: 0;
-      height: ${isA5 ? '30mm' : '42mm'};
-      background: linear-gradient(135deg, var(--c-dark) 0%, var(--c-primary) 65%, var(--c-accent) 100%);
-      border-bottom-left-radius: ${isA5 ? '22px' : '32px'};
-      border-bottom-right-radius: ${isA5 ? '22px' : '32px'};
-      z-index: 1;
+      bottom: 0;
+      width: ${isA5 ? '8mm' : '11mm'};
+      background: linear-gradient(180deg, var(--c-dark) 0%, var(--c-primary) 72%, var(--c-accent) 100%);
+      z-index: 2;
     }
-    .cover-top {
+    .cover-geo {
+      position: absolute;
+      right: ${isA5 ? '-10mm' : '-6mm'};
+      top: ${isA5 ? '26mm' : '44mm'};
+      width: ${isA5 ? '92mm' : '135mm'};
+      height: ${isA5 ? '92mm' : '135mm'};
+      z-index: 1;
+      pointer-events: none;
+    }
+    .cover-inner {
       position: relative;
       z-index: 3;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: ${isA5 ? '15mm 14mm 16mm 18mm' : '22mm 22mm 22mm 28mm'};
+    }
+    .cover-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
     .cover-brand {
       display: flex;
       align-items: center;
-      gap: ${isA5 ? '8px' : '11px'};
+      gap: ${isA5 ? '8px' : '12px'};
     }
-    .cover-logo {
-      width: ${isA5 ? '38px' : '48px'};
-      height: ${isA5 ? '38px' : '48px'};
-      border-radius: 12px;
-      background: #FFFFFF;
-      padding: 3px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.24);
-      overflow: hidden;
-    }
-    .cover-logo img {
-      width: 100%;
-      height: 100%;
+    .cover-logo-img {
+      width: ${isA5 ? '34px' : '46px'};
+      height: ${isA5 ? '34px' : '46px'};
+      border-radius: 10px;
       object-fit: contain;
       display: block;
     }
     .cover-brand-name {
       font-weight: 800;
-      font-size: ${isA5 ? '12pt' : '15pt'};
-      letter-spacing: 0.06em;
-      color: #FFFFFF;
+      font-size: ${isA5 ? '11.5pt' : '14.5pt'};
+      letter-spacing: 0.08em;
+      color: var(--c-dark);
     }
     .cover-brand-sub {
       font-size: ${isA5 ? '7.2pt' : '8.8pt'};
-      color: rgba(255, 255, 255, 0.9);
+      color: #64748B;
+      font-weight: 500;
     }
     .cover-inst-logos {
       display: flex;
       align-items: center;
-      gap: ${isA5 ? '7px' : '10px'};
-      background: rgba(255, 255, 255, 0.96);
-      padding: ${isA5 ? '5px 9px' : '7px 13px'};
-      border-radius: 999px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+      gap: ${isA5 ? '8px' : '12px'};
     }
     .cover-inst-logos img {
-      height: ${isA5 ? '20px' : '28px'};
+      height: ${isA5 ? '22px' : '32px'};
       width: auto;
       object-fit: contain;
       display: block;
     }
-    .cover-hero-card {
-      position: relative;
-      z-index: 2;
-      margin-top: ${isA5 ? '8mm' : '12mm'};
-      border-radius: ${isA5 ? '16px' : '20px'};
-      overflow: hidden;
-      border: 2px solid var(--c-soft);
-      background: #FFFFFF;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.1);
-    }
-    .cover-hero-bg {
-      width: 100%;
-      height: ${isA5 ? '36mm' : '54mm'};
-      object-fit: cover;
-      object-position: center 45%;
-      display: block;
-    }
-    .cover-hero-mascots {
-      display: flex;
-      justify-content: center;
-      gap: ${isA5 ? '10px' : '18px'};
-      padding: ${isA5 ? '0 10px 10px 10px' : '0 18px 14px 18px'};
-      margin-top: ${isA5 ? '-16mm' : '-22mm'};
-      position: relative;
-      z-index: 3;
-    }
-    .cover-mascot-pill {
-      background: #FFFFFF;
-      border: 1.5px solid var(--c-soft);
-      border-radius: ${isA5 ? '13px' : '16px'};
-      padding: ${isA5 ? '6px 10px' : '8px 14px'};
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
-      min-width: ${isA5 ? '42%' : '36%'};
-    }
-    .cover-mascot-pill img {
-      width: ${isA5 ? '52px' : '78px'};
-      height: ${isA5 ? '52px' : '78px'};
-      object-fit: contain;
-      border-radius: 10px;
-      background: var(--c-bg);
-    }
-    .cover-mascot-pill span {
-      font-size: ${isA5 ? '7.5pt' : '9pt'};
-      font-weight: 700;
-      color: var(--c-dark);
-    }
     .cover-main {
-      position: relative;
-      z-index: 2;
-      margin: ${isA5 ? '6mm 0 auto 0' : '10mm 0 auto 0'};
+      margin: auto 0;
+      padding-top: ${isA5 ? '4mm' : '10mm'};
+      max-width: ${isA5 ? '95%' : '88%'};
+    }
+    .cover-seri-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: ${isA5 ? '10px' : '16px'};
+    }
+    .cover-seri-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: ${isA5 ? '26px' : '34px'};
+      height: ${isA5 ? '26px' : '34px'};
+      border-radius: 8px;
+      background: var(--c-primary);
+      color: #FFFFFF;
+      font-size: ${isA5 ? '9.5pt' : '11.5pt'};
+      font-weight: 800;
+      letter-spacing: 0.03em;
     }
     .cover-pill {
-      display: inline-block;
-      padding: ${isA5 ? '4px 10px' : '5px 13px'};
-      border-radius: 999px;
-      background: var(--c-soft);
-      color: var(--c-dark);
-      font-size: ${isA5 ? '7.3pt' : '8.8pt'};
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      margin-bottom: ${isA5 ? '7px' : '10px'};
+      font-size: ${isA5 ? '7.5pt' : '9pt'};
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--c-primary);
     }
     .cover-title {
-      font-size: ${isA5 ? '17.5pt' : '24.5pt'};
-      line-height: 1.18;
+      font-size: ${isA5 ? '21pt' : '31pt'};
+      line-height: 1.14;
       font-weight: 800;
-      margin: 0 0 ${isA5 ? '6px' : '10px'} 0;
+      letter-spacing: -0.025em;
+      margin: 0 0 ${isA5 ? '10px' : '16px'} 0;
       color: #0F172A;
     }
     .cover-subtitle {
-      font-size: ${isA5 ? '8.8pt' : '11pt'};
-      line-height: 1.5;
-      color: #334155;
-      margin: 0 0 ${isA5 ? '10px' : '16px'} 0;
+      font-size: ${isA5 ? '9.2pt' : '11.5pt'};
+      line-height: 1.6;
+      color: #475569;
+      margin: 0;
       text-align: left;
+      max-width: 94%;
+    }
+    .cover-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: ${isA5 ? '10px' : '14px'};
     }
     .cover-meta-box {
       background: #FFFFFF;
-      border: 1px solid #CBD5E1;
-      border-left: 4px solid var(--c-primary);
-      border-radius: 0 10px 10px 0;
-      padding: ${isA5 ? '8px 11px' : '11px 15px'};
-      font-size: ${isA5 ? '7.8pt' : '9.2pt'};
-      line-height: 1.55;
+      border: 1px solid #E2E8F0;
+      border-left: 3.5px solid var(--c-accent);
+      border-radius: 0 8px 8px 0;
+      padding: ${isA5 ? '9px 12px' : '13px 16px'};
+      font-size: ${isA5 ? '8pt' : '9.4pt'};
+      line-height: 1.6;
       color: #1E293B;
     }
     .cover-meta-row {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       margin-bottom: 2px;
     }
     .cover-meta-row:last-child { margin-bottom: 0; }
     .cover-meta-k {
       font-weight: 700;
       color: var(--c-dark);
-      min-width: ${isA5 ? '74px' : '112px'};
+      min-width: ${isA5 ? '76px' : '116px'};
     }
     .cover-meta-v {
       color: #334155;
     }
     .cover-footer {
-      position: relative;
-      z-index: 2;
-      font-size: ${isA5 ? '7.2pt' : '8.6pt'};
-      color: #475569;
-      line-height: 1.45;
-      padding-top: 6px;
+      font-size: ${isA5 ? '7.4pt' : '8.8pt'};
+      color: #64748B;
+      line-height: 1.5;
     }
 
     /* Struktur Bab dan Heading */
