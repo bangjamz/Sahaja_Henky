@@ -352,12 +352,7 @@
 
       <div class="logo-bar">
         <div class="logo-sahaja">
-          <svg width="26" height="26" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <rect width="36" height="36" rx="10" fill="#0F766E"/>
-            <circle cx="18" cy="12" r="5" stroke="#5EEAD4" stroke-width="2.5"/>
-            <circle cx="13" cy="22" r="5" stroke="#93C5FD" stroke-width="2.5"/>
-            <circle cx="23" cy="22" r="5" stroke="#FCD34D" stroke-width="2.5"/>
-          </svg>
+          <img src="/logo-sertifikat/logo-sahaja.png" alt="Logo SAHAJA" style="width:30px;height:30px;border-radius:8px;object-fit:contain;display:block;" />
           <span>SAHAJA</span>
         </div>
         <span class="logo-sep" aria-hidden="true"></span>

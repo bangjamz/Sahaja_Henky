@@ -52,12 +52,11 @@ export function CangkangPendamping() {
         lebar="penuh"
         merek={
           <span className="inline-flex items-center gap-2.5 text-body-strong font-bold text-text">
-            <span
-              className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-small font-extrabold shadow-sm"
-              style={{ backgroundColor: '#1E40AF', color: '#FFFFFF' }}
-            >
-              S
-            </span>
+            <img
+              src={`${import.meta.env.BASE_URL}aset/logo-sahaja.png`}
+              alt="Logo SAHAJA"
+              className="size-8 shrink-0 rounded-lg object-contain"
+            />
             <span className="whitespace-nowrap">{t('aplikasi.nama')}</span>
           </span>
         }

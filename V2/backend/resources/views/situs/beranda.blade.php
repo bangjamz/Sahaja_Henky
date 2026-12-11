@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>SAHAJA: Sahabat Remaja Jaga Diri</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
   <meta name="description" content="Aplikasi belajar kesehatan remaja yang seru, aman, dan ramah untuk siswa SMP bersama maskot Saja dan Haja." />
   <style>
     :root {
@@ -306,7 +307,7 @@
   <header>
     <div class="container nav">
       <a href="/" class="brand">
-        <span class="brand-dot">S</span>
+        <img src="/logo-sertifikat/logo-sahaja.png" alt="Logo SAHAJA" style="width:36px;height:36px;border-radius:10px;object-fit:contain;display:block;" />
         <span>SAHAJA</span>
       </a>
       <nav class="nav-links" aria-label="Navigasi utama">

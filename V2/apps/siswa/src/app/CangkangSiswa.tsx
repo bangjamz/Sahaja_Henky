@@ -39,7 +39,16 @@ export function CangkangSiswa() {
     <>
       <PitaOffline teks={t('umum.offline')} />
       <Cangkang
-        merek={<span className="text-heading text-primary-strong">{t('aplikasi.nama')}</span>}
+        merek={
+          <span className="inline-flex items-center gap-2 text-heading text-primary-strong">
+            <img
+              src={`${import.meta.env.BASE_URL}aset/logo-sahaja.png`}
+              alt="Logo SAHAJA"
+              className="size-8 shrink-0 rounded-lg object-contain"
+            />
+            <span>{t('aplikasi.nama')}</span>
+          </span>
+        }
         navUtama={navUtama}
         navSamping={navSamping}
         jalurAktif={pathname}
