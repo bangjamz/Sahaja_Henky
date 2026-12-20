@@ -256,7 +256,7 @@ class IzinOrangTuaController extends Controller
         $list = SchoolClass::query()->where('name', trim($className))
             ->whereHas('school', fn ($q) => $q->where('name', trim($schoolName)))
             ->whereHas('cohort', fn ($q) => $q->where('status', 'active'))
-            ->whereIn('id', array_keys(config('riset.kelas', [])))->limit(2)->get();
+            ->where(fn ($q) => $q->whereIn('id', array_keys(config('riset.kelas', [])))->orWhereIn('research_stage', ['analysis', 'pilot', 'pretest']))->limit(2)->get();
         abort_unless($list->count() === 1, 422, 'Sekolah dan kelas belum terdaftar secara unik. Hubungi petugas.');
 
         return $list->firstOrFail();

@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\KontenSesiController;
 use App\Http\Controllers\Api\ModerasiController;
 use App\Http\Controllers\Api\PenelitianController;
 use App\Http\Controllers\Api\PengukuranController;
+use App\Http\Controllers\Api\RuangController;
 use App\Http\Controllers\Api\SiswaSayaController;
 use App\Http\Controllers\Api\ValidasiAhliController;
 use App\Http\Middleware\AksesMateri;
@@ -37,6 +38,7 @@ Route::middleware(['auth:sanctum', AksesMateri::class])->get('/konten/sesi', [Ko
 Route::middleware(['auth:sanctum', AksesMateri::class])->get('/konten/sesi/{nomor}', [KontenSesiController::class, 'show'])->name('konten.sesi.show');
 
 Route::middleware(['auth:sanctum', 'siswa'])->group(function (): void {
+    Route::post('/siswa/progres', [RuangController::class, 'progres']);
     Route::get('/siswa/instrumen', [PengukuranController::class, 'baca']);
     Route::post('/siswa/instrumen', [PengukuranController::class, 'kirim']);
     Route::get('/siswa/saya', SiswaSayaController::class)->name('siswa.saya');
@@ -50,6 +52,12 @@ Route::middleware(['auth:sanctum', 'siswa'])->group(function (): void {
 Route::middleware(['auth:sanctum', 'staf'])->group(function (): void {
     Route::match(['get', 'post'], '/staf/bantuan/{kelas}', [AktivitasSiswaController::class, 'bantuanKelas']);
     Route::post('/staf/logbook', [PengukuranController::class, 'catat']);
+    Route::get('/staf/ruang', [RuangController::class, 'index']);
+    Route::post('/staf/tahap/{kelas}', [RuangController::class, 'tahap']);
+    Route::post('/staf/keterbacaan/{kelas}', [RuangController::class, 'keterbacaan']);
+    Route::post('/staf/observasi/{kelas}', [RuangController::class, 'observasi']);
+    Route::post('/staf/keputusan/{student}', [RuangController::class, 'keputusan']);
+    Route::post('/staf/cabut/{lembar}', [RuangController::class, 'cabut']);
     Route::get('/auth/saya', [AuthStafController::class, 'saya'])->name('auth.saya');
     Route::post('/auth/keluar', [AuthStafController::class, 'keluar'])->name('auth.keluar');
     Route::post('/auth/ganti-sandi', [AuthStafController::class, 'gantiSandi'])->name('auth.ganti-sandi');

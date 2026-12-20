@@ -8,6 +8,7 @@ use App\Enums\Role;
 use App\Models\FidelityRecord;
 use App\Models\InstrumentSubmission;
 use App\Models\SchoolClass;
+use App\Models\SessionProgress;
 use App\Models\Student;
 use App\Models\UsabilitySurvey;
 use App\Models\User;
@@ -22,19 +23,23 @@ final class PengukuranController
     public static function tahap(Student $s): string
     {
         $c = $s->schoolClass?->cohort;
-        abort_unless($s->status === 'active' && $s->parent_consent_at && $s->assent_at && $s->activated_at && $c && $c->status === 'active', 403);
-        $t = config('riset.kelas.'.$s->class_id);
+        abort_unless($s->status === 'active' && ! $s->withdrawn_at && $s->verified_at && $s->parent_consent_at && $s->assent_at && $s->activated_at && $c && $c->status === 'active', 403);
+        $t = $s->schoolClass->research_stage ?? config('riset.kelas.'.$s->class_id);
         $allowed = match ($c->arm->value) {
             'survey' => ['analysis'],
-            'pilot' => ['pilot', 'belajar', 'sus'],
+            'pilot' => ['pilot', 'belajar', 'sus', 'L10'],
             'control' => ['pretest', 'posttest'],
-            'experiment' => ['pretest', 'belajar', 'posttest', 'sus'],
+            'experiment' => ['pretest', 'belajar', 'posttest', 'sus', 'L12'],
             default => []
         };
         abort_unless(is_string($t) && in_array($t, $allowed, true), 403);
         if (in_array($t, ['belajar', 'posttest', 'sus'], true)) {
             $req = $c->arm->value === 'pilot' ? 'pilot' : ($t === 'sus' ? 'posttest' : 'pretest');
             abort_unless(InstrumentSubmission::whereStudentId($s->id)->where('instrument_version', self::VERSI)->where('phase', $req)->exists(), 403);
+        }
+
+        if (in_array($t, ['L10', 'L12'], true)) {
+            abort_unless(UsabilitySurvey::whereStudentId($s->id)->where('phase', $t === 'L10' ? 'pilot' : 'posttest')->exists(), 403);
         }
 
         return $t;
@@ -46,12 +51,16 @@ final class PengukuranController
         $d = json_decode((string) file_get_contents(resource_path('riset-v1.2.json')), true, flags: JSON_THROW_ON_ERROR);
 
         return match ($t) {
+            'L10','L12' => array_map(fn ($item) => [$item[0], $item[1], ['Sangat tidak setuju', 'Tidak setuju', 'Ragu-ragu', 'Setuju', 'Sangat setuju']], $d[$t]),
             'sus' => $d['sus'],'pilot' => array_slice($d['siswa'], 12),'belajar' => [],default => $d['siswa'],
         };
     }
 
     private function bukti(Student $s, string $t): ?string
     {
+        if (in_array($t, ['L10', 'L12'], true)) {
+            return UsabilitySurvey::whereStudentId($s->id)->first()?->followup_id;
+        }
         $row = $t === 'sus' ? UsabilitySurvey::whereStudentId($s->id)->first() : InstrumentSubmission::whereStudentId($s->id)->where('phase', $t)->first();
 
         return $row?->client_id;
@@ -65,7 +74,9 @@ final class PengukuranController
         $phase = self::tahap($s);
         $done = $this->bukti($s, $phase) !== null;
 
-        return response()->json(['version' => self::VERSI, 'phase' => $phase, 'done' => $done, 'items' => $done ? [] : $this->butir($phase)])->header('Cache-Control', 'no-store');
+        return response()->json(['prompts' => in_array($phase, ['L10', 'L12'], true) ? json_decode((string) file_get_contents(resource_path('riset-v1.2.json')), true)[$phase.'Open'] : [],
+            'progress' => $phase === 'belajar' ? SessionProgress::whereStudentId($s->id)->where('completed', true)->pluck('session_no') : [],
+            'version' => self::VERSI, 'phase' => $phase, 'done' => $done, 'items' => $done ? [] : $this->butir($phase)])->header('Cache-Control', 'no-store');
     }
 
     public function kirim(Request $r): JsonResponse
@@ -73,7 +84,7 @@ final class PengukuranController
         /** @var User|Student|null $u */
         $u = $r->user();
         abort_unless($u instanceof Student, 403);
-        $data = $r->validate(['phase' => 'required|string', 'version' => 'required|string', 'client_id' => 'required|uuid', 'answers' => 'required|array']);
+        $data = $r->validate(['phase' => 'required|string', 'version' => 'required|string', 'client_id' => 'required|uuid', 'answers' => 'required|array', 'comments' => 'sometimes|array|list|max:5', 'comments.*' => 'nullable|string|max:500']);
 
         return DB::transaction(function () use ($u, $data) {
             $s = Student::query()->lockForUpdate()->findOrFail($u->id);
@@ -102,7 +113,14 @@ final class PengukuranController
                 abort_unless(count(array_unique($values)) === count($values), 422);
             }
             $base = ['student_id' => $s->id, 'phase' => $t, 'client_id' => $client, 'submitted_at' => now()];
-            if ($t === 'sus') {
+            if (in_array($t, ['L10', 'L12'], true)) {
+                $comments = $data['comments'] ?? [];
+                abort_unless(count($comments) === ($t === 'L10' ? 5 : 2), 422);
+                $mean = in_array(null, $raw, true) ? null : round(array_sum($raw) / count($raw), 2);
+                $survey = UsabilitySurvey::whereStudentId($s->id)->firstOrFail();
+                $survey->forceFill(['followup_id' => $client, 'followup' => ['form' => $t, 'responses' => $raw, 'comments' => $comments]] +
+                ($t === 'L10' ? ['readability_score' => $mean] : ['response_items_json' => $raw, 'response_mean' => $mean]))->save();
+            } elseif ($t === 'sus') {
                 $base['phase'] = $s->schoolClass?->cohort?->arm->value === 'pilot' ? 'pilot' : 'posttest';
                 UsabilitySurvey::create($base + ['sus_items_json' => $raw, 'sus_score' => in_array(null, $raw, true) ? null : SkoringInstrumen::skorSus($raw)]);
             } else {
@@ -126,7 +144,7 @@ final class PengukuranController
         $u = $r->user();
         $d = $r->validate(['class_id' => 'required|integer', 'session_no' => 'required|integer|between:1,8', 'catatan' => 'required|string|max:2000']);
         $k = SchoolClass::findOrFail($d['class_id']);
-        abort_unless($u instanceof User && Akses::punya($u, [Role::Facilitator, Role::Researcher], $k) && $k->cohort?->arm->value === 'experiment' && config('riset.kelas.'.$k->id) === 'belajar', 403);
+        abort_unless($u instanceof User && Akses::punya($u, [Role::Facilitator, Role::Researcher], $k) && $k->cohort?->arm->value === 'experiment' && ($k->research_stage ?? config('riset.kelas.'.$k->id)) === 'belajar', 403);
 
         return DB::transaction(function () use ($k, $d, $u) {
             SchoolClass::whereKey($k->id)->lockForUpdate()->firstOrFail();

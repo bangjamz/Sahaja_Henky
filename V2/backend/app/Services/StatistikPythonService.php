@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\CohortArm;
 use App\Models\Cohort;
 use App\Models\ExpertValidation;
+use App\Models\FidelityRecord;
 use App\Models\InstrumentSubmission;
 use App\Models\Program;
 use App\Models\School;
@@ -35,7 +36,7 @@ final class StatistikPythonService
         /** @var Collection<int, SchoolClass> $classes */
         $classes = SchoolClass::query()->whereIn('cohort_id', $cohortIds)->get()->keyBy('id');
         /** @var Collection<int, Student> $students */
-        $students = Student::query()->whereIn('class_id', $classes->keys())->get();
+        $students = Student::query()->whereNull('withdrawn_at')->whereIn('class_id', $classes->keys())->get();
 
         $studentIds = $students->pluck('id');
         /** @var Collection<int, Collection<int, InstrumentSubmission>> $submissionsByStudent */
@@ -168,7 +169,7 @@ final class StatistikPythonService
                     'sus_skor' => $u->sus_score,
                     'keterbacaan_l10' => $u->readability_score,
                     'respon_rerata_l12' => $u->response_mean,
-                    'rs_saran' => $u->suggestion_text,
+                    'responses' => $u->followup['responses'] ?? [], 'rs_saran' => null,
                 ];
             }
 
@@ -220,6 +221,8 @@ final class StatistikPythonService
             ->all();
 
         return [
+            'simulation' => str_starts_with($program->title, '[SIMULASI]'),
+            'records' => FidelityRecord::whereIn('class_id', $classes->keys())->get()->map(fn ($x) => ['class' => $x->class_id, 'kind' => $x->kind, 'session' => $x->session_no, 'value' => $x->fidelity_percent, 'present' => count($x->payload_json['present'] ?? []), 'checks' => $x->payload_json['checks'] ?? []])->all(),
             'participants' => $participants,
             'long_measurements' => $longMeasurements,
             'expert_validations' => $validations,

@@ -4,6 +4,10 @@ Catatan serah terima antarsesi dan antaralat, dan satu-satunya catatan status ya
 
 ## Keadaan saat ini
 
+Versi pengembangan 1.3 • 21 Desember 2026. Dasbor per peran, tahap per kelas, verifikasi izin, penarikan, undangan ahli, L10 sampai L14, progres belajar, tabel berpasangan dan ekspor. Pengujian lokal dengan data rekaan. Produksi belum berubah.
+
+## Riwayat versi sebelumnya
+
 Versi pengembangan 1.2 • 21 Desember 2026. Kelas dikunci secara bawaan. L05, SUS, materi, tautan ahli, catatan L14 dan antrean guru BK tersambung pada cabang fitur. Simulasi dengan data rekaan. Belum dirilis ke VPS. Hasil audit berikut menggambarkan kondisi sebelum revisi.
 
 Diperbarui 20 Desember 2026 oleh Codex. Audit 20 Desember 2026 atas V2 menemukan formulir contoh, pesan bantuan lokal, pencatatan izin otomatis, lengan awal eksperimen serta skor yang bergantung indeks. Empat halaman publik menjawab HTTP 200. Versi produksi dan akun staf tidak diperiksa. Catatan rilis 10 Desember di bawah adalah riwayat, bukan hasil uji lapangan.
@@ -52,7 +56,7 @@ Cabang fitur/m1-04-pengukuran-sahaja. Duplikat lokal lama di luar perubahan dibi
 
 ## Sedang dikerjakan
 
-M1-04 selesai untuk telaah. Uji terpadu di lingkungan sekolah masih diperlukan.
+M1-04 versi 1.3 selesai untuk telaah. Uji terpadu di lingkungan sekolah masih diperlukan.
 
 
 Audit dokumen dan simulasi selesai di folder disertasi. Tidak ada paket implementasi yang diambil. Rincian di bawah merupakan serah terima sebelumnya.
@@ -81,7 +85,7 @@ Usulan sebelumnya dari M0 (13 November 2026) yang masih menunggu konfirmasi:
 
 ## Langkah berikutnya
 
-Uji pada server simulasi. Verifikasi bukti wali, pembatalan persetujuan, pembatasan akses dan masa berlaku undangan, jalur BK, isi basis data lama, progres belajar, L10, L12 dan L13. Cocokkan protokol versi 1 dengan pengukuran digital.
+Uji migrasi pada salinan terisolasi, verifikasi bukti wali dan kesiapan petugas BK, periksa ulang data lama serta pemulihan sesi di perangkat sekolah. Cocokkan protokol versi 1 dengan pengukuran digital.
 
 1. Verifikasi penanganan bantuan L15 dan batasi akses per kelas, kelompok serta waktu.
 2. Pisahkan undangan, izin wali, kesediaan siswa dan penetapan kelompok.
@@ -98,6 +102,8 @@ Uji pada server simulasi. Verifikasi bukti wali, pembatalan persetujuan, pembata
 5. Tetapkan keputusan penghambat (D1, D2, D4, D10, D11, D16) serta jalankan `gh auth refresh -s workflow` untuk komit `.github/workflows/cek.yml`.
 
 ## Riwayat
+
+21 Des 2026 • Codex • v1.3, 59 tes Laravel, 236 pemeriksaan. Alur siswa, peneliti, fasilitator, pilot dan L09 diuji lokal. Perubahan skor dari tabel dan Excel dibandingkan. Simulasi lokal tidak dibawa ke produksi.
 
 21 Des 2026 • Codex • M1-04 v1.2. pnpm cek dan pnpm build lulus dengan PostgreSQL sementara, 56 tes backend dan 199 pemeriksaan. Tidak ada data lapangan.
 

@@ -5,6 +5,7 @@ export function BerandaPendamping() {
   return (
     <div className="grid gap-5">
       <h1 className="text-title">Beranda</h1>
+      {u && <Link to={u.is_researcher ? '/peneliti' : '/fasilitator'}>Buka ruang pendamping</Link>}
       {!u ? (
         <Link to="/masuk">Masuk ke akun pendamping</Link>
       ) : (

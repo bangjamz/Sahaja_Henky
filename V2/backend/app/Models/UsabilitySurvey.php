@@ -8,6 +8,7 @@ use Illuminate\Support\Carbon;
 
 /**
  * @property array<int, int|null>|null $sus_items_json
+ * @property array<string,mixed>|null $followup
  * @property array<int, int|null>|null $response_items_json
  * @property Carbon $submitted_at
  */
@@ -34,7 +35,7 @@ class UsabilitySurvey extends Model
             'sus_score' => 'float',
             'readability_score' => 'float',
             'response_mean' => 'float',
-            'submitted_at' => 'datetime',
+            'submitted_at' => 'datetime', 'followup' => 'array',
         ];
     }
 

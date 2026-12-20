@@ -36,7 +36,7 @@ def style_sheet(ws: Any, headers: List[str], rows: List[List[Any]]) -> None:
         cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
 
     for row_data in rows:
-        ws.append(row_data)
+        ws.append(["'"+v if isinstance(v,str) and v.lstrip().startswith(("=","+","-","@")) else v for v in row_data])
 
     for row in ws.iter_rows(min_row=2, max_row=ws.max_row, max_col=len(headers)):
         for cell in row:
@@ -48,7 +48,7 @@ def style_sheet(ws: Any, headers: List[str], rows: List[List[Any]]) -> None:
     ws.auto_filter.ref = f"A1:{get_column_letter(len(headers))}{max(1, ws.max_row)}"
 
     for col_idx, header in enumerate(headers, start=1):
-        max_len = max([len(str(header))] + [len(str(r[col_idx - 1] or "")) for r in rows[:200]])
+        max_len = max([len(str(header))] + [len(str(r[col_idx - 1] or "")) for r in rows[:200] if len(r)>=col_idx])
         ws.column_dimensions[get_column_letter(col_idx)].width = min(max(max_len + 3, 10), 42)
 
 
@@ -198,7 +198,24 @@ def build_workbook(payload: Dict[str, Any], output_path: str) -> None:
         ["H3 Mediasi (PROCESS 4)", "Bootstrap 95% CI", f"[{h3_res.get('efek_tidak_langsung', {}).get('boot_ci95_low')}, {h3_res.get('efek_tidak_langsung', {}).get('boot_ci95_high')}]"],
         ["H3 Mediasi (PROCESS 4)", "Kesimpulan Mediasi", h3_res.get("efek_tidak_langsung", {}).get("kesimpulan")],
     ]
+    if not h1_res:
+        r6 = [r for r in r6 if not r[0].startswith(("H1","H2","H3"))]
+        r6.append(["Analisis", "Batas interpretasi", ev.get("catatan","Data belum mencukupi")])
     style_sheet(ws6, h6, r6)
+    paired = stats_summary["paired"]
+    style_sheet(wb.create_sheet("Perubahan"),["Kelompok","Luaran","Alokasi","Pasangan","Awal","Akhir","Perubahan","SD perubahan"],
+                [[p["group"],p["measure"],p["allocated"],p["n"],p["pre"]["mean"],p["post"]["mean"],p["delta"]["mean"],p["delta"]["sd"] if p["n"]>1 else None] for p in paired])
+    style_sheet(wb.create_sheet("L10_L12"),["Kode","Lembar"]+[f"butir_{j}" for j in range(1,17)],
+                [[u["id_resp"],"L10" if u["tahap"]=="pilot" else "L12",*u["responses"]] for u in usability_rows if u.get("responses")])
+    style_sheet(wb.create_sheet("L13_L14"),["Kelas","Lembar","Sesi","Hadir","Keterlaksanaan (%)"]+[f"komponen_{j}" for j in range(1,13)],
+                [[r["class"],r["kind"],r["session"],r["present"],r["value"],*r["checks"]] for r in payload.get("records",[])])
+    if payload.get("simulation"):
+        cover=wb.create_sheet("SIMULASI",0)
+        cover["A1"]="DATA SIMULASI • Tidak untuk laporan hasil penelitian"
+        cover.column_dimensions["A"].width=75
+        wb.active=0
+        for sheet in wb.worksheets[1:]:
+            sheet.title="SIM "+sheet.title[:27]
 
     # Sheet 7: Kamus Codebook
     ws7 = wb.create_sheet("Kamus_Codebook")

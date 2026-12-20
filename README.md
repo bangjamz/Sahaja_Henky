@@ -27,6 +27,23 @@ dr. Henky Yoga Prasetya · Doktor Kesehatan Masyarakat · Universitas Negeri Sem
 | 06 · Minggu 1 sampai 8 | Fasilitator mendampingi kelas intervensi. Kelas kontrol mengikuti kegiatan biasa. | Catatan per sesi L14 dan lembar observasi L13 terpisah. |
 | 07 · Minggu 9 | Lakukan pengukuran akhir, lalu SUS dan respons pengguna pada kelompok intervensi. | Pasangkan data awal dan akhir dengan kode yang sama. Periksa data hilang sebelum analisis. |
 
+## Ruang pendamping · v1.3
+
+![Contoh dasbor peneliti dengan tahap per kelas](V2/panduan/peneliti.png)
+
+Setelah masuk sebagai staf, pilih **Buka ruang pendamping**. Pilih program dan kelas pada bagian atas. Peneliti memeriksa izin dan isian sebelum membuka tahap berikutnya. Perubahan berlaku untuk seluruh kelas. Fasilitator dapat menampilkan materi, memeriksa penyelesaian sesi dan mengisi catatan kelas. Penilaian ahli dan ekspor hanya tersedia bagi peran penelitian yang berwenang.
+
+<details>
+<summary>Lihat contoh dasbor fasilitator dan analisis</summary>
+
+![Contoh layar fasilitator](V2/panduan/fasilitator.png)
+
+![Contoh analisis dengan data rekaan](V2/panduan/hasil.png)
+
+Data contoh mencakup 48 peserta utama dengan 46 pasangan lengkap. Seluruh angka dan sekolah dalam gambar adalah simulasi.
+
+</details>
+
 ## Pengalaman siswa
 
 <p align="center">
@@ -75,13 +92,13 @@ pnpm cek
 pnpm build
 ```
 
-`SAHAJA_KELAS` berisi objek JSON yang memetakan ID kelas ke tahap. Nilai kosong menutup kegiatan. Contoh untuk dua ID rekaan adalah `{"101":"pretest","102":"pretest"}`. Periksa ulang konfigurasi Laravel saat mengganti tahap. Tentukan kelompok pada kohort terlebih dahulu. Perubahan tahap masih dilakukan oleh pengelola teknis.
+Jalankan migrasi pada lingkungan uji terlebih dahulu. Tetapkan kohort dan penugasan staf. Status kelas di basis data menjadi acuan. SAHAJA_KELAS hanya berlaku bila tahap kelas belum ditetapkan di dasbor. Akun lama perlu pemeriksaan bukti izin sebelum dapat mengisi. Hak pemeriksaan bukti memerlukan peran researcher_pii sesuai cakupan. Tautan ahli berlaku 14 hari.
 
 | Kohort | Urutan tahap |
 | --- | --- |
 | Survei | `analysis` |
-| Uji coba | `pilot` → `belajar` → `sus` |
-| Intervensi | `pretest` → `belajar` → `posttest` → `sus` |
+| Uji coba | `pilot` → `belajar` → `sus` → L10 |
+| Intervensi | `pretest` → `belajar` → `posttest` → `sus` → L12 |
 | Kontrol | `pretest` → `posttest` |
 
 Gunakan versi pertanyaan dan materi yang telah ditelaah. Isi lama dalam basis data dapat mengesampingkan materi bawaan. Uji jalur siswa, pendamping dan ahli dari domain uji sebelum rilis. Periksa cache perangkat lama.

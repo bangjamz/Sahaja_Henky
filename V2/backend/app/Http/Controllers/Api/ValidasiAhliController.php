@@ -52,7 +52,7 @@ class ValidasiAhliController extends Controller
             $tervalidasi['notes'] = json_encode(['clarity' => $tervalidasi['clarity'], 'notes' => $tervalidasi['notes'] ?? null], JSON_THROW_ON_ERROR);
         }
         $ids = array_column(json_decode((string) file_get_contents(resource_path('riset-v1.2.json')), true)[$validasi->instrument_code], 0);
-        abort_unless(ExpertValidation::whereKey($validasi->id)->where('status', 'pending')->update([
+        abort_unless(ExpertValidation::whereKey($validasi->id)->where('status', 'pending')->whereNull('revoked_at')->update([
             'scores_json' => json_encode(array_combine($ids, $tervalidasi['scores']), JSON_THROW_ON_ERROR),
             'notes' => $tervalidasi['notes'] ?? null,
             'status' => 'submitted',
@@ -74,6 +74,6 @@ class ValidasiAhliController extends Controller
     {
         $hash = hash('sha256', $token);
 
-        return ExpertValidation::query()->where('token_hash', $hash)->firstOrFail();
+        return ExpertValidation::query()->where('token_hash', $hash)->whereNull('revoked_at')->where('created_at', '>=', now()->subDays(14))->firstOrFail();
     }
 }

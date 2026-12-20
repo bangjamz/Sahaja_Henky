@@ -61,7 +61,7 @@ def sus_category(score: float) -> str:
 
 
 def compute_sus_score(items: List[float]) -> Optional[float]:
-    if len(items) != 10:
+    if len(items) != 10 or any(type(v) is not int or not 1 <= v <= 5 for v in items):
         return None
     total = 0.0
     for idx, val in enumerate(items, start=1):
@@ -593,6 +593,22 @@ def analyze_payload(payload: Dict[str, Any]) -> Dict[str, Any]:
         "angket_respon_l12": descriptive_stats(np.array(response_scores, dtype=float)) if response_scores else {"n": 0},
     }
 
+    paired = []
+    for code, name in [(1, "Intervensi"), (0, "Kontrol")]:
+        group = [p for p in participants if p["kelompok"] == code]
+        for tag, measure in [("pg", "Pengetahuan"), ("sk", "Sikap")]:
+            pairs = [(p[tag+"_pre"],p[tag+"_post"]) for p in group
+                     if p.get(tag+"_pre") is not None and p.get(tag+"_post") is not None]
+            pre = np.array([a for a,b in pairs],dtype=float)
+            post = np.array([b for a,b in pairs],dtype=float)
+            paired.append(dict(group=name,measure=measure,allocated=len(group),n=len(pairs),
+                               pre=descriptive_stats(pre),post=descriptive_stats(post),
+                               delta=descriptive_stats(post-pre)))
+    usability["by_phase"] = {}
+    for phase in ("pilot","posttest"):
+        vals = [s for u in payload.get("usability_records",[]) if u["tahap"]==phase
+                and (s:=compute_sus_score(u.get("sus_items") or [])) is not None]
+        usability["by_phase"][phase] = descriptive_stats(np.array(vals,dtype=float))
     # 5. Keterlaksanaan ringkas kelompok eksperimen
     exp_all = [p for p in participants if int(p.get("kelompok", 0)) == 1]
     sesi_done = np.array([safe_float(p.get("jml_sesi_selesai", 0)) for p in exp_all], dtype=float) if exp_all else np.array([])
@@ -606,6 +622,7 @@ def analyze_payload(payload: Dict[str, Any]) -> Dict[str, Any]:
     }
 
     return {
+        "paired": paired,
         "alur_partisipan": {
             "dialokasikan": total_allocated,
             "memiliki_pretest": len(itt_list),

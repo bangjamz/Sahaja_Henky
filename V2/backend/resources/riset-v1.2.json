@@ -1595,5 +1595,16 @@
       "12",
       "Sesi berjalan tanpa kendala teknis berarti"
     ]
+  ],
+  "L10Open": [
+    "Kata atau kalimat apa yang sulit kamu pahami? (tulis di bawah)",
+    "Bagian mana yang paling kamu suka? Kenapa?",
+    "Bagian mana yang membosankan atau membingungkan?",
+    "Apakah ada masalah saat memakai aplikasi (macet, lambat, tidak bisa dibuka)?",
+    "Saran untuk aplikasi ini:"
+  ],
+  "L12Open": [
+    "Sesi mana yang paling bermanfaat bagimu? Kenapa?",
+    "Apa yang perlu diperbaiki dari aplikasi atau kegiatan ini?"
   ]
 }

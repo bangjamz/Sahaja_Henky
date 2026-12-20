@@ -1,3 +1,4 @@
+import { Ruang } from '../features/riset/Ruang'
 import { createBrowserRouter, type RouteObject } from 'react-router'
 import { AkunDanMasuk } from '../features/auth/AkunDanMasuk'
 import { BerandaPendamping } from '../features/beranda/BerandaPendamping'
@@ -56,6 +57,7 @@ export const rute: RouteObject[] = [
   },
 ]
 
+rute.push({ path: '/peneliti', element: <Ruang /> }, { path: '/fasilitator', element: <Ruang /> })
 const basis = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
 
 export const router = createBrowserRouter(rute, { basename: basis })

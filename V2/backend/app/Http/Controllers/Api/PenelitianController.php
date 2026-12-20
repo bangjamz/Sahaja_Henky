@@ -30,7 +30,7 @@ class PenelitianController extends Controller
 
         $cohortIds = Cohort::query()->where('program_id', $program->id)->pluck('id');
         $classIds = SchoolClass::query()->whereIn('cohort_id', $cohortIds)->pluck('id');
-        $studentIds = Student::query()->whereIn('class_id', $classIds)->pluck('id');
+        $studentIds = Student::query()->whereNull('withdrawn_at')->whereIn('class_id', $classIds)->pluck('id');
 
         $totalSiswa = $studentIds->count();
         $consentOrangTua = Student::query()->whereIn('id', $studentIds)->whereNotNull('parent_consent_at')->count();
@@ -64,7 +64,7 @@ class PenelitianController extends Controller
                     'total_undangan' => $validasi->count(),
                     'sudah_mengisi' => $validasi->where('status', 'submitted')->count(),
                     'rincian' => $validasi->map(fn (ExpertValidation $v): array => [
-                        'validator_code' => $v->validator_code,
+                        'id' => $v->id, 'closed' => $v->revoked_at !== null || $v->created_at?->lt(now()->subDays(14)), 'validator_code' => $v->validator_code,
                         'instrument_code' => $v->instrument_code,
                         'expertise' => $v->expertise,
                         'status' => $v->status,
