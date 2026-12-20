@@ -3,6 +3,7 @@
 use App\Enums\Role;
 use App\Enums\ScopeType;
 use App\Models\RoleAssignment;
+use App\Models\SchoolClass;
 use App\Models\Student;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -94,6 +95,10 @@ it('membatasi pengelolaan staf hanya untuk Super Admin atau Admin Program', func
 });
 
 it('mencatat izin orang tua digital L02, menerbitkan kode aktivasi, dan mengaktifkan akun siswa', function (): void {
+    $kelas = SchoolClass::factory()->create(['name' => '8A']);
+    $kelas->school->update(['name' => 'SMPN 1 Pati']);
+    $kelas->cohort->update(['status' => 'active']);
+    config(['riset.kelas' => [$kelas->id => 'pretest']]);
     $consent = $this->postJson('/api/izin-orangtua', [
         'parent_name' => 'Ibu Siti Aminah',
         'relation' => 'ibu',
@@ -115,7 +120,7 @@ it('mencatat izin orang tua digital L02, menerbitkan kode aktivasi, dan mengakti
 
     // Siswa langsung aktif menggunakan kode 6 karakter.
     $aktivasi = $this->postJson('/api/siswa/aktivasi', [
-        'code' => $kode,
+        'code' => $kode, 'assent' => true,
         'pseudonym' => 'BintangPesisir',
         'pin' => '2468',
         'avatar' => 'saja',

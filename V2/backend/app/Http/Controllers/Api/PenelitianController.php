@@ -82,7 +82,7 @@ class PenelitianController extends Controller
     {
         Gate::authorize('viewResearch', $program);
 
-        $muatan = $this->statistik->bangunMuatanAnonim($program, bootstrapResample: 1000);
+        $muatan = $this->statistik->bangunMuatanAnonim($program, bootstrapResample: 5000);
         $hasil = $this->statistik->jalankanAnalisis($muatan);
 
         return response()->json([
@@ -97,7 +97,7 @@ class PenelitianController extends Controller
     {
         Gate::authorize('viewResearch', $program);
 
-        $muatan = $this->statistik->bangunMuatanAnonim($program, bootstrapResample: 1000);
+        $muatan = $this->statistik->bangunMuatanAnonim($program, bootstrapResample: 5000);
         $path = $this->statistik->buatBerkasExcel($muatan);
         $namaBerkas = sprintf('sahaja_%s_%s.xlsx', $program->code, now()->format('Y-m-d'));
 

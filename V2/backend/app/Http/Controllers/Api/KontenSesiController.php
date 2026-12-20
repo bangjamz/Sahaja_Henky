@@ -194,64 +194,6 @@ class KontenSesiController extends Controller
      */
     public static function kontenBawaan(int $no): array
     {
-        $judul = [
-            1 => 'Kenalan dan Rasa Aman Remaja',
-            2 => 'Perubahan Masa Remaja dan Kesehatan Diri',
-            3 => 'Bagaimana IMS Menular dan Cara Mencegahnya',
-            4 => 'Memilah Fakta dan Mitos Kesehatan Remaja',
-            5 => 'Berani Mengambil Keputusan Sehat',
-            6 => 'Pertemanan Positif dan Batasan Diri',
-            7 => 'Mengenal Layanan Kesehatan Remaja (PKPR)',
-            8 => 'Komitmen Jaga Diri dan Refleksi',
-        ];
-
-        $ringkasan = [
-            1 => 'Mengenal diri, membangun rasa nyaman saat belajar, dan memahami cara menjaga privasi.',
-            2 => 'Memahami perubahan fisik serta emosi remaja secara positif dan ilmiah.',
-            3 => 'Mengetahui jalur penularan Infeksi Menular Seksual (IMS) yang benar dan langkah pencegahan.',
-            4 => 'Melatih keterampilan menyaring informasi kesehatan dari media sosial.',
-            5 => 'Berlatih menolak ajakan berisiko dengan tenang, sopan, dan tegas.',
-            6 => 'Memilih lingkungan pertemanan yang saling menghargai batasan diri.',
-            7 => 'Mengenal tempat bertanya dan layanan kesehatan ramah remaja di Puskesmas.',
-            8 => 'Merangkum pelajaran 8 sesi dan menyusun rencana jaga diri ke depan.',
-        ];
-
-        return [
-            'title' => $judul[$no] ?? 'Sesi '.$no,
-            'summary' => $ringkasan[$no] ?? 'Materi edukasi kesehatan remaja SAHAJA.',
-            'body_html' => '<p>Selamat datang di <strong>Sesi '.$no.': '.($judul[$no] ?? '').'</strong>. Pada sesi ini kita belajar bersama Saja dan Haja tentang langkah praktis menjaga kesehatan diri di masa remaja.</p><ul><li>Baca ringkasan cerita dengan santai.</li><li>Cek kartu Fakta atau Mitos untuk meluruskan info yang sering beredar.</li><li>Latih pemahamanmu lewat kuis singkat tanpa takut salah.</li></ul>',
-            'steps' => [
-                '1. Buka (10 menit): Cek perasaan dan ulasan singkat',
-                '2. Pahami (25 menit): Story Cards dan penjelasan inti',
-                '3. Latih (25 menit): Fakta/Mitos dan Chat-Story',
-                '4. Bahas (15 menit): Diskusi pemantik kelas',
-                '5. Cek dan Renung (10 menit): Kuis singkat dan refleksi',
-                '6. Bawa Pulang (5 menit): Rangkuman dan kartu obrolan keluarga',
-            ],
-            'myth_facts' => [
-                [
-                    'pernyataan' => 'Infeksi Menular Seksual (IMS) bisa menular lewat berjabat tangan atau duduk bersebelahan di kelas.',
-                    'status' => 'Mitos',
-                    'penjelasan' => 'IMS tidak menular lewat salaman, pelukan biasa, atau berbagi meja kelas. Penularan terjadi melalui kontak cairan tubuh berisiko.',
-                ],
-                [
-                    'pernyataan' => 'Seseorang yang terinfeksi IMS bisa saja tidak merasakan gejala apa pun pada awalnya.',
-                    'status' => 'Fakta',
-                    'penjelasan' => 'Banyak IMS bersifat tanpa gejala di awal, sehingga pencegahan dan pemeriksaan di fasilitas kesehatan sangat penting.',
-                ],
-            ],
-            'quiz' => [
-                [
-                    'pertanyaan' => 'Jika menemukan info kesehatan yang membuat ragu di media sosial, langkah terbaik adalah...',
-                    'opsi' => [
-                        'Langsung percaya dan sebarkan ke grup kelas',
-                        'Mengecek ke sumber kesehatan resmi atau bertanya pada guru dan tenaga kesehatan',
-                        'Menyimpan rasa takut sendiri tanpa bertanya',
-                    ],
-                    'benar' => 1,
-                    'penjelasan' => 'Memastikan info lewat sumber terpercaya, guru BK, atau layanan kesehatan membantu kita mengambil keputusan yang tepat.',
-                ],
-            ],
-        ];
+        return json_decode((string) file_get_contents(resource_path('sesi-v1.2.json')), true, flags: JSON_THROW_ON_ERROR)[$no - 1];
     }
 }

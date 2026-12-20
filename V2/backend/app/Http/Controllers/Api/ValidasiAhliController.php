@@ -22,6 +22,7 @@ class ValidasiAhliController extends Controller
                 'validator_code' => $validasi->validator_code,
                 'instrument_code' => $validasi->instrument_code,
                 'expertise' => $validasi->expertise,
+                'items' => json_decode((string) file_get_contents(resource_path('riset-v1.2.json')), true)[$validasi->instrument_code],
                 'max_scale' => $validasi->max_scale,
                 'status' => $validasi->status,
                 'submitted_at' => $validasi->submitted_at?->toIso8601String(),
@@ -42,12 +43,22 @@ class ValidasiAhliController extends Controller
         /** @var array<string, mixed> $tervalidasi */
         $tervalidasi = $request->validated();
 
-        $validasi->forceFill([
-            'scores_json' => $tervalidasi['scores'],
+        $n = match ($validasi->instrument_code) {
+            'L07' => 23,'L08' => 24,'L09' => 37,default => 0
+        };
+        abort_unless(count($tervalidasi['scores']) === $n && $validasi->max_scale == 4, 422);
+        if ($n === 37) {
+            abort_unless(isset($tervalidasi['clarity']), 422);
+            $tervalidasi['notes'] = json_encode(['clarity' => $tervalidasi['clarity'], 'notes' => $tervalidasi['notes'] ?? null], JSON_THROW_ON_ERROR);
+        }
+        $ids = array_column(json_decode((string) file_get_contents(resource_path('riset-v1.2.json')), true)[$validasi->instrument_code], 0);
+        abort_unless(ExpertValidation::whereKey($validasi->id)->where('status', 'pending')->update([
+            'scores_json' => json_encode(array_combine($ids, $tervalidasi['scores']), JSON_THROW_ON_ERROR),
             'notes' => $tervalidasi['notes'] ?? null,
             'status' => 'submitted',
             'submitted_at' => now(),
-        ])->save();
+        ]) === 1, 409);
+        $validasi->refresh();
 
         return response()->json([
             'data' => [

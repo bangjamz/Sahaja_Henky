@@ -2,13 +2,10 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Domain\Akses\Akses;
 use App\Enums\Role;
 use App\Http\Controllers\Controller;
-use App\Models\Cohort;
-use App\Models\Organization;
 use App\Models\ParentConsent;
-use App\Models\Program;
-use App\Models\School;
 use App\Models\SchoolClass;
 use App\Models\Student;
 use App\Models\User;
@@ -50,7 +47,7 @@ class IzinOrangTuaController extends Controller
                 $respCode = sprintf('SHJ-%04d', $urutan);
             }
 
-            $student = Student::query()->create([
+            $student = Student::query()->forceCreate([
                 'class_id' => $class->id,
                 'resp_code' => $respCode,
                 'status' => 'invited',
@@ -108,35 +105,13 @@ class IzinOrangTuaController extends Controller
             abort(403);
         }
 
-        $boleh = $user->roleAssignments()
-            ->active()
-            ->whereIn('role', [
-                Role::SuperAdmin->value,
-                Role::ProgramAdmin->value,
-                Role::Researcher->value,
-                Role::ResearcherPii->value,
-                Role::SchoolAdmin->value,
-                Role::Facilitator->value,
-            ])
-            ->exists();
-
-        if (! $boleh) {
-            abort(403, 'Tidak berwenang melihat daftar izin orang tua.');
-        }
-
-        $bolehPii = $user->roleAssignments()
-            ->active()
-            ->whereIn('role', [
-                Role::SuperAdmin->value,
-                Role::ResearcherPii->value,
-                Role::Researcher->value,
-            ])
-            ->exists();
+        $ids = SchoolClass::all()->filter(fn (SchoolClass $k) => Akses::punya($user, Role::ResearcherPii, $k))->modelKeys();
+        abort_if(! $ids, 403);
 
         $appUrl = rtrim((string) config('app.url', 'https://appsahaja.my.id'), '/');
 
         $items = ParentConsent::query()
-            ->with('student')
+            ->whereHas('student', fn ($q) => $q->whereIn('class_id', $ids))->with('student')
             ->latest('agreed_at')
             ->limit(500)
             ->get()
@@ -147,9 +122,9 @@ class IzinOrangTuaController extends Controller
                 'resp_code' => $c->student?->resp_code,
                 'student_status' => $c->student?->status,
                 'pseudonym' => $c->student?->pseudonym,
-                'parent_name' => $bolehPii ? $c->parent_name_enc : '[TERLINDUNGI]',
-                'parent_email' => $bolehPii ? $c->parent_email_enc : '[TERLINDUNGI]',
-                'student_name' => $bolehPii ? $c->student_name_enc : '[TERLINDUNGI]',
+                'parent_name' => $c->parent_name_enc,
+                'parent_email' => $c->parent_email_enc,
+                'student_name' => $c->student_name_enc,
                 'relation' => $c->relation,
                 'school_name' => $c->school_name,
                 'class_name' => $c->class_name,
@@ -193,18 +168,21 @@ class IzinOrangTuaController extends Controller
 
         $data = $request->validate([
             'baris' => ['required', 'array', 'min:1', 'max:200'],
+            'baris.*.bukti_l02' => ['required', 'string', 'min:5', 'max:64', 'distinct'],
+            'baris.*.tanggal_l02' => ['required', 'date', 'before_or_equal:now'],
             'baris.*.student_name' => ['required', 'string', 'min:2', 'max:120'],
             'baris.*.school_name' => ['required', 'string', 'min:2', 'max:120'],
             'baris.*.class_name' => ['required', 'string', 'min:1', 'max:60'],
             'baris.*.parent_name' => ['required', 'string', 'min:2', 'max:120'],
-            'baris.*.parent_email' => ['nullable', 'email', 'max:255'],
-            'baris.*.relation' => ['nullable', 'string', 'in:ayah,ibu,wali'],
+            'baris.*.parent_email' => ['required', 'email', 'max:255'],
+            'baris.*.relation' => ['required', 'string', 'in:ayah,ibu,wali'],
         ]);
 
         $hasil = DB::transaction(function () use ($data, $user): array {
             $keluaran = [];
             foreach ($data['baris'] as $row) {
                 $class = self::siapkanKelasUntuk((string) $row['school_name'], (string) $row['class_name']);
+                abort_unless(Akses::punya($user, Role::ResearcherPii, $class), 403);
                 $urutan = Student::query()->count() + 1;
                 $respCode = sprintf('SHJ-%04d', $urutan);
                 while (Student::query()->where('resp_code', $respCode)->exists()) {
@@ -213,13 +191,14 @@ class IzinOrangTuaController extends Controller
                 }
 
                 $plainCode = AuthSiswaController::buatKodeEnamKarakter();
-                $consentCode = 'L02-'.strtoupper(Str::random(10));
+                $consentCode = 'L02-'.strtoupper(substr(hash('sha256', trim($row['bukti_l02'])), 0, 16));
+                abort_if(ParentConsent::where('consent_code', $consentCode)->exists(), 409);
 
-                $student = Student::query()->create([
+                $student = Student::query()->forceCreate([
                     'class_id' => $class->id,
                     'resp_code' => $respCode,
                     'status' => 'invited',
-                    'parent_consent_at' => now(),
+                    'parent_consent_at' => $row['tanggal_l02'],
                 ]);
 
                 ParentConsent::query()->create([
@@ -231,7 +210,7 @@ class IzinOrangTuaController extends Controller
                     'relation' => (string) ($row['relation'] ?? 'ibu'),
                     'school_name' => trim((string) $row['school_name']),
                     'class_name' => trim((string) $row['class_name']),
-                    'agreed_at' => now(),
+                    'agreed_at' => $row['tanggal_l02'],
                 ]);
 
                 DB::table('activation_codes')->insert([
@@ -274,43 +253,12 @@ class IzinOrangTuaController extends Controller
 
     private function siapkanKelas(string $schoolName, string $className): SchoolClass
     {
-        $org = Organization::query()->firstOrCreate(
-            ['name' => 'Penelitian Disertasi SAHAJA Eks-Karesidenan Pati'],
-            ['type' => 'university'],
-        );
+        $list = SchoolClass::query()->where('name', trim($className))
+            ->whereHas('school', fn ($q) => $q->where('name', trim($schoolName)))
+            ->whereHas('cohort', fn ($q) => $q->where('status', 'active'))
+            ->whereIn('id', array_keys(config('riset.kelas', [])))->limit(2)->get();
+        abort_unless($list->count() === 1, 422, 'Sekolah dan kelas belum terdaftar secara unik. Hubungi petugas.');
 
-        $program = Program::query()->firstOrCreate(
-            ['code' => 'SAHAJA-IMS-SMP'],
-            [
-                'organization_id' => $org->id,
-                'title' => 'SAHAJA Edukasi Pencegahan IMS Siswa SMP',
-                'level' => 'smp',
-                'status' => 'active',
-            ],
-        );
-
-        $schoolSlug = Str::slug($schoolName) ?: 'smp-peserta';
-        $school = School::query()->firstOrCreate(
-            ['code' => strtoupper(substr($schoolSlug, 0, 32))],
-            [
-                'organization_id' => $org->id,
-                'name' => trim($schoolName),
-                'district' => 'Eks-Karesidenan Pati',
-                'type' => 'negeri',
-            ],
-        );
-
-        $cohort = Cohort::query()->firstOrCreate(
-            ['program_id' => $program->id, 'school_id' => $school->id, 'arm' => 'experiment'],
-            [
-                'start_date' => now()->toDateString(),
-                'posttest_week' => 9,
-                'status' => 'active',
-            ],
-        );
-
-        return SchoolClass::query()->firstOrCreate(
-            ['school_id' => $school->id, 'cohort_id' => $cohort->id, 'name' => trim($className)],
-        );
+        return $list->firstOrFail();
     }
 }

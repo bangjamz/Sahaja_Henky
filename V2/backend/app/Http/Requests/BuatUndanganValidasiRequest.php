@@ -20,7 +20,7 @@ class BuatUndanganValidasiRequest extends FormRequest
             'validator_code' => ['required', 'string', 'max:30'],
             'instrument_code' => ['required', 'string', 'in:L07,L08,L09'],
             'expertise' => ['required', 'string', 'max:120'],
-            'max_scale' => ['sometimes', 'integer', 'min:4', 'max:5'],
+            'max_scale' => ['sometimes', 'integer', 'min:4', 'max:4'],
         ];
     }
 }

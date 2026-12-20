@@ -1,0 +1,578 @@
+[
+  {
+    "title": "Ruang aman kita",
+    "summary": "Membedakan pikiran, perasaan dan tindakan.",
+    "body_html": "<p>Saat topik kesehatan muncul, kamu mungkin berpikir, “Kalau bertanya, aku akan ditertawakan.” Pikiran itu bisa membuatmu cemas, lalu memilih diam. Coba uji dugaan tadi. Adakah cara bertanya yang lebih nyaman? Kamu dapat menulis pertanyaan tanpa nama atau menemui guru BK secara pribadi.</p><p>Kelas menyepakati tiga hal. Gunakan tokoh rekaan, dengarkan tanpa mengejek dan jangan meneruskan cerita teman. Kamu boleh melewati kegiatan yang terasa pribadi. Bila ada ancaman keselamatan, orang dewasa tepercaya dapat mencari bantuan bersama kamu.</p>",
+    "steps": [
+      "Sepakati aturan privasi dan gunakan tokoh rekaan.",
+      "Membedakan pikiran, perasaan dan tindakan.",
+      "Rio ingin bertanya, tetapi khawatir diejek. Buat tiga kolom untuk pikiran, perasaan dan tindakan Rio. Ganti satu pikiran dengan kemungkinan lain. Peragakan cara bertanya secara pribadi.",
+      "Kalimat apa yang membuat teman nyaman bertanya?",
+      "Tulis satu cara bertanya yang terasa aman.",
+      "Rangkum dengan kata-katamu sendiri dan pilih satu tindakan untuk minggu ini."
+    ],
+    "myth_facts": [
+      {
+        "pernyataan": "Menebak reaksi teman selalu tepat.",
+        "status": "Mitos",
+        "penjelasan": "Dugaan perlu diperiksa."
+      },
+      {
+        "pernyataan": "Rasa cemas termasuk perasaan.",
+        "status": "Fakta",
+        "penjelasan": "Perasaan dapat dikenali sebelum memutuskan tindakan."
+      }
+    ],
+    "quiz": [
+      {
+        "pertanyaan": "Menebak reaksi teman selalu tepat.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 0,
+        "penjelasan": "Dugaan perlu diperiksa."
+      },
+      {
+        "pertanyaan": "Rasa cemas termasuk perasaan.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 1,
+        "penjelasan": "Perasaan dapat dikenali sebelum memutuskan tindakan."
+      },
+      {
+        "pertanyaan": "Bertanya secara pribadi termasuk tindakan.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 1,
+        "penjelasan": "Itu pilihan yang bisa dilakukan Rio."
+      },
+      {
+        "pertanyaan": "Diskusi wajib memakai pengalaman pribadi.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 0,
+        "penjelasan": "Gunakan kasus rekaan."
+      },
+      {
+        "pertanyaan": "Cerita teman boleh diunggah jika lucu.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 0,
+        "penjelasan": "Hormati privasinya."
+      }
+    ]
+  },
+  {
+    "title": "Tubuh yang berubah",
+    "summary": "Menjelaskan perubahan pubertas dan arti IMS.",
+    "body_html": "<p>Pubertas berlangsung dengan waktu yang berbeda pada setiap orang. Perubahan suara, menstruasi dan mimpi basah dapat terjadi saat tubuh berkembang. Membandingkan tubuh dengan teman tidak membantu menentukan kesehatanmu.</p><p>Infeksi menular seksual atau IMS adalah infeksi yang terutama ditularkan melalui kontak seksual. Penyebabnya beragam, misalnya bakteri pada sifilis dan virus pada herpes genital. Orang yang mengalami infeksi perlu mendapat bantuan tanpa disalahkan.</p>",
+    "steps": [
+      "Sepakati aturan privasi dan gunakan tokoh rekaan.",
+      "Menjelaskan perubahan pubertas dan arti IMS.",
+      "Di grup kelas ada pesan bahwa semua perubahan tubuh berarti penyakit. Bedakan fakta dan dugaan dalam pesan itu. Susun jawaban dua kalimat yang tidak mempermalukan siapa pun.",
+      "Apa bedanya bertanya tentang pubertas dengan menilai tubuh teman?",
+      "Pilih satu istilah yang kini bisa kamu jelaskan.",
+      "Rangkum dengan kata-katamu sendiri dan pilih satu tindakan untuk minggu ini."
+    ],
+    "myth_facts": [
+      {
+        "pernyataan": "Pubertas semua orang dimulai serentak.",
+        "status": "Mitos",
+        "penjelasan": "Waktunya bervariasi."
+      },
+      {
+        "pernyataan": "Mimpi basah dapat terjadi saat pubertas.",
+        "status": "Fakta",
+        "penjelasan": "Ini bagian dari perkembangan tubuh."
+      }
+    ],
+    "quiz": [
+      {
+        "pertanyaan": "Pubertas semua orang dimulai serentak.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 0,
+        "penjelasan": "Waktunya bervariasi."
+      },
+      {
+        "pertanyaan": "Mimpi basah dapat terjadi saat pubertas.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 1,
+        "penjelasan": "Ini bagian dari perkembangan tubuh."
+      },
+      {
+        "pertanyaan": "Semua jenis IMS memiliki satu penyebab.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 0,
+        "penjelasan": "Ada bakteri, virus dan parasit."
+      },
+      {
+        "pertanyaan": "Sifilis disebabkan bakteri.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 1,
+        "penjelasan": "Jenis penyebab memengaruhi penanganan."
+      },
+      {
+        "pertanyaan": "Menstruasi sendiri membuktikan adanya IMS.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 0,
+        "penjelasan": "Menstruasi merupakan proses tubuh yang wajar."
+      }
+    ]
+  },
+  {
+    "title": "Kenali jalur penularan",
+    "summary": "Membedakan kontak sehari-hari dan situasi yang berisiko.",
+    "body_html": "<p>Sebagian IMS dapat menular melalui kontak seksual vaginal, anal atau oral. Beberapa juga dapat berpindah melalui kontak kulit pada area yang terinfeksi. Jalurnya bergantung pada jenis infeksi.</p><p>HIV dapat menular melalui darah, termasuk lewat jarum suntik yang dipakai bersama. Beberapa infeksi dapat menular dari ibu ke bayi selama kehamilan atau persalinan. HIV tidak menular dengan berjabat tangan, belajar bersama atau berbagi makanan.</p>",
+    "steps": [
+      "Sepakati aturan privasi dan gunakan tokoh rekaan.",
+      "Membedakan kontak sehari-hari dan situasi yang berisiko.",
+      "Nara mendengar kabar tentang kondisi kesehatan seorang teman. Ia diminta pindah tempat duduk. Pisahkan kabar yang belum terbukti dari fakta tentang cara penularan. Pilih tindakan yang menghargai teman itu.",
+      "Bagaimana menolak ajakan mengucilkan seseorang?",
+      "Sebutkan satu kegiatan bersama yang tetap aman.",
+      "Rangkum dengan kata-katamu sendiri dan pilih satu tindakan untuk minggu ini."
+    ],
+    "myth_facts": [
+      {
+        "pernyataan": "Berbagi meja belajar menularkan HIV.",
+        "status": "Mitos",
+        "penjelasan": "Kontak biasa tidak menularkan HIV."
+      },
+      {
+        "pernyataan": "Jarum suntik bersama dapat memindahkan darah.",
+        "status": "Fakta",
+        "penjelasan": "Gunakan alat steril sekali pakai."
+      }
+    ],
+    "quiz": [
+      {
+        "pertanyaan": "Berbagi meja belajar menularkan HIV.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 0,
+        "penjelasan": "Kontak biasa tidak menularkan HIV."
+      },
+      {
+        "pertanyaan": "Jarum suntik bersama dapat memindahkan darah.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 1,
+        "penjelasan": "Gunakan alat steril sekali pakai."
+      },
+      {
+        "pertanyaan": "Jenis infeksi menentukan jalur penularan.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 1,
+        "penjelasan": "Jalurnya tidak selalu sama."
+      },
+      {
+        "pertanyaan": "Berjabat tangan perlu dihindari untuk mencegah HIV.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 0,
+        "penjelasan": "HIV tidak menular melalui jabat tangan."
+      },
+      {
+        "pertanyaan": "Sebagian IMS dapat berpindah saat persalinan.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 1,
+        "penjelasan": "Pemeriksaan kehamilan membantu penanganan."
+      }
+    ]
+  },
+  {
+    "title": "Saat perlu periksa",
+    "summary": "Menjelaskan mengapa pemeriksaan diperlukan meski keluhan tidak tampak.",
+    "body_html": "<p>Sebagian orang dengan IMS tidak merasakan keluhan. Rasa nyeri saat buang air kecil, luka atau cairan yang tidak biasa bisa memiliki beberapa penyebab. Tampilan luar dan unggahan di internet tidak cukup untuk memastikan penyebabnya.</p><p>Infeksi yang tidak ditangani dapat menimbulkan komplikasi, termasuk gangguan kesuburan. Tenaga kesehatan menentukan apakah pemeriksaan atau tes diperlukan. Sebagian infeksi bakteri dapat disembuhkan dengan obat yang sesuai. Obat untuk beberapa infeksi virus membantu mengendalikan penyakitnya. Hindari memakai resep teman.</p>",
+    "steps": [
+      "Sepakati aturan privasi dan gunakan tokoh rekaan.",
+      "Menjelaskan mengapa pemeriksaan diperlukan meski keluhan tidak tampak.",
+      "Seseorang ingin mencoba obat dari grup percakapan. Tuliskan alasan ia tergoda, risiko keputusannya dan satu alternatif yang lebih aman. Latih cara meminta pendamping ke puskesmas.",
+      "Apa yang bisa kita katakan tanpa mendiagnosis teman?",
+      "Lengkapi kalimat “Saya ingin berkonsultasi tentang …” dengan kasus rekaan.",
+      "Rangkum dengan kata-katamu sendiri dan pilih satu tindakan untuk minggu ini."
+    ],
+    "myth_facts": [
+      {
+        "pernyataan": "Tanpa keluhan selalu berarti bebas infeksi.",
+        "status": "Mitos",
+        "penjelasan": "Beberapa infeksi tidak bergejala."
+      },
+      {
+        "pernyataan": "Satu keluhan bisa memiliki beberapa penyebab.",
+        "status": "Fakta",
+        "penjelasan": "Perlu penilaian tenaga kesehatan."
+      }
+    ],
+    "quiz": [
+      {
+        "pertanyaan": "Tanpa keluhan selalu berarti bebas infeksi.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 0,
+        "penjelasan": "Beberapa infeksi tidak bergejala."
+      },
+      {
+        "pertanyaan": "Satu keluhan bisa memiliki beberapa penyebab.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 1,
+        "penjelasan": "Perlu penilaian tenaga kesehatan."
+      },
+      {
+        "pertanyaan": "Resep teman pasti cocok untuk kita.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 0,
+        "penjelasan": "Penyebab dan kebutuhan dapat berbeda."
+      },
+      {
+        "pertanyaan": "Infeksi dapat menyebabkan komplikasi.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 1,
+        "penjelasan": "Penanganan yang tepat penting."
+      },
+      {
+        "pertanyaan": "Foto di internet cukup untuk diagnosis.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 0,
+        "penjelasan": "Temui tenaga kesehatan."
+      }
+    ]
+  },
+  {
+    "title": "Batas yang kupilih",
+    "summary": "Melatih penolakan tegas dan memilih langkah pencegahan.",
+    "body_html": "<p>Kamu berhak menetapkan batas dan berubah pikiran. Menunda aktivitas seksual merupakan pilihan untuk menghindari risiko penularan melalui aktivitas itu. Vaksin HPV dan hepatitis B membantu mencegah infeksi tertentu. Tanyakan jadwal kepada petugas kesehatan.</p><p>Kondom yang dipakai secara benar dan konsisten mengurangi risiko banyak IMS, tetapi tidak melindungi seluruh bagian kulit. Jika seseorang menekan atau mengancam, prioritaskan keselamatan. Menjauh jika memungkinkan dan cari orang dewasa tepercaya. Paksaan adalah tanggung jawab pelaku.</p>",
+    "steps": [
+      "Sepakati aturan privasi dan gunakan tokoh rekaan.",
+      "Melatih penolakan tegas dan memilih langkah pencegahan.",
+      "Seorang teman memaksa Rani mengirim foto pribadi. Coba jawaban “Aku tidak mau. Tolong berhenti.” Jika ia berhenti, akhiri percakapan. Jika ia terus mengancam, cari tempat aman dan bantuan orang dewasa. Jangan menyebarkan foto.",
+      "Apa yang bisa dilakukan teman yang melihat tekanan itu?",
+      "Pilih satu kalimat penolakan yang terasa alami.",
+      "Rangkum dengan kata-katamu sendiri dan pilih satu tindakan untuk minggu ini."
+    ],
+    "myth_facts": [
+      {
+        "pernyataan": "Diam selalu menandakan setuju.",
+        "status": "Mitos",
+        "penjelasan": "Orang dapat terdiam karena takut."
+      },
+      {
+        "pernyataan": "Kita boleh mengubah keputusan.",
+        "status": "Fakta",
+        "penjelasan": "Batas diri tetap perlu dihormati."
+      }
+    ],
+    "quiz": [
+      {
+        "pertanyaan": "Diam selalu menandakan setuju.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 0,
+        "penjelasan": "Orang dapat terdiam karena takut."
+      },
+      {
+        "pertanyaan": "Kita boleh mengubah keputusan.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 1,
+        "penjelasan": "Batas diri tetap perlu dihormati."
+      },
+      {
+        "pertanyaan": "Vaksin HPV mencegah semua IMS.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 0,
+        "penjelasan": "Vaksin bekerja terhadap infeksi tertentu."
+      },
+      {
+        "pertanyaan": "Meminta bantuan saat ditekan itu wajar.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 1,
+        "penjelasan": "Kamu tidak harus menghadapinya sendiri."
+      },
+      {
+        "pertanyaan": "Kondom menghilangkan semua risiko IMS.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 0,
+        "penjelasan": "Sebagian infeksi menyebar lewat kulit di luar area yang tertutup."
+      }
+    ]
+  },
+  {
+    "title": "Dukung tanpa menghakimi",
+    "summary": "Menanggapi stigma dan tekanan teman sebaya.",
+    "body_html": "<p>Stigma muncul ketika seseorang diberi cap buruk karena kondisi atau dugaan tertentu. Akibatnya, ia mungkin takut mencari pertolongan. Kabar kesehatan seseorang adalah informasi pribadi. Hindari membagikan tangkapan layar atau meminta bukti.</p><p>Mulailah dengan mendengar. Kamu dapat mengatakan, “Aku bisa menemanimu mencari bantuan kalau kamu mau.” Tanyakan apa yang ia perlukan. Hindari memberi diagnosis. Bila keselamatan terancam, libatkan orang dewasa yang dapat membantu.</p>",
+    "steps": [
+      "Sepakati aturan privasi dan gunakan tokoh rekaan.",
+      "Menanggapi stigma dan tekanan teman sebaya.",
+      "Moderator membaca pesan rekaan berisi ejekan. Satu kelompok menyusun tanggapan yang menghentikan ejekan. Kelompok lain menawarkan bantuan pribadi. Bandingkan dampak dua tanggapan tanpa menyebut siswa nyata.",
+      "Kapan diskusi kelas perlu dialihkan ke percakapan pribadi?",
+      "Buat satu kalimat dukungan tanpa meminta rincian.",
+      "Rangkum dengan kata-katamu sendiri dan pilih satu tindakan untuk minggu ini."
+    ],
+    "myth_facts": [
+      {
+        "pernyataan": "Meneruskan gosip membantu menjaga privasi.",
+        "status": "Mitos",
+        "penjelasan": "Gosip memperluas penyebaran informasi."
+      },
+      {
+        "pernyataan": "Stigma dapat menghambat pencarian bantuan.",
+        "status": "Fakta",
+        "penjelasan": "Orang bisa takut dihakimi."
+      }
+    ],
+    "quiz": [
+      {
+        "pertanyaan": "Meneruskan gosip membantu menjaga privasi.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 0,
+        "penjelasan": "Gosip memperluas penyebaran informasi."
+      },
+      {
+        "pertanyaan": "Stigma dapat menghambat pencarian bantuan.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 1,
+        "penjelasan": "Orang bisa takut dihakimi."
+      },
+      {
+        "pertanyaan": "Dukungan selalu memerlukan diagnosis.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 0,
+        "penjelasan": "Kita dapat mendengarkan."
+      },
+      {
+        "pertanyaan": "Meminta izin sebelum menemani itu baik.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 1,
+        "penjelasan": "Hormati pilihan teman."
+      },
+      {
+        "pertanyaan": "Moderator boleh menghentikan ejekan.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 1,
+        "penjelasan": "Diskusi harus aman bagi semua."
+      }
+    ]
+  },
+  {
+    "title": "Cek sumber, cari bantuan",
+    "summary": "Memeriksa informasi dan memilih layanan yang tepat.",
+    "body_html": "<p>Saat menemukan informasi kesehatan, cari penulis atau lembaga, tanggal pembaruan dan sumber bukti. Bandingkan dengan keterangan puskesmas, Kementerian Kesehatan atau WHO. Waspadai janji sembuh seketika yang disertai penjualan produk.</p><p>UKS atau guru BK dapat membantu mencari layanan. Tanyakan ke puskesmas apakah tersedia Pelayanan Kesehatan Peduli Remaja atau PKPR. Sebelum bercerita, tanyakan siapa yang dapat melihat catatan dan kapan petugas perlu melibatkan orang lain.</p>",
+    "steps": [
+      "Sepakati aturan privasi dan gunakan tokoh rekaan.",
+      "Memeriksa informasi dan memilih layanan yang tepat.",
+      "Bandingkan iklan tanpa penulis dengan artikel lembaga kesehatan. Periksa tanggal dan bukti keduanya. Buat peta sederhana dari kelas ke UKS dan layanan setempat. Mintalah fasilitator memeriksa jam serta jalur layanannya.",
+      "Apa pertanyaan pertama saat menghubungi petugas?",
+      "Simpan satu sumber tepercaya untuk diperiksa kembali.",
+      "Rangkum dengan kata-katamu sendiri dan pilih satu tindakan untuk minggu ini."
+    ],
+    "myth_facts": [
+      {
+        "pernyataan": "Jumlah suka menentukan mutu informasi.",
+        "status": "Mitos",
+        "penjelasan": "Periksa bukti dan sumbernya."
+      },
+      {
+        "pernyataan": "Tanggal membantu menilai kebaruan informasi.",
+        "status": "Fakta",
+        "penjelasan": "Panduan dapat diperbarui."
+      }
+    ],
+    "quiz": [
+      {
+        "pertanyaan": "Jumlah suka menentukan mutu informasi.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 0,
+        "penjelasan": "Periksa bukti dan sumbernya."
+      },
+      {
+        "pertanyaan": "Tanggal membantu menilai kebaruan informasi.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 1,
+        "penjelasan": "Panduan dapat diperbarui."
+      },
+      {
+        "pertanyaan": "Semua puskesmas pasti memiliki jam yang sama.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 0,
+        "penjelasan": "Periksa layanan setempat."
+      },
+      {
+        "pertanyaan": "Kita boleh bertanya soal kerahasiaan.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 1,
+        "penjelasan": "Tanyakan sebelum bercerita."
+      },
+      {
+        "pertanyaan": "Janji hasil instan perlu diperiksa.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 1,
+        "penjelasan": "Periksa bukti dan kepentingan penjual."
+      }
+    ]
+  },
+  {
+    "title": "Rencana setelah kelas",
+    "summary": "Merangkum keterampilan dan membuat rencana yang bisa dijalankan.",
+    "body_html": "<p>Ingat tiga langkah saat menghadapi informasi atau tekanan. Berhenti sejenak untuk mengenali perasaanmu. Periksa bukti dan pilihan yang tersedia. Pilih tindakan aman dan tentukan orang yang bisa membantu.</p><p>Rencana lebih mudah dijalankan jika situasi dan tindakannya jelas. Contohnya, “Jika teman mengirim kabar kesehatan yang meragukan, aku akan memeriksa sumber sebelum menanggapi.” Siapkan pilihan kedua jika orang yang ingin kamu temui sedang tidak ada.</p>",
+    "steps": [
+      "Sepakati aturan privasi dan gunakan tokoh rekaan.",
+      "Merangkum keterampilan dan membuat rencana yang bisa dijalankan.",
+      "Pilih satu kasus dari sesi sebelumnya. Buat rencana jika dan maka, tambahkan alternatif ketika rencana pertama gagal. Tukarkan rencana rekaan untuk diperiksa teman. Simpan rencana pribadimu sendiri.",
+      "Apa tanda bahwa rencana itu cukup jelas untuk dilakukan?",
+      "Pilih satu kebiasaan yang akan kamu praktikkan minggu depan.",
+      "Rangkum dengan kata-katamu sendiri dan pilih satu tindakan untuk minggu ini."
+    ],
+    "myth_facts": [
+      {
+        "pernyataan": "Rencana dapat menyertakan pilihan cadangan.",
+        "status": "Fakta",
+        "penjelasan": "Hambatan dapat terjadi."
+      },
+      {
+        "pernyataan": "Saat cemas kita harus langsung meneruskan pesan.",
+        "status": "Mitos",
+        "penjelasan": "Berhenti dan periksa dahulu."
+      }
+    ],
+    "quiz": [
+      {
+        "pertanyaan": "Rencana dapat menyertakan pilihan cadangan.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 1,
+        "penjelasan": "Hambatan dapat terjadi."
+      },
+      {
+        "pertanyaan": "Saat cemas kita harus langsung meneruskan pesan.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 0,
+        "penjelasan": "Berhenti dan periksa dahulu."
+      },
+      {
+        "pertanyaan": "Satu tindakan konkret bisa dilatih.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 1,
+        "penjelasan": "Tentukan waktu dan situasinya."
+      },
+      {
+        "pertanyaan": "Meminta bantuan berarti gagal.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 0,
+        "penjelasan": "Mencari bantuan adalah keterampilan."
+      },
+      {
+        "pertanyaan": "Refleksi pribadi wajib dibacakan.",
+        "opsi": [
+          "Salah",
+          "Benar"
+        ],
+        "benar": 0,
+        "penjelasan": "Bagikan hanya yang nyaman."
+      }
+    ]
+  }
+]

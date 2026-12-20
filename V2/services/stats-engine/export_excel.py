@@ -67,7 +67,7 @@ def build_workbook(payload: Dict[str, Any], output_path: str) -> None:
         "id_resp", "sekolah", "kabupaten", "kelompok", "usia", "jk", "kelas",
         "hp_sendiri", "internet", "pernah_edukasi", "pg_pre", "pg_post", "pg_gain",
         "sk_pre", "sk_post", "sk_gain", "jml_sesi_selesai", "menit_belajar",
-        "jml_login", "jml_post_forum", "sus_skor", "itt", "pp",
+        "jml_login", "jml_post_forum", "sus_skor", "pre_lengkap", "pp",
     ]
     r1: List[List[Any]] = []
     for p in participants:
@@ -97,6 +97,8 @@ def build_workbook(payload: Dict[str, Any], output_path: str) -> None:
         + ["pg_total", "pg_kat"]
         + [f"sk{i:02d}_s" for i in range(1, 11)]
         + ["sk_total", "sk_kat"]
+        + [f"pg{i:02d}" for i in range(1,28)] + [f"sk{i:02d}" for i in range(1,11)]
+        + [f"A{i}" for i in range(1,13)]
     )
     r2: List[List[Any]] = []
     for m in long_rows:
@@ -109,6 +111,9 @@ def build_workbook(payload: Dict[str, Any], output_path: str) -> None:
             m.get("tgl_isi"), m.get("durasi_isi"), m.get("versi_instr"),
             *pg_pad, m.get("pg_total"), m.get("pg_kat"),
             *sk_pad, m.get("sk_total"), m.get("sk_kat"),
+            *(list(m.get("pg_raw") or [])+[None]*27)[:27],
+            *(list(m.get("sk_raw") or [])+[None]*10)[:10],
+            *[json.dumps((m.get("demografi") or {})[f"A{i}"]) if i==11 and (m.get("demografi") or {}).get("A11") else (m.get("demografi") or {}).get(f"A{i}") for i in range(1,13)],
         ])
     style_sheet(ws2, h2, r2)
 
@@ -205,7 +210,7 @@ def build_workbook(payload: Dict[str, Any], output_path: str) -> None:
         ["pg_total", "Skor total pengetahuan IMS (STD-KQ 27 butir)", "0 sampai 27 (Baik 21-27, Sedang 15-20, Kurang 0-14)"],
         ["sk_total", "Skor total sikap pencegahan IMS (10 butir Likert 5)", "10 sampai 50 (Baik 40-50, Sedang 30-39, Kurang <30)"],
         ["sus_skor", "Skor System Usability Scale (L11)", "0 sampai 100 (target > 68)"],
-        ["itt", "Intention-to-Treat", "1 = dialokasikan dan punya pretest"],
+        ["pre_lengkap", "Kelengkapan awal", "1 = kedua skor awal tersedia"],
         ["pp", "Per-Protocol", "1 = eksperimen minimal 6 dari 8 sesi atau kontrol dengan posttest"],
     ]
     style_sheet(ws7, h7, r7)

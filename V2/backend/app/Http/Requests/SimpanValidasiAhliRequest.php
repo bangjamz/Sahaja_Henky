@@ -17,8 +17,9 @@ class SimpanValidasiAhliRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'scores' => ['required', 'array', 'min:1'],
-            'scores.*' => ['required', 'integer', 'min:1', 'max:5'],
+            'scores' => ['required', 'array', 'list', 'min:1'],
+            'scores.*' => ['required', 'integer', 'min:1', 'max:4'],
+            'clarity' => ['sometimes', 'array', 'list', 'size:37'], 'clarity.*' => ['required', 'in:J,TJ'],
             'notes' => ['nullable', 'string', 'max:3000'],
         ];
     }

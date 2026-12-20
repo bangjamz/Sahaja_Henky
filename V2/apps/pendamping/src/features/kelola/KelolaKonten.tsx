@@ -1,5 +1,15 @@
 import { Isian, Kartu, LabelStatus, Tombol } from '@sahaja/ui'
-import { Bold, Eye, Heading2, ImagePlus, Italic, List, ListOrdered, Plus, Trash2 } from 'lucide-react'
+import {
+  Bold,
+  Eye,
+  Heading2,
+  ImagePlus,
+  Italic,
+  List,
+  ListOrdered,
+  Plus,
+  Trash2,
+} from 'lucide-react'
 import { useEffect, useRef, useState, type ChangeEvent } from 'react'
 import { Tautan } from '../../app/Tautan'
 import { ambilTokenStaf, headerAuthStaf } from '../auth/authStore'
@@ -47,7 +57,7 @@ export function KelolaKonten() {
     async function ambil() {
       setGalat(null)
       try {
-        const res = await fetch(`/api/konten/sesi/${sesiNo}`, { headers: { Accept: 'application/json' } })
+        const res = await fetch(`/api/konten/sesi/${sesiNo}`, { headers: headerAuthStaf() })
         if (!res.ok || batal) return
         const data = (await res.json()) as DataSesi
         setTitle(data.title)
@@ -109,7 +119,9 @@ export function KelolaKonten() {
 
   async function simpanSesi() {
     if (!token) {
-      setGalat('Silakan masuk sebagai Admin atau Peneliti terlebih dahulu untuk menyimpan perubahan.')
+      setGalat(
+        'Silakan masuk sebagai Admin atau Peneliti terlebih dahulu untuk menyimpan perubahan.',
+      )
       return
     }
     setMemuat(true)
@@ -132,7 +144,9 @@ export function KelolaKonten() {
       if (!res.ok) {
         throw new Error(data.message ?? 'Gagal menyimpan konten sesi.')
       }
-      setPesan(`Sesi ${sesiNo} berhasil disimpan! Perubahan langsung tampil di Aplikasi Siswa dan Layar Proyektor.`)
+      setPesan(
+        `Sesi ${sesiNo} berhasil disimpan! Perubahan langsung tampil di Aplikasi Siswa dan Layar Proyektor.`,
+      )
     } catch (err) {
       setGalat(err instanceof Error ? err.message : 'Gagal menyimpan konten sesi.')
     } finally {
@@ -146,7 +160,8 @@ export function KelolaKonten() {
         <div>
           <h1 className="text-title text-text">Editor Konten dan Soal Sesi (WYSIWYG)</h1>
           <p className="mt-1 text-small text-text-muted">
-            Sunting materi, unggah gambar, ubah kartu Fakta/Mitos, dan tambah soal kuis. Hasil langsung sinkron ke Aplikasi Siswa dan Proyektor 16:9.
+            Sunting materi, unggah gambar, ubah kartu Fakta/Mitos, dan tambah soal kuis. Hasil
+            langsung sinkron ke Aplikasi Siswa dan Proyektor 16:9.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -163,7 +178,8 @@ export function KelolaKonten() {
       {!token && (
         <Kartu className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-small text-text-muted">
-            Masuk sebagai Super Admin atau Peneliti untuk menyimpan perubahan konten dan mengunggah gambar.
+            Masuk sebagai Super Admin atau Peneliti untuk menyimpan perubahan konten dan mengunggah
+            gambar.
           </p>
           <Tautan
             href="/akun"
@@ -197,35 +213,81 @@ export function KelolaKonten() {
       </div>
 
       {/* Layout Split: Editor Kiri + Preview Layar HP Kanan */}
-      <div className={tampilPreview ? 'grid grid-cols-1 gap-5 desktop:grid-cols-12' : 'flex flex-col gap-5'}>
-        <div className={tampilPreview ? 'flex min-w-0 flex-col gap-5 desktop:col-span-7' : 'flex min-w-0 flex-col gap-5'}>
+      <div
+        className={
+          tampilPreview ? 'grid grid-cols-1 gap-5 desktop:grid-cols-12' : 'flex flex-col gap-5'
+        }
+      >
+        <div
+          className={
+            tampilPreview
+              ? 'flex min-w-0 flex-col gap-5 desktop:col-span-7'
+              : 'flex min-w-0 flex-col gap-5'
+          }
+        >
           <Kartu className="flex flex-col gap-3">
             <h2 className="text-subtitle text-text">1. Judul dan Materi Inti (WYSIWYG)</h2>
             <Isian label="Judul Sesi" value={title} onChange={(e) => setTitle(e.target.value)} />
-            <Isian label="Ringkasan Singkat" value={summary} onChange={(e) => setSummary(e.target.value)} />
+            <Isian
+              label="Ringkasan Singkat"
+              value={summary}
+              onChange={(e) => setSummary(e.target.value)}
+            />
 
             <div className="flex flex-col gap-1.5">
-              <span className="text-small font-semibold text-text">Isi Materi (What You See Is What You Get)</span>
+              <span className="text-small font-semibold text-text">
+                Isi Materi (What You See Is What You Get)
+              </span>
               <div className="flex flex-wrap items-center gap-1.5 rounded-t-input border border-b-0 border-border bg-[#F2F2F2] p-2">
-                <button type="button" onClick={() => formatTeks('bold')} className="rounded border border-border bg-surface p-2 hover:bg-bg" title="Tebal">
+                <button
+                  type="button"
+                  onClick={() => formatTeks('bold')}
+                  className="rounded border border-border bg-surface p-2 hover:bg-bg"
+                  title="Tebal"
+                >
                   <Bold className="size-4" />
                 </button>
-                <button type="button" onClick={() => formatTeks('italic')} className="rounded border border-border bg-surface p-2 hover:bg-bg" title="Miring">
+                <button
+                  type="button"
+                  onClick={() => formatTeks('italic')}
+                  className="rounded border border-border bg-surface p-2 hover:bg-bg"
+                  title="Miring"
+                >
                   <Italic className="size-4" />
                 </button>
-                <button type="button" onClick={() => formatTeks('formatBlock', 'h3')} className="rounded border border-border bg-surface p-2 hover:bg-bg" title="Subjudul">
+                <button
+                  type="button"
+                  onClick={() => formatTeks('formatBlock', 'h3')}
+                  className="rounded border border-border bg-surface p-2 hover:bg-bg"
+                  title="Subjudul"
+                >
                   <Heading2 className="size-4" />
                 </button>
-                <button type="button" onClick={() => formatTeks('insertUnorderedList')} className="rounded border border-border bg-surface p-2 hover:bg-bg" title="Daftar Poin">
+                <button
+                  type="button"
+                  onClick={() => formatTeks('insertUnorderedList')}
+                  className="rounded border border-border bg-surface p-2 hover:bg-bg"
+                  title="Daftar Poin"
+                >
                   <List className="size-4" />
                 </button>
-                <button type="button" onClick={() => formatTeks('insertOrderedList')} className="rounded border border-border bg-surface p-2 hover:bg-bg" title="Daftar Nomor">
+                <button
+                  type="button"
+                  onClick={() => formatTeks('insertOrderedList')}
+                  className="rounded border border-border bg-surface p-2 hover:bg-bg"
+                  title="Daftar Nomor"
+                >
                   <ListOrdered className="size-4" />
                 </button>
                 <label className="inline-flex cursor-pointer items-center gap-1.5 rounded border border-border bg-surface px-2.5 py-1.5 text-label font-semibold text-primary-strong hover:bg-bg">
                   <ImagePlus className="size-4" />
                   <span>Unggah Gambar</span>
-                  <input type="file" accept="image/png,image/jpeg,image/webp" onChange={(e) => void unggahGambar(e)} className="sr-only" />
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    onChange={(e) => void unggahGambar(e)}
+                    className="sr-only"
+                  />
                 </label>
               </div>
               <div
@@ -241,13 +303,19 @@ export function KelolaKonten() {
           {/* Editor Kartu Fakta / Mitos */}
           <Kartu className="flex flex-col gap-3">
             <div className="flex items-center justify-between">
-              <h2 className="text-subtitle text-text">2. Kartu Fakta atau Mitos ({mythFacts.length})</h2>
+              <h2 className="text-subtitle text-text">
+                2. Kartu Fakta atau Mitos ({mythFacts.length})
+              </h2>
               <Tombol
                 varian="kedua"
                 onClick={() =>
                   setMythFacts((m) => [
                     ...m,
-                    { pernyataan: 'Pernyataan baru...', status: 'Mitos', penjelasan: 'Penjelasan singkat ramah remaja.' },
+                    {
+                      pernyataan: 'Pernyataan baru...',
+                      status: 'Mitos',
+                      penjelasan: 'Penjelasan singkat ramah remaja.',
+                    },
                   ])
                 }
               >
@@ -255,13 +323,18 @@ export function KelolaKonten() {
               </Tombol>
             </div>
             {mythFacts.map((item, idx) => (
-              <div key={idx} className="flex flex-col gap-2 rounded-input border border-border bg-bg p-3">
+              <div
+                key={idx}
+                className="flex flex-col gap-2 rounded-input border border-border bg-bg p-3"
+              >
                 <div className="flex items-center justify-between gap-2">
                   <select
                     value={item.status}
                     onChange={(e) =>
                       setMythFacts((arr) =>
-                        arr.map((x, i) => (i === idx ? { ...x, status: e.target.value as 'Fakta' | 'Mitos' } : x)),
+                        arr.map((x, i) =>
+                          i === idx ? { ...x, status: e.target.value as 'Fakta' | 'Mitos' } : x,
+                        ),
                       )
                     }
                     className="rounded-button border border-border bg-surface px-3 py-1.5 text-small font-semibold"
@@ -281,14 +354,18 @@ export function KelolaKonten() {
                   label="Pernyataan"
                   value={item.pernyataan}
                   onChange={(e) =>
-                    setMythFacts((arr) => arr.map((x, i) => (i === idx ? { ...x, pernyataan: e.target.value } : x)))
+                    setMythFacts((arr) =>
+                      arr.map((x, i) => (i === idx ? { ...x, pernyataan: e.target.value } : x)),
+                    )
                   }
                 />
                 <Isian
                   label="Penjelasan"
                   value={item.penjelasan}
                   onChange={(e) =>
-                    setMythFacts((arr) => arr.map((x, i) => (i === idx ? { ...x, penjelasan: e.target.value } : x)))
+                    setMythFacts((arr) =>
+                      arr.map((x, i) => (i === idx ? { ...x, penjelasan: e.target.value } : x)),
+                    )
                   }
                 />
               </div>
@@ -298,7 +375,9 @@ export function KelolaKonten() {
           {/* Editor Soal Kuis */}
           <Kartu className="flex flex-col gap-3">
             <div className="flex items-center justify-between">
-              <h2 className="text-subtitle text-text">3. Daftar Soal Kuis Latihan ({quiz.length})</h2>
+              <h2 className="text-subtitle text-text">
+                3. Daftar Soal Kuis Latihan ({quiz.length})
+              </h2>
               <Tombol
                 varian="kedua"
                 onClick={() =>
@@ -317,7 +396,10 @@ export function KelolaKonten() {
               </Tombol>
             </div>
             {quiz.map((soal, sIdx) => (
-              <div key={sIdx} className="flex flex-col gap-2 rounded-input border border-border bg-bg p-3">
+              <div
+                key={sIdx}
+                className="flex flex-col gap-2 rounded-input border border-border bg-bg p-3"
+              >
                 <div className="flex items-center justify-between">
                   <span className="text-small font-bold text-text">Soal {sIdx + 1}</span>
                   <button
@@ -332,7 +414,9 @@ export function KelolaKonten() {
                   label="Pertanyaan"
                   value={soal.pertanyaan}
                   onChange={(e) =>
-                    setQuiz((arr) => arr.map((x, i) => (i === sIdx ? { ...x, pertanyaan: e.target.value } : x)))
+                    setQuiz((arr) =>
+                      arr.map((x, i) => (i === sIdx ? { ...x, pertanyaan: e.target.value } : x)),
+                    )
                   }
                 />
                 {soal.opsi.map((op, oIdx) => (
@@ -342,7 +426,9 @@ export function KelolaKonten() {
                       name={`benar-${sIdx}`}
                       checked={soal.benar === oIdx}
                       onChange={() =>
-                        setQuiz((arr) => arr.map((x, i) => (i === sIdx ? { ...x, benar: oIdx } : x)))
+                        setQuiz((arr) =>
+                          arr.map((x, i) => (i === sIdx ? { ...x, benar: oIdx } : x)),
+                        )
                       }
                       title="Tandai sebagai kunci benar"
                     />
@@ -352,7 +438,10 @@ export function KelolaKonten() {
                         setQuiz((arr) =>
                           arr.map((x, i) =>
                             i === sIdx
-                              ? { ...x, opsi: x.opsi.map((v, j) => (j === oIdx ? e.target.value : v)) }
+                              ? {
+                                  ...x,
+                                  opsi: x.opsi.map((v, j) => (j === oIdx ? e.target.value : v)),
+                                }
                               : x,
                           ),
                         )
@@ -365,7 +454,9 @@ export function KelolaKonten() {
                   label="Penjelasan Umpan Balik"
                   value={soal.penjelasan}
                   onChange={(e) =>
-                    setQuiz((arr) => arr.map((x, i) => (i === sIdx ? { ...x, penjelasan: e.target.value } : x)))
+                    setQuiz((arr) =>
+                      arr.map((x, i) => (i === sIdx ? { ...x, penjelasan: e.target.value } : x)),
+                    )
                   }
                 />
               </div>
@@ -397,8 +488,12 @@ export function KelolaKonten() {
 
                   {mythFacts.length > 0 && (
                     <div className="rounded-card border border-border bg-surface p-4">
-                      <p className="text-label font-bold text-primary-strong">Preview Fakta/Mitos ({mythFacts.length})</p>
-                      <p className="mt-1 text-small font-semibold text-text">{mythFacts[0]?.pernyataan}</p>
+                      <p className="text-label font-bold text-primary-strong">
+                        Preview Fakta/Mitos ({mythFacts.length})
+                      </p>
+                      <p className="mt-1 text-small font-semibold text-text">
+                        {mythFacts[0]?.pernyataan}
+                      </p>
                       <p className="mt-1 text-label text-text-muted">
                         [{mythFacts[0]?.status}] {mythFacts[0]?.penjelasan}
                       </p>
@@ -407,8 +502,12 @@ export function KelolaKonten() {
 
                   {quiz.length > 0 && (
                     <div className="rounded-card border border-border bg-surface p-4">
-                      <p className="text-label font-bold text-primary-strong">Preview Kuis ({quiz.length} soal)</p>
-                      <p className="mt-1 text-small font-semibold text-text">1. {quiz[0]?.pertanyaan}</p>
+                      <p className="text-label font-bold text-primary-strong">
+                        Preview Kuis ({quiz.length} soal)
+                      </p>
+                      <p className="mt-1 text-small font-semibold text-text">
+                        1. {quiz[0]?.pertanyaan}
+                      </p>
                       <div className="mt-2 space-y-1.5">
                         {quiz[0]?.opsi.map((op, i) => (
                           <div

@@ -7,8 +7,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Carbon;
 
 /**
- * @property array<int, int>|null $sus_items_json
- * @property array<int, int>|null $response_items_json
+ * @property array<int, int|null>|null $sus_items_json
+ * @property array<int, int|null>|null $response_items_json
  * @property Carbon $submitted_at
  */
 class UsabilitySurvey extends Model

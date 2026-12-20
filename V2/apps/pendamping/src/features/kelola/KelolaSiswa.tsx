@@ -102,21 +102,32 @@ export function KelolaSiswa() {
       .map((l) => l.trim())
       .filter(Boolean)
       .map((line) => {
-        const [student_name = '', school_name = '', class_name = '', parent_name = '', parent_email = ''] =
-          line.split(/[,;\t]/).map((s) => s.trim())
+        const [
+          student_name = '',
+          school_name = '',
+          class_name = '',
+          parent_name = '',
+          parent_email = '',
+          relation = '',
+          bukti_l02 = '',
+          tanggal_l02 = '',
+        ] = line.split(/[,;\t]/).map((s) => s.trim())
         return {
           student_name,
           school_name,
           class_name,
           parent_name,
           parent_email: parent_email || undefined,
-          relation: 'ibu',
+          relation,
+          bukti_l02,
+          tanggal_l02,
         }
       })
-      .filter((r) => r.student_name && r.school_name && r.class_name && r.parent_name)
 
     if (baris.length === 0) {
-      setGalat('Format minimal per baris: Nama Siswa, Nama Sekolah, Kelas, Nama Orang Tua, Email Orang Tua (opsional).')
+      setGalat(
+        'Format minimal per baris: Nama Siswa, Nama Sekolah, Kelas, Nama Orang Tua, Email Wali, Hubungan (ibu/ayah/wali), Nomor Bukti L02, Tanggal Izin (YYYY-MM-DD).',
+      )
       return
     }
 
@@ -129,12 +140,18 @@ export function KelolaSiswa() {
         headers: headerAuthStaf(),
         body: JSON.stringify({ baris }),
       })
-      const data = (await res.json()) as { total_dibuat?: number; kartu?: KartuBulk[]; message?: string }
+      const data = (await res.json()) as {
+        total_dibuat?: number
+        kartu?: KartuBulk[]
+        message?: string
+      }
       if (!res.ok) {
         throw new Error(data.message ?? 'Gagal melakukan impor massal siswa.')
       }
       setKartuBulk(data.kartu ?? [])
-      setPesan(`Berhasil mendaftarkan ${data.total_dibuat ?? 0} siswa sekaligus. Kartu kode siap dicetak di bawah.`)
+      setPesan(
+        `Berhasil mendaftarkan ${data.total_dibuat ?? 0} siswa sekaligus. Kartu kode siap dicetak di bawah.`,
+      )
       setSegarkan((n) => n + 1)
     } catch (err) {
       setGalat(err instanceof Error ? err.message : 'Gagal impor massal.')
@@ -149,7 +166,8 @@ export function KelolaSiswa() {
         <div>
           <h1 className="text-title text-text">{t('nav.siswa')}</h1>
           <p className="mt-1 text-small text-text-muted">
-            Daftar persetujuan orang tua (Informed Consent L02), impor massal (bulk) siswa, bukti cetak KEPK, dan reset PIN siswa.
+            Daftar persetujuan orang tua (Informed Consent L02), impor massal (bulk) siswa, bukti
+            cetak KEPK, dan reset PIN siswa.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -172,10 +190,16 @@ export function KelolaSiswa() {
 
       {tampilBulk && (
         <Kartu className="flex flex-col gap-3">
-          <h2 className="text-subtitle text-text">Impor Massal (Bulk) Siswa dengan Persetujuan Orang Tua</h2>
+          <h2 className="text-subtitle text-text">
+            Impor Massal (Bulk) Siswa dengan Persetujuan Orang Tua
+          </h2>
           <p className="text-small text-text-muted">
             Tempel daftar dari Excel atau CSV (satu siswa per baris, dipisah koma atau tab):{' '}
-            <strong>Nama Siswa, Nama Sekolah, Kelas, Nama Orang Tua, Email Orang Tua (opsional)</strong>.
+            <strong>
+              Nama Siswa, Nama Sekolah, Kelas, Nama Orang Tua, Email Wali, Hubungan (ibu/ayah/wali),
+              Nomor Bukti L02, Tanggal Izin (YYYY-MM-DD)
+            </strong>
+            .
           </p>
           <textarea
             rows={5}
@@ -196,8 +220,13 @@ export function KelolaSiswa() {
           {kartuBulk.length > 0 && (
             <div className="grid grid-cols-1 gap-3 pt-2 tablet:grid-cols-2 desktop:grid-cols-4">
               {kartuBulk.map((k) => (
-                <div key={k.resp_code} className="rounded-card border-2 border-dashed border-primary-strong bg-bg p-3 text-center">
-                  <div className="text-label font-semibold text-text-muted">{k.school_name} · {k.class_name}</div>
+                <div
+                  key={k.resp_code}
+                  className="rounded-card border-2 border-dashed border-primary-strong bg-bg p-3 text-center"
+                >
+                  <div className="text-label font-semibold text-text-muted">
+                    {k.school_name} · {k.class_name}
+                  </div>
                   <div className="mt-1 font-bold text-text">{k.student_name}</div>
                   <div className="my-2 rounded-button bg-surface py-1.5 text-heading font-extrabold tracking-widest text-primary-strong">
                     {k.kode_aktivasi}
@@ -216,7 +245,8 @@ export function KelolaSiswa() {
       {!token && (
         <Kartu className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-small text-text-muted">
-            Masuk sebagai Peneliti atau Super Admin untuk melihat nama orang tua, email, dan mencetak bukti L02 yang masuk.
+            Masuk sebagai Peneliti atau Super Admin untuk melihat nama orang tua, email, dan
+            mencetak bukti L02 yang masuk.
           </p>
           <Tautan
             href="/akun"
@@ -229,7 +259,9 @@ export function KelolaSiswa() {
 
       <Kartu className="min-w-0 overflow-x-auto">
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-subtitle text-text">Persetujuan Orang Tua (L02) Tercatat ({daftar.length})</h2>
+          <h2 className="text-subtitle text-text">
+            Persetujuan Orang Tua (L02) Tercatat ({daftar.length})
+          </h2>
           {token && (
             <Tombol varian="teks" onClick={() => setSegarkan((n) => n + 1)}>
               Muat Ulang
@@ -292,8 +324,12 @@ export function KelolaSiswa() {
             ))}
             {daftar.length === 0 && (
               <tr>
-                <td colSpan={5} className="border border-border px-3 py-4 text-center text-text-muted">
-                  Belum ada persetujuan orang tua digital (L02) yang masuk. Bagikan tautan {tautanL02} untuk memulai.
+                <td
+                  colSpan={5}
+                  className="border border-border px-3 py-4 text-center text-text-muted"
+                >
+                  Belum ada persetujuan orang tua digital (L02) yang masuk. Bagikan tautan{' '}
+                  {tautanL02} untuk memulai.
                 </td>
               </tr>
             )}

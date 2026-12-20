@@ -11,9 +11,9 @@ use Illuminate\Support\Carbon;
  * @property Carbon $submitted_at
  * @property array<string, mixed>|null $demographics_json
  * @property array<int, int|null>|null $stdkq_answers_json
- * @property array<int, int>|null $stdkq_scores_json
+ * @property array<int, int|null>|null $stdkq_scores_json
  * @property array<int, int|null>|null $attitude_answers_json
- * @property array<int, int>|null $attitude_scores_json
+ * @property array<int, int|null>|null $attitude_scores_json
  * @property array<string, mixed>|null $risk_factors_json
  */
 class InstrumentSubmission extends Model

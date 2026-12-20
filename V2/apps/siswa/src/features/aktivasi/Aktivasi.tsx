@@ -4,10 +4,22 @@ import { useNavigate, useSearchParams } from 'react-router'
 import { t } from '../../teks'
 
 const KARTU_ASSENT = [
-  { judul: 'Apa itu SAHAJA?', isi: 'SAHAJA adalah teman belajar 8 minggu yang seru tentang kesehatan remaja.' },
-  { judul: 'Datamu aman', isi: 'Semua aktivitasmu memakai nama samaran, bukan nama asli. Hanya kode rahasia yang tercatat.' },
-  { judul: 'Boleh berhenti kapan saja', isi: 'Keikutsertaanmu sukarela dan tidak memengaruhi nilai rapor sekolah.' },
-  { judul: 'Avatar dan Foto Profil', isi: 'Kami menyediakan pilihan avatar remaja dan karakter lucu. Jika kamu ingin memilih foto sendiri dari galeri, itu sepenuhnya pilihanmu sendiri.' },
+  {
+    judul: 'Apa itu SAHAJA?',
+    isi: 'Kamu diajak mengikuti penelitian tentang pencegahan IMS. Kegiatan mengikuti jadwal kelas. Kamu boleh melewati pertanyaan dan meminta bantuan guru BK.',
+  },
+  {
+    judul: 'Datamu aman',
+    isi: 'Semua aktivitasmu memakai nama samaran, bukan nama asli. Jawaban dihubungkan dengan kode peserta.',
+  },
+  {
+    judul: 'Boleh berhenti kapan saja',
+    isi: 'Keikutsertaanmu sukarela dan tidak memengaruhi nilai rapor sekolah.',
+  },
+  {
+    judul: 'Avatar dan Foto Profil',
+    isi: 'Kami menyediakan pilihan avatar remaja dan karakter lucu. Jika kamu ingin memilih foto sendiri dari galeri, itu sepenuhnya pilihanmu sendiri.',
+  },
 ]
 
 const NAMA_CONTOH = ['Bintang27', 'PenyuBiru14', 'KancilCeria8', 'OmbakTenang5', 'JalakPati19']
@@ -17,7 +29,7 @@ export function Aktivasi() {
   const [params] = useSearchParams()
   const kodeDariUrl = (params.get('kode') ?? '').toUpperCase().slice(0, 6)
 
-  const [mode, setMode] = useState<'daftar' | 'masuk' | 'kode'>(kodeDariUrl ? 'kode' : 'daftar')
+  const [mode, setMode] = useState<'daftar' | 'masuk' | 'kode'>('kode')
   const [tahapDaftar, setTahapDaftar] = useState<1 | 2>(1)
   const [tahapKode, setTahapKode] = useState<'kode' | 'assent' | 'profil'>('kode')
 
@@ -37,7 +49,7 @@ export function Aktivasi() {
   const [memuat, setMemuat] = useState(false)
   const [setujuAssent, setSetujuAssent] = useState(false)
   const [namaIdx, setNamaIdx] = useState(0)
-  const [namaDaftar, setNamaDaftar] = useState(NAMA_CONTOH[0] ?? 'Bintang27')
+  const [undangan, setUndangan] = useState('')
   const [namaMasuk, setNamaMasuk] = useState('')
   const [pin, setPin] = useState('')
 
@@ -54,7 +66,7 @@ export function Aktivasi() {
     setMemuat(true)
     setGalatApi(null)
     try {
-      const res = await fetch('/api/siswa/daftar', {
+      const res = await fetch('/api/izin-orangtua', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
@@ -64,19 +76,12 @@ export function Aktivasi() {
           student_name: studentName.trim(),
           school_name: schoolName.trim(),
           class_name: className.trim(),
-          pseudonym: namaDaftar.trim(),
-          pin,
-          avatar: 'haja',
           agreed: setujuEula,
         }),
       })
-      const data = (await res.json()) as { token?: string; pesan?: string; message?: string }
-      if (!res.ok || !data.token) {
-        throw new Error(data.pesan ?? data.message ?? 'Pendaftaran belum berhasil. Periksa kembali isianmu.')
-      }
-      localStorage.setItem('sahaja.siswa.token', data.token)
-      localStorage.setItem('sahaja.siswa.nama', namaDaftar.trim())
-      void navigate('/kuesioner')
+      const data = (await res.json()) as { kode_aktivasi?: string }
+      if (!res.ok || !data.kode_aktivasi) throw Error('Periksa sekolah dan kelas bersama petugas.')
+      setUndangan(data.kode_aktivasi)
     } catch (err) {
       setGalatApi(err instanceof Error ? err.message : 'Gagal mendaftarkan akun.')
     } finally {
@@ -94,6 +99,7 @@ export function Aktivasi() {
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           code: kode.trim(),
+          assent: setujuAssent,
           pseudonym: namaPilihan,
           pin,
           avatar: 'saja',
@@ -145,6 +151,15 @@ export function Aktivasi() {
     }
   }
 
+  if (undangan)
+    return (
+      <Kartu>
+        <h1>Izin wali tercatat</h1>
+        <p>Berikan kode ini kepada anak secara pribadi. Anak bebas memilih apakah akan ikut.</p>
+        <strong>{undangan}</strong>
+        <Tombol onClick={() => location.reload()}>Tutup</Tombol>
+      </Kartu>
+    )
   const labelProgres =
     mode === 'masuk'
       ? 'Masuk Akun Siswa'
@@ -156,7 +171,16 @@ export function Aktivasi() {
     <Imersif
       lebar="kuesioner"
       progres={{
-        sekarang: mode === 'daftar' ? tahapDaftar : mode === 'masuk' ? 1 : tahapKode === 'kode' ? 1 : tahapKode === 'assent' ? 2 : 3,
+        sekarang:
+          mode === 'daftar'
+            ? tahapDaftar
+            : mode === 'masuk'
+              ? 1
+              : tahapKode === 'kode'
+                ? 1
+                : tahapKode === 'assent'
+                  ? 2
+                  : 3,
         total: mode === 'daftar' ? 2 : mode === 'masuk' ? 1 : 3,
         label: labelProgres,
       }}
@@ -193,18 +217,26 @@ export function Aktivasi() {
       {/* MODE 1: DAFTAR 1 PINTU ALA EULA (INFORMED CONSENT + BUAT AKUN) */}
       {mode === 'daftar' && tahapDaftar === 1 && (
         <Kartu className="flex flex-col gap-3.5">
-          <div className="flex justify-center gap-3">
-            <img src="/aset/maskot-saja.png" alt="Saja" className="size-16 rounded-card object-cover" />
-            <img src="/aset/maskot-haja.png" alt="Haja" className="size-16 rounded-card object-cover" />
-          </div>
-          <h1 className="text-center text-title text-text">Persetujuan Orang Tua dan Pendaftaran</h1>
+          <h1 className="text-center text-title text-text">
+            Persetujuan Orang Tua dan Pendaftaran
+          </h1>
           <div className="max-h-40 overflow-y-auto rounded-input border border-border bg-bg p-3 text-small text-text-muted">
             <p className="font-semibold text-text">Ringkasan Persetujuan (Informed Consent):</p>
             <ul className="mt-1 list-disc space-y-1 pl-4">
-              <li>SAHAJA adalah aplikasi edukasi kesehatan remaja (8 sesi) yang aman, bebas iklan, dan bebas pelacak pihak ketiga.</li>
-              <li>Siswa belajar memakai Nama Samaran; identitas asli orang tua dan anak disimpan terenkripsi terpisah.</li>
-              <li>Kami telah menyediakan pilihan avatar remaja dan karakter lucu. Jika siswa memilih mengganti foto profil dari galeri perangkat, hal tersebut dilakukan secara sadar dan sukarela hanya untuk tampilan profil aplikasi.</li>
-              <li>Salinan bukti persetujuan ini akan dikirimkan otomatis ke email orang tua atau wali.</li>
+              <li>
+                Silakan baca lembar L02 dari petugas. Penelitian dr. Henky tentang pencegahan IMS
+                mencakup survei atau pengukuran awal dan akhir. Kelas intervensi mengikuti delapan
+                pertemuan.
+              </li>
+              <li>
+                Topik pribadi bisa membuat anak tidak nyaman. Anak boleh melewati pertanyaan atau
+                berhenti tanpa memengaruhi nilai. Untuk bantuan hubungi guru BK atau peneliti
+                melalui kontak L02.
+              </li>
+              <li>
+                Identitas wali dan anak disimpan terenkripsi. Data jawaban memakai kode. Persetujuan
+                wali dan keputusan anak dicatat terpisah.
+              </li>
             </ul>
           </div>
           <Isian
@@ -244,7 +276,8 @@ export function Aktivasi() {
               className="mt-1 size-5 accent-primary-strong"
             />
             <span>
-              Saya orang tua atau wali telah membaca penjelasan di atas dan menyetujui keikutsertaan anak saya di SAHAJA secara sukarela.
+              Saya orang tua atau wali telah membaca penjelasan di atas dan menyetujui keikutsertaan
+              anak saya di SAHAJA secara sukarela.
             </span>
           </label>
           <Tombol
@@ -258,7 +291,7 @@ export function Aktivasi() {
 
       {mode === 'daftar' && tahapDaftar === 2 && (
         <Kartu className="flex flex-col gap-3.5">
-          <h1 className="text-title text-text">Buat Akun Belajar Siswa</h1>
+          <h1 className="text-title text-text">Data anak untuk izin wali</h1>
           <Isian
             label="Nama Lengkap Siswa (untuk arsip izin dan sertifikat)"
             required
@@ -282,23 +315,12 @@ export function Aktivasi() {
               onChange={(e) => setClassName(e.target.value)}
             />
           </div>
-          <Isian
-            label="Nama Samaran (tampil di aplikasi)"
-            bantuan="Gunakan nama samaran keren, bukan nama asli."
-            required
-            value={namaDaftar}
-            onChange={(e) => setNamaDaftar(e.target.value)}
-          />
-          <Isian
-            label="Buat PIN 4 Digit (untuk masuk lagi nanti)"
-            value={pin}
-            onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 4))}
-            inputMode="numeric"
-            type="password"
-            placeholder="1234"
-          />
           <div className="grid grid-cols-2 gap-2.5 pt-1">
-            <Tombol varian="kedua" className="w-full justify-center" onClick={() => setTahapDaftar(1)}>
+            <Tombol
+              varian="kedua"
+              className="w-full justify-center"
+              onClick={() => setTahapDaftar(1)}
+            >
               Kembali
             </Tombol>
             <Tombol
@@ -307,13 +329,11 @@ export function Aktivasi() {
               disabled={
                 studentName.trim().length < 3 ||
                 schoolName.trim().length < 3 ||
-                className.trim().length < 1 ||
-                namaDaftar.trim().length < 3 ||
-                pin.length < 4
+                className.trim().length < 1
               }
               onClick={() => void kirimDaftarSatuPintu()}
             >
-              Daftar dan Mulai
+              Simpan izin wali
             </Tombol>
           </div>
         </Kartu>
@@ -385,6 +405,9 @@ export function Aktivasi() {
             />
             <span>{t('aktivasi.assent_centang')}</span>
           </label>
+          <Tombol varian="kedua" onClick={() => location.reload()}>
+            Saya tidak ingin ikut
+          </Tombol>
           <Tombol disabled={!setujuAssent} onClick={() => setTahapKode('profil')}>
             {t('umum.lanjut')}
           </Tombol>

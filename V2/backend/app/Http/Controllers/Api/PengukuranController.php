@@ -1,0 +1,144 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Domain\Akses\Akses;
+use App\Domain\Riset\SkoringInstrumen;
+use App\Enums\Role;
+use App\Models\FidelityRecord;
+use App\Models\InstrumentSubmission;
+use App\Models\SchoolClass;
+use App\Models\Student;
+use App\Models\UsabilitySurvey;
+use App\Models\User;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+final class PengukuranController
+{
+    private const VERSI = '1.2';
+
+    public static function tahap(Student $s): string
+    {
+        $c = $s->schoolClass?->cohort;
+        abort_unless($s->status === 'active' && $s->parent_consent_at && $s->assent_at && $s->activated_at && $c && $c->status === 'active', 403);
+        $t = config('riset.kelas.'.$s->class_id);
+        $allowed = match ($c->arm->value) {
+            'survey' => ['analysis'],
+            'pilot' => ['pilot', 'belajar', 'sus'],
+            'control' => ['pretest', 'posttest'],
+            'experiment' => ['pretest', 'belajar', 'posttest', 'sus'],
+            default => []
+        };
+        abort_unless(is_string($t) && in_array($t, $allowed, true), 403);
+        if (in_array($t, ['belajar', 'posttest', 'sus'], true)) {
+            $req = $c->arm->value === 'pilot' ? 'pilot' : ($t === 'sus' ? 'posttest' : 'pretest');
+            abort_unless(InstrumentSubmission::whereStudentId($s->id)->where('instrument_version', self::VERSI)->where('phase', $req)->exists(), 403);
+        }
+
+        return $t;
+    }
+
+    /** @return list<array{string,string,list<string>}> */
+    private function butir(string $t): array
+    {
+        $d = json_decode((string) file_get_contents(resource_path('riset-v1.2.json')), true, flags: JSON_THROW_ON_ERROR);
+
+        return match ($t) {
+            'sus' => $d['sus'],'pilot' => array_slice($d['siswa'], 12),'belajar' => [],default => $d['siswa'],
+        };
+    }
+
+    private function bukti(Student $s, string $t): ?string
+    {
+        $row = $t === 'sus' ? UsabilitySurvey::whereStudentId($s->id)->first() : InstrumentSubmission::whereStudentId($s->id)->where('phase', $t)->first();
+
+        return $row?->client_id;
+    }
+
+    public function baca(Request $r): JsonResponse
+    {
+        /** @var User|Student|null $s */
+        $s = $r->user();
+        abort_unless($s instanceof Student, 403);
+        $phase = self::tahap($s);
+        $done = $this->bukti($s, $phase) !== null;
+
+        return response()->json(['version' => self::VERSI, 'phase' => $phase, 'done' => $done, 'items' => $done ? [] : $this->butir($phase)])->header('Cache-Control', 'no-store');
+    }
+
+    public function kirim(Request $r): JsonResponse
+    {
+        /** @var User|Student|null $u */
+        $u = $r->user();
+        abort_unless($u instanceof Student, 403);
+        $data = $r->validate(['phase' => 'required|string', 'version' => 'required|string', 'client_id' => 'required|uuid', 'answers' => 'required|array']);
+
+        return DB::transaction(function () use ($u, $data) {
+            $s = Student::query()->lockForUpdate()->findOrFail($u->id);
+            $t = self::tahap($s);
+            abort_unless($t !== 'belajar' && $t === $data['phase'] && $data['version'] === self::VERSI, 409);
+            $client = $data['client_id'];
+            $prev = $this->bukti($s, $t);
+            if ($prev !== null) {
+                abort_unless($prev === $client, 409);
+
+                return response()->json(['receipt' => $prev]);
+            }
+            $items = $this->butir($t);
+            $raw = $data['answers'];
+            abort_unless(array_is_list($raw) && count($raw) === count($items), 422);
+            foreach ($items as $i => $item) {
+                $v = $raw[$i];
+                if ($v === null) {
+                    continue;
+                }
+                $values = $item[0] === 'A11' ? $v : [$v];
+                abort_unless(is_array($values) && array_is_list($values) && count($values) > 0 && count($values) <= count($item[2]), 422);
+                foreach ($values as $n) {
+                    abort_unless(is_int($n) && $n >= 1 && $n <= count($item[2]), 422);
+                }
+                abort_unless(count(array_unique($values)) === count($values), 422);
+            }
+            $base = ['student_id' => $s->id, 'phase' => $t, 'client_id' => $client, 'submitted_at' => now()];
+            if ($t === 'sus') {
+                $base['phase'] = $s->schoolClass?->cohort?->arm->value === 'pilot' ? 'pilot' : 'posttest';
+                UsabilitySurvey::create($base + ['sus_items_json' => $raw, 'sus_score' => in_array(null, $raw, true) ? null : SkoringInstrumen::skorSus($raw)]);
+            } else {
+                $pg = array_slice($raw, -37, 27);
+                $sk = array_slice($raw, -10);
+                $b = SkoringInstrumen::skorPengetahuan($pg);
+                $c = SkoringInstrumen::skorSikap($sk);
+                InstrumentSubmission::create($base + ['instrument_version' => self::VERSI,
+                    'demographics_json' => $t === 'pilot' ? null : array_combine(array_column(array_slice($items, 0, 12), 0), array_slice($raw, 0, 12)),
+                    'stdkq_answers_json' => $pg, 'stdkq_scores_json' => $b['scores'], 'stdkq_total' => $b['total'], 'stdkq_category' => $b['category'],
+                    'attitude_answers_json' => $sk, 'attitude_scores_json' => $c['scores'], 'attitude_total' => $c['total'], 'attitude_category' => $c['category']]);
+            }
+
+            return response()->json(['receipt' => $client], 201);
+        });
+    }
+
+    public function catat(Request $r): JsonResponse
+    {
+        /** @var User|Student|null $u */
+        $u = $r->user();
+        $d = $r->validate(['class_id' => 'required|integer', 'session_no' => 'required|integer|between:1,8', 'catatan' => 'required|string|max:2000']);
+        $k = SchoolClass::findOrFail($d['class_id']);
+        abort_unless($u instanceof User && Akses::punya($u, [Role::Facilitator, Role::Researcher], $k) && $k->cohort?->arm->value === 'experiment' && config('riset.kelas.'.$k->id) === 'belajar', 403);
+
+        return DB::transaction(function () use ($k, $d, $u) {
+            SchoolClass::whereKey($k->id)->lockForUpdate()->firstOrFail();
+            $key = ['class_id' => $k->id, 'session_no' => $d['session_no'], 'kind' => 'L14', 'recorded_by' => $u->id];
+            $row = FidelityRecord::where($key)->first();
+            if ($row) {
+                abort_unless($row->payload_json === ['catatan' => $d['catatan']], 409);
+            } else {
+                $row = FidelityRecord::create($key + ['payload_json' => ['catatan' => $d['catatan']]]);
+            }
+
+            return response()->json(['id' => $row->id], 201);
+        });
+    }
+}

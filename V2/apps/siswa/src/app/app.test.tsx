@@ -20,9 +20,9 @@ describe('cangkang siswa', () => {
     }
   })
 
-  it('menampilkan halaman sementara dengan judul dari kamus', () => {
+  it('membuka ruang belajar dari layanan kelas', () => {
     buka('/belajar')
-    expect(screen.getByRole('heading', { level: 1, name: kamus['nav.belajar'] })).toBeInTheDocument()
+    expect(screen.getByTitle('Kegiatan SAHAJA')).toBeInTheDocument()
   })
 
   it('menampilkan pesan untuk jalur yang tidak ada', () => {

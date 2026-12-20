@@ -9,8 +9,10 @@ use App\Http\Controllers\Api\KelolaStafController;
 use App\Http\Controllers\Api\KontenSesiController;
 use App\Http\Controllers\Api\ModerasiController;
 use App\Http\Controllers\Api\PenelitianController;
+use App\Http\Controllers\Api\PengukuranController;
 use App\Http\Controllers\Api\SiswaSayaController;
 use App\Http\Controllers\Api\ValidasiAhliController;
+use App\Http\Middleware\AksesMateri;
 use Illuminate\Support\Facades\Route;
 
 // Setiap rute di sini wajib memanggil Policy (atau token satu-fungsi yang teruji)
@@ -23,7 +25,6 @@ Route::middleware('throttle:20,1')->group(function (): void {
     Route::post('/auth/reset-sandi', [AuthStafController::class, 'resetSandi'])->name('auth.reset-sandi');
 
     // Aktivasi, daftar 1 pintu ala EULA, dan masuk ulang siswa.
-    Route::post('/siswa/daftar', [AuthSiswaController::class, 'daftar'])->name('siswa.daftar');
     Route::post('/siswa/aktivasi', [AuthSiswaController::class, 'aktivasi'])->name('siswa.aktivasi');
     Route::post('/siswa/masuk', [AuthSiswaController::class, 'masuk'])->name('siswa.masuk');
 
@@ -31,11 +32,13 @@ Route::middleware('throttle:20,1')->group(function (): void {
     Route::post('/izin-orangtua', [IzinOrangTuaController::class, 'simpan'])->name('izin-orangtua.simpan');
 });
 
-// Konten edukasi 8 sesi (publik baca untuk S1 siswa dan proyektor S2).
-Route::get('/konten/sesi', [KontenSesiController::class, 'index'])->name('konten.sesi.index');
-Route::get('/konten/sesi/{nomor}', [KontenSesiController::class, 'show'])->name('konten.sesi.show');
+// Konten edukasi 8 sesi (terbatas untuk S1 siswa dan proyektor S2).
+Route::middleware(['auth:sanctum', AksesMateri::class])->get('/konten/sesi', [KontenSesiController::class, 'index'])->name('konten.sesi.index');
+Route::middleware(['auth:sanctum', AksesMateri::class])->get('/konten/sesi/{nomor}', [KontenSesiController::class, 'show'])->name('konten.sesi.show');
 
 Route::middleware(['auth:sanctum', 'siswa'])->group(function (): void {
+    Route::get('/siswa/instrumen', [PengukuranController::class, 'baca']);
+    Route::post('/siswa/instrumen', [PengukuranController::class, 'kirim']);
     Route::get('/siswa/saya', SiswaSayaController::class)->name('siswa.saya');
     Route::post('/siswa/profil', [AuthSiswaController::class, 'perbaruiProfil'])->name('siswa.profil');
     Route::post('/siswa/sertifikat', [AuthSiswaController::class, 'terbitkanSertifikat'])->name('siswa.sertifikat');
@@ -45,6 +48,8 @@ Route::middleware(['auth:sanctum', 'siswa'])->group(function (): void {
 });
 
 Route::middleware(['auth:sanctum', 'staf'])->group(function (): void {
+    Route::match(['get', 'post'], '/staf/bantuan/{kelas}', [AktivitasSiswaController::class, 'bantuanKelas']);
+    Route::post('/staf/logbook', [PengukuranController::class, 'catat']);
     Route::get('/auth/saya', [AuthStafController::class, 'saya'])->name('auth.saya');
     Route::post('/auth/keluar', [AuthStafController::class, 'keluar'])->name('auth.keluar');
     Route::post('/auth/ganti-sandi', [AuthStafController::class, 'gantiSandi'])->name('auth.ganti-sandi');

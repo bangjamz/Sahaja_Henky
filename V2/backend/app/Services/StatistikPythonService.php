@@ -74,7 +74,9 @@ final class StatistikPythonService
             $school = $cohort?->school;
 
             $arm = $cohort?->arm;
-            $kelompok = $arm === CohortArm::Experiment ? 1 : 0;
+            $kelompok = match ($arm) {
+                CohortArm::Experiment => 1,CohortArm::Control => 0,default => null
+            };
             $kodeSekolah = $school !== null ? $school->code : 'UNK';
 
             /** @var Collection<int, InstrumentSubmission> $subs */
@@ -87,10 +89,10 @@ final class StatistikPythonService
             $pilot = $subs->firstWhere('phase', 'pilot');
 
             if ($pilot !== null) {
-                if (is_array($pilot->stdkq_scores_json) && count($pilot->stdkq_scores_json) === 27) {
+                if (is_array($pilot->stdkq_scores_json) && ! in_array(null, $pilot->stdkq_scores_json, true) && count($pilot->stdkq_scores_json) === 27) {
                     $pilotStdkq[] = array_values($pilot->stdkq_scores_json);
                 }
-                if (is_array($pilot->attitude_scores_json) && count($pilot->attitude_scores_json) === 10) {
+                if (is_array($pilot->attitude_scores_json) && ! in_array(null, $pilot->attitude_scores_json, true) && count($pilot->attitude_scores_json) === 10) {
                     $pilotAttitude[] = array_values($pilot->attitude_scores_json);
                 }
             }
@@ -111,6 +113,9 @@ final class StatistikPythonService
                     'tgl_isi' => $sub->submitted_at->toDateString(),
                     'durasi_isi' => $sub->duration_minutes,
                     'versi_instr' => $sub->instrument_version,
+                    'pg_raw' => $sub->stdkq_answers_json ?? [],
+                    'sk_raw' => $sub->attitude_answers_json ?? [],
+                    'demografi' => $sub->demographics_json ?? [],
                     'pg_scores' => is_array($sub->stdkq_scores_json) ? array_values($sub->stdkq_scores_json) : [],
                     'pg_total' => $sub->stdkq_total,
                     'pg_kat' => $sub->stdkq_category,
@@ -147,7 +152,7 @@ final class StatistikPythonService
             /** @var UsabilitySurvey|null $latestUsab */
             $latestUsab = $usabs->sortByDesc('submitted_at')->first();
             foreach ($usabs as $u) {
-                if (is_array($u->sus_items_json) && count($u->sus_items_json) === 10) {
+                if (is_array($u->sus_items_json) && ! in_array(null, $u->sus_items_json, true) && count($u->sus_items_json) === 10) {
                     $susItems[] = array_values($u->sus_items_json);
                 }
                 if ($u->readability_score !== null) {
@@ -170,17 +175,20 @@ final class StatistikPythonService
             /** @var array<string, mixed> $demo */
             $demo = is_array($pre?->demographics_json) ? $pre->demographics_json : [];
 
+            if ($kelompok === null) {
+                continue;
+            }
             $participants[] = [
                 'id_resp' => $student->resp_code,
                 'sekolah' => $kodeSekolah,
                 'kabupaten' => $school?->district,
                 'kelompok' => $kelompok,
-                'usia' => $demo['usia'] ?? null,
-                'jk' => $demo['jk'] ?? null,
-                'kelas' => $demo['kelas'] ?? null,
-                'hp_sendiri' => $demo['hp_sendiri'] ?? null,
-                'internet' => $demo['internet'] ?? null,
-                'pernah_edukasi' => $demo['pernah_edukasi'] ?? null,
+                'usia' => $demo['usia'] ?? (isset($demo['A1']) ? 12 + $demo['A1'] : null),
+                'jk' => $demo['jk'] ?? $demo['A2'] ?? null,
+                'kelas' => $demo['kelas'] ?? $demo['A3'] ?? null,
+                'hp_sendiri' => $demo['hp_sendiri'] ?? $demo['A8'] ?? null,
+                'internet' => $demo['internet'] ?? $demo['A9'] ?? null,
+                'pernah_edukasi' => $demo['pernah_edukasi'] ?? $demo['A12'] ?? null,
                 'pg_pre' => $pre?->stdkq_total,
                 'pg_post' => $post?->stdkq_total,
                 'sk_pre' => $pre?->attitude_total,

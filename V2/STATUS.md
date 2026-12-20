@@ -4,7 +4,11 @@ Catatan serah terima antarsesi dan antaralat, dan satu-satunya catatan status ya
 
 ## Keadaan saat ini
 
-Diperbarui: 10 Desember 2026, oleh Antigravity (Gemini), sesi bersama Pak Indra.
+Versi pengembangan 1.2 • 21 Desember 2026. Kelas dikunci secara bawaan. L05, SUS, materi, tautan ahli, catatan L14 dan antrean guru BK tersambung pada cabang fitur. Simulasi dengan data rekaan. Belum dirilis ke VPS. Hasil audit berikut menggambarkan kondisi sebelum revisi.
+
+Diperbarui 20 Desember 2026 oleh Codex. Audit 20 Desember 2026 atas V2 menemukan formulir contoh, pesan bantuan lokal, pencatatan izin otomatis, lengan awal eksperimen serta skor yang bergantung indeks. Empat halaman publik menjawab HTTP 200. Versi produksi dan akun staf tidak diperiksa. Catatan rilis 10 Desember di bawah adalah riwayat, bukan hasil uji lapangan.
+
+Catatan sesi 10 Desember 2026 oleh Antigravity (Gemini) bersama Pak Indra.
 
 - Tahap: PR #5 (`fitur/m0-08-moscow-desain-dan-backend`) sudah **digabung ke `main`** dan **berjalan live di VPS produksi (`https://appsahaja.my.id`)** melalui proyek Docker terisolasi `sahaja-prod` di `/srv/sahaja` (`127.0.0.1:8120`) dengan Nginx reverse proxy dan sertifikat HTTPS Let's Encrypt aktif.
 - **Deployment Produksi VPS (`https://appsahaja.my.id`, 10 Desember 2026):**
@@ -38,16 +42,27 @@ Diperbarui: 10 Desember 2026, oleh Antigravity (Gemini), sesi bersama Pak Indra.
 
 ## Keadaan repo
 
+Cabang fitur/m1-04-pengukuran-sahaja. Duplikat lokal lama di luar perubahan dibiarkan.
+
+- Pada awal audit, main lokal dan GitHub main sama di 2ed384e. Perubahan cache Python dan berkas tidak terlacak yang telah ada tidak diubah. Audit hanya menambah dokumentasi repo. Tidak ada komit atau rilis.
+
 - Repo GitHub: `bangjamz/Sahaja_Henky`, cabang utama `main` (PR #4 dan PR #5 sudah digabung).
 - Deployment aktif: VPS Hostinger `193.168.195.87`, folder `/srv/sahaja`, proyek Docker `sahaja-prod`, domain `https://appsahaja.my.id`.
 - Berkas belum terlacak dari sesi sebelumnya (tidak disentuh): `.github/` dan sekitar 145 berkas duplikat berakhiran ` 2.*`.
 
 ## Sedang dikerjakan
 
+M1-04 selesai untuk telaah. Uji terpadu di lingkungan sekolah masih diperlukan.
+
+
+Audit dokumen dan simulasi selesai di folder disertasi. Tidak ada paket implementasi yang diambil. Rincian di bawah merupakan serah terima sebelumnya.
+
 - **Deployment Produksi Awal SAHAJA** | Alat: Antigravity | Cabang: `main` | Tanggal: 10 Desember 2026.
 - Status: **LIVE** di `https://appsahaja.my.id` (S1), `https://appsahaja.my.id/pendamping/` (S2), dan `https://appsahaja.my.id/situs` (S3). Siap diuji langsung di HP/browser, dilanjutkan penyambungan data lapangan, atau build APK/AAB TWA.
 
 ## Menunggu keputusan
+
+Usulan 20 Desember. Cocokkan versi protokol dengan L02, L03, L05, L09 dan L11, otorisasi media elektronik, pembagian tugas guru dan BK serta alokasi sekolah. Selaraskan waktu pengukuran dan 5.000 pengambilan ulang. Status K, D dan T tetap mengikuti pemilik keputusan.
 
 Lihat `Rencana Apps/12 Catatan Keputusan.md`. Yang menghambat mulai koding instrumen dan aktivasi final: D1 (instrumen di aplikasi), D2 (nama dan domain), D4 (akun Google Play), D10 (siapa fasilitator), D11 (perangkat siswa saat sesi). Tambahan: D16 (tujuan cadangan di luar VPS) sebelum M0-12.
 
@@ -66,6 +81,16 @@ Usulan sebelumnya dari M0 (13 November 2026) yang masih menunggu konfirmasi:
 
 ## Langkah berikutnya
 
+Uji pada server simulasi. Verifikasi bukti wali, pembatalan persetujuan, pembatasan akses dan masa berlaku undangan, jalur BK, isi basis data lama, progres belajar, L10, L12 dan L13. Cocokkan protokol versi 1 dengan pengukuran digital.
+
+1. Verifikasi penanganan bantuan L15 dan batasi akses per kelas, kelompok serta waktu.
+2. Pisahkan undangan, izin wali, kesediaan siswa dan penetapan kelompok.
+3. Uji L05, nilai kosong, penomoran butir, penerimaan server dan ekspor ulang.
+4. Terapkan skala ahli 1 sampai 4, alur SUS dan keterlaksanaan. Pisahkan contoh dari penelitian.
+5. Cocokkan keluaran analisis dengan rencana yang disahkan sebelum rilis.
+
+### Daftar lama 10 Desember untuk penelusuran
+
 1. Pak Indra meninjau pratinjau desain khas SAHAJA di `V2/design-preview/index.html` (`siswa.html`, `pendamping.html`, dan `validasi.html`) untuk memberi masukan warna, tata letak Gen Z, dan Dasbor Peneliti.
 2. Pastikan folder `V2/backend/vendor` dan `V2/node_modules` terunduh penuh secara lokal (klik kanan folder `V2` di Finder lalu pilih Keep Downloaded, atau pasang ulang dependensi), lalu jalankan `pnpm cek` dan `pnpm api:tipe` sampai seluruh pemeriksaan hijau.
 3. Komit cabang `fitur/m0-08-moscow-desain-dan-backend` dan buat PR ke `main` setelah `pnpm cek` hijau.
@@ -73,6 +98,8 @@ Usulan sebelumnya dari M0 (13 November 2026) yang masih menunggu konfirmasi:
 5. Tetapkan keputusan penghambat (D1, D2, D4, D10, D11, D16) serta jalankan `gh auth refresh -s workflow` untuk komit `.github/workflows/cek.yml`.
 
 ## Riwayat
+
+21 Des 2026 • Codex • M1-04 v1.2. pnpm cek dan pnpm build lulus dengan PostgreSQL sementara, 56 tes backend dan 199 pemeriksaan. Tidak ada data lapangan.
 
 | Tanggal | Oleh | Ringkasan |
 |---|---|---|
@@ -88,3 +115,4 @@ Usulan sebelumnya dari M0 (13 November 2026) yang masih menunggu konfirmasi:
 | 10 Des 2026 | Antigravity | Melengkapi seluruh layar inti produksi S1 (`Aktivasi`, `Instrumen`, `DetailSesi` 6 langkah L17, `Forum`, `Aku`), S2 (`BerandaPendamping`, `SesiDanKelas` + Layar Proyektor, `Moderasi`, `Eskalasi`, `LogbookObservasi`, `KelolaSiswa`), S3 Situs Blade (`beranda`, `keluarga`, `privasi`, `hapus-akun`, `assetlinks.json`), PWA (`manifest.webmanifest` + `sw.js`), konfigurasi paket APK/AAB TWA (`twa-manifest.json`), serta tabel dan API operasional Laravel (`AktivitasSiswaController`, `ModerasiController`, `OperasionalAksesTest`). Pasang ulang lokal `node_modules` dan `vendor`, lalu verifikasi penuh: `pnpm cek` HIJAU (17 frontend, 76 `cek-teks`, Pint, Larastan level 6 nol galat, Pest 50 uji / 147 assertions), `pnpm api:tipe` HIJAU, dan `pnpm build` HIJAU (S1 128,79 KB gzip, S2 112,89 KB gzip) |
 | 10 Des 2026 | Antigravity | Menggabungkan PR #5 ke `main` dan men-deploy SAHAJA ke VPS produksi Hostinger (`193.168.195.87`, `/srv/sahaja`, proyek Docker terisolasi `sahaja-prod`, port loopback `127.0.0.1:8120`) pada domain `https://appsahaja.my.id` (S1 di `/`, S2 di `/pendamping/`, S3 di `/situs`, `/privasi`, `/hapus-akun`, `/keluarga/{token}`, API di `/api`) dengan Nginx vhost terpisah dan SSL Let's Encrypt. Migrasi 10 tabel, Python Statistics Engine (`numpy`, `scipy`, `statsmodels`, `openpyxl`), dan seluruh endpoint HTTPS terverifikasi `HTTP 200`; kontainer aplikasi lain di VPS tidak tersentuh |
 | 10 Des 2026 | Antigravity | Menambahkan sistem autentikasi penuh staf (`AuthStafController`, `KelolaStafController`, `BuatSuperAdminCommand`), aktivasi/masuk ulang siswa dan reset PIN (`AuthSiswaController`), formulir Informed Consent L02 Digital Orang Tua (`/izin-orangtua`) beserta bukti cetak noindex (`/izin-orangtua/cetak/{kode}`) dan tabel terenkripsi `parent_consents`, serta halaman S2 `AkunDanMasuk`, `KelolaPengguna`, `KelolaSiswa` (terhubung API L02), dan `BantuanDanPanduan` (Onboarding dan FAQ). `pnpm cek` HIJAU PENUH (53/53 uji Pest / 174 assertions, Larastan nol galat, 78 `cek-teks`), di-deploy live ke `https://appsahaja.my.id`, dan akun Super Admin awal diprovisi aman (kredensial tersimpan lokal `chmod 600`) |
+| 20 Des 2026 | Codex | Audit sumber dan uji sintetis fungsi PHP. Kunci yang sama menghasilkan 27 dan 16. Simulasi terpisah di folder disertasi, 06 Audit SAHAJA 20 Des 2026. pnpm cek dan pengujian produksi tidak dijalankan. |

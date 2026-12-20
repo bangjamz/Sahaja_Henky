@@ -6,6 +6,27 @@ import { t } from '../../teks'
 export function Bantuan() {
   const [terkirim, setTerkirim] = useState(false)
 
+  const [pesan, setPesan] = useState('')
+  const [sibuk, setSibuk] = useState(false)
+  async function kirim() {
+    setSibuk(true)
+    try {
+      const r = await fetch('/api/siswa/bantuan', {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          Authorization: 'Bearer ' + localStorage.getItem('sahaja.siswa.token'),
+        },
+      })
+      if (!r.ok || !(await r.json()).data?.id) throw Error()
+      setPesan('')
+      setTerkirim(true)
+    } catch {
+      setPesan('Belum ada konfirmasi. Temui guru BK secara langsung.')
+    } finally {
+      setSibuk(false)
+    }
+  }
   return (
     <div className="flex flex-col gap-4">
       <div>
@@ -19,8 +40,20 @@ export function Bantuan() {
           <h2 className="text-heading text-text">{t('bantuan.bk_judul')}</h2>
         </div>
         <p className="text-small text-text-muted">{t('bantuan.bk_ket')}</p>
-        <Tombol onClick={() => setTerkirim(true)}>{t('beranda.bicara_guru')}</Tombol>
-        {terkirim && <LabelStatus jenis="terkirim" teks={t('beranda.bicara_terkirim')} />}
+        <p>
+          Jika kamu perlu bantuan segera, temui orang dewasa tepercaya sekarang. Jangan menunggu
+          balasan aplikasi.
+        </p>
+        <p role="alert">{pesan}</p>
+        <Tombol disabled={sibuk || terkirim} onClick={() => void kirim()}>
+          {t('beranda.bicara_guru')}
+        </Tombol>
+        {terkirim && (
+          <LabelStatus
+            jenis="terkirim"
+            teks={'Permintaan tercatat di sistem. Guru belum tentu sudah membacanya.'}
+          />
+        )}
       </Kartu>
 
       <Kartu className="flex items-start gap-3">

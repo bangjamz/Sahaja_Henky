@@ -1,0 +1,1599 @@
+{
+  "siswa": [
+    [
+      "A1",
+      "Usia",
+      [
+        "13 tahun",
+        "14 tahun",
+        "15 tahun"
+      ]
+    ],
+    [
+      "A2",
+      "Jenis kelamin",
+      [
+        "Laki-laki",
+        "Perempuan"
+      ]
+    ],
+    [
+      "A3",
+      "Kelas",
+      [
+        "VII",
+        "VIII",
+        "IX"
+      ]
+    ],
+    [
+      "A4",
+      "Jenis sekolah",
+      [
+        "SMP negeri",
+        "SMP swasta",
+        "MTs negeri",
+        "MTs swasta"
+      ]
+    ],
+    [
+      "A5",
+      "Saat ini kamu tinggal bersama",
+      [
+        "Ayah dan ibu",
+        "Salah satu orang tua",
+        "Kerabat",
+        "Lainnya"
+      ]
+    ],
+    [
+      "A6",
+      "Pendidikan terakhir ayah",
+      [
+        "Tidak sekolah/SD",
+        "SMP",
+        "SMA",
+        "Perguruan tinggi",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "A7",
+      "Pendidikan terakhir ibu",
+      [
+        "Tidak sekolah/SD",
+        "SMP",
+        "SMA",
+        "Perguruan tinggi",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "A8",
+      "Apakah kamu memiliki HP (smartphone) sendiri?",
+      [
+        "Ya",
+        "Tidak, memakai HP keluarga"
+      ]
+    ],
+    [
+      "A9",
+      "Akses internet di rumah",
+      [
+        "Kuota HP",
+        "Wi-Fi rumah",
+        "Keduanya",
+        "Tidak ada"
+      ]
+    ],
+    [
+      "A10",
+      "Berapa lama kamu memakai HP dalam sehari?",
+      [
+        "< 1 jam",
+        "1 sampai 3 jam",
+        "Lebih dari 3 sampai 5 jam",
+        "> 5 jam"
+      ]
+    ],
+    [
+      "A11",
+      "Dari mana kamu biasanya mendapat informasi kesehatan reproduksi? (boleh lebih dari satu)",
+      [
+        "Guru",
+        "Orang tua",
+        "Teman",
+        "Tenaga kesehatan",
+        "Internet/media sosial",
+        "Buku",
+        "Lainnya"
+      ]
+    ],
+    [
+      "A12",
+      "Apakah kamu pernah mendapat materi tentang IMS di sekolah?",
+      [
+        "Pernah",
+        "Belum pernah",
+        "Tidak ingat"
+      ]
+    ],
+    [
+      "B1",
+      "Herpes genital disebabkan oleh virus yang sama dengan HIV.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "B2",
+      "Infeksi saluran kemih yang sering dapat menyebabkan Klamidia.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "B3",
+      "Ada obat yang dapat menyembuhkan Gonore.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "B4",
+      "Lebih mudah tertular HIV jika seseorang memiliki IMS lain.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "B5",
+      "Human Papillomavirus (HPV) disebabkan oleh virus yang sama dengan HIV.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "B6",
+      "Melakukan hubungan seks anal meningkatkan risiko tertular Hepatitis B.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "B7",
+      "Segera setelah terinfeksi HIV seseorang akan mengalami luka terbuka pada alat kelaminnya.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "B8",
+      "Ada obat yang dapat menyembuhkan Klamidia.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "B9",
+      "Seorang wanita dengan Herpes genital dapat menularkan infeksi kepada bayinya saat melahirkan.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "B10",
+      "Seorang wanita dapat melihat tubuhnya dan mengetahui jika ia terkena Gonore.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "B11",
+      "Semua IMS disebabkan oleh virus yang sama.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "B12",
+      "Human Papillomavirus (HPV) dapat menyebabkan kutil kelamin.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "B13",
+      "Menggunakan kondom kulit alami (lambskin) dapat melindungi seseorang dari HIV.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "B14",
+      "Human Papillomavirus (HPV) dapat menyebabkan kanker pada wanita.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "B15",
+      "Seorang pria harus melakukan hubungan seks vaginal untuk terkena kutil kelamin.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "B16",
+      "IMS dapat menimbulkan masalah kesehatan yang biasanya lebih serius bagi pria dibanding wanita.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "B17",
+      "Seorang wanita dapat mengetahui bahwa ia terkena Klamidia jika ia memiliki bau tidak sedap dari vaginanya.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "B18",
+      "Jika seseorang positif HIV, tes dapat menunjukkan seberapa parah ia akan sakit.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "B19",
+      "Ada vaksin untuk mencegah seseorang terkena Gonore.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "B20",
+      "Seorang wanita dapat mengetahui dari rasa tubuhnya apakah ia terkena IMS.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "B21",
+      "Seseorang dengan Herpes genital harus memiliki luka terbuka untuk menularkan infeksi kepada pasangannya.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "B22",
+      "Ada vaksin yang dapat mencegah seseorang terkena Klamidia.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "B23",
+      "Seorang pria dapat mengetahui dari rasa tubuhnya apakah ia terkena Hepatitis B.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "B24",
+      "Jika seseorang pernah terkena Gonore, ia akan kebal dari infeksi ulang.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "B25",
+      "Human Papillomavirus (HPV) dapat menyebabkan HIV.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "B26",
+      "Seorang pria dapat melindungi diri dari kutil kelamin dengan mencuci alat kelaminnya setelah berhubungan seks.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "B27",
+      "Ada vaksin yang dapat melindungi seseorang dari Hepatitis B.",
+      [
+        "Benar",
+        "Salah",
+        "Tidak tahu"
+      ]
+    ],
+    [
+      "C1",
+      "Saya akan menjauh dari pasien IMS.",
+      [
+        "Sangat tidak setuju",
+        "Tidak setuju",
+        "Ragu-ragu",
+        "Setuju",
+        "Sangat setuju"
+      ]
+    ],
+    [
+      "C2",
+      "Saya akan mengikuti rekomendasi pengobatan dokter jika terkena IMS.",
+      [
+        "Sangat tidak setuju",
+        "Tidak setuju",
+        "Ragu-ragu",
+        "Setuju",
+        "Sangat setuju"
+      ]
+    ],
+    [
+      "C3",
+      "Saya tidak akan melakukan seks bebas.",
+      [
+        "Sangat tidak setuju",
+        "Tidak setuju",
+        "Ragu-ragu",
+        "Setuju",
+        "Sangat setuju"
+      ]
+    ],
+    [
+      "C4",
+      "Saya akan membagikan informasi tentang IMS kepada orang lain.",
+      [
+        "Sangat tidak setuju",
+        "Tidak setuju",
+        "Ragu-ragu",
+        "Setuju",
+        "Sangat setuju"
+      ]
+    ],
+    [
+      "C5",
+      "Kebiasaan seks bebas adalah cara penularan IMS.",
+      [
+        "Sangat tidak setuju",
+        "Tidak setuju",
+        "Ragu-ragu",
+        "Setuju",
+        "Sangat setuju"
+      ]
+    ],
+    [
+      "C6",
+      "Pengetahuan tentang IMS tidaklah penting menurut saya.",
+      [
+        "Sangat tidak setuju",
+        "Tidak setuju",
+        "Ragu-ragu",
+        "Setuju",
+        "Sangat setuju"
+      ]
+    ],
+    [
+      "C7",
+      "Untuk mencegah penularan IMS, penting memperhatikan apa yang dikatakan orang lain terutama keluarga.",
+      [
+        "Sangat tidak setuju",
+        "Tidak setuju",
+        "Ragu-ragu",
+        "Setuju",
+        "Sangat setuju"
+      ]
+    ],
+    [
+      "C8",
+      "Membicarakan kesehatan seksual dianggap tidak umum.",
+      [
+        "Sangat tidak setuju",
+        "Tidak setuju",
+        "Ragu-ragu",
+        "Setuju",
+        "Sangat setuju"
+      ]
+    ],
+    [
+      "C9",
+      "Penggunaan kondom saat berhubungan seks dapat mencegah penularan IMS.",
+      [
+        "Sangat tidak setuju",
+        "Tidak setuju",
+        "Ragu-ragu",
+        "Setuju",
+        "Sangat setuju"
+      ]
+    ],
+    [
+      "C10",
+      "Mengetahui jenis IMS tidaklah penting.",
+      [
+        "Sangat tidak setuju",
+        "Tidak setuju",
+        "Ragu-ragu",
+        "Setuju",
+        "Sangat setuju"
+      ]
+    ]
+  ],
+  "sus": [
+    [
+      "1",
+      "Aku rasa aku akan sering memakai aplikasi ini.",
+      [
+        "1 · Sangat tidak setuju",
+        "2",
+        "3",
+        "4",
+        "5 · Sangat setuju"
+      ]
+    ],
+    [
+      "2",
+      "Aku merasa aplikasi ini terlalu rumit.",
+      [
+        "1 · Sangat tidak setuju",
+        "2",
+        "3",
+        "4",
+        "5 · Sangat setuju"
+      ]
+    ],
+    [
+      "3",
+      "Aku merasa aplikasi ini mudah dipakai.",
+      [
+        "1 · Sangat tidak setuju",
+        "2",
+        "3",
+        "4",
+        "5 · Sangat setuju"
+      ]
+    ],
+    [
+      "4",
+      "Aku rasa aku butuh bantuan orang lain supaya bisa memakai aplikasi ini.",
+      [
+        "1 · Sangat tidak setuju",
+        "2",
+        "3",
+        "4",
+        "5 · Sangat setuju"
+      ]
+    ],
+    [
+      "5",
+      "Aku merasa fitur-fitur di aplikasi ini berjalan dengan baik dan saling terhubung.",
+      [
+        "1 · Sangat tidak setuju",
+        "2",
+        "3",
+        "4",
+        "5 · Sangat setuju"
+      ]
+    ],
+    [
+      "6",
+      "Aku merasa banyak hal yang tidak konsisten di aplikasi ini.",
+      [
+        "1 · Sangat tidak setuju",
+        "2",
+        "3",
+        "4",
+        "5 · Sangat setuju"
+      ]
+    ],
+    [
+      "7",
+      "Aku rasa kebanyakan teman akan cepat bisa memakai aplikasi ini.",
+      [
+        "1 · Sangat tidak setuju",
+        "2",
+        "3",
+        "4",
+        "5 · Sangat setuju"
+      ]
+    ],
+    [
+      "8",
+      "Aku merasa aplikasi ini membingungkan.",
+      [
+        "1 · Sangat tidak setuju",
+        "2",
+        "3",
+        "4",
+        "5 · Sangat setuju"
+      ]
+    ],
+    [
+      "9",
+      "Aku merasa percaya diri saat memakai aplikasi ini.",
+      [
+        "1 · Sangat tidak setuju",
+        "2",
+        "3",
+        "4",
+        "5 · Sangat setuju"
+      ]
+    ],
+    [
+      "10",
+      "Aku perlu belajar banyak hal dulu sebelum bisa memakai aplikasi ini.",
+      [
+        "1 · Sangat tidak setuju",
+        "2",
+        "3",
+        "4",
+        "5 · Sangat setuju"
+      ]
+    ]
+  ],
+  "L07": [
+    [
+      "1",
+      "Materi sesuai dengan tujuan edukasi pencegahan IMS pada siswa SMP",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "2",
+      "Cakupan materi lengkap: pengertian, jenis, penularan, gejala, faktor risiko, dampak, pencegahan, dan layanan kesehatan",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "3",
+      "Isi materi benar secara ilmiah dan mutakhir",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "4",
+      "Contoh dan studi kasus relevan dengan kehidupan remaja di Eks-Karesidenan Pati",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "5",
+      "Informasi layanan kesehatan dan rujukan (UKS, PKPR, Puskesmas) tepat",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "6",
+      "Materi sesuai tahap perkembangan siswa usia 13 sampai 15 tahun",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "7",
+      "Materi tidak mengandung gambar, istilah, atau contoh yang vulgar",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "8",
+      "Materi menghormati nilai agama dan budaya setempat tanpa menghakimi",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "9",
+      "Materi tidak menakut-nakuti dan tidak menimbulkan stigma terhadap orang dengan IMS",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "10",
+      "Materi sensitif disertai penjelasan yang memadai dan dapat didampingi guru",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "11",
+      "Aktivitas mengenali pikiran, perasaan, dan perilaku dirancang dengan tepat",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "12",
+      "Latihan restrukturisasi kognitif (mengganti pikiran keliru dengan pikiran sehat) mudah diikuti siswa",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "13",
+      "Latihan pengambilan keputusan dan menolak ajakan berisiko realistis",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "14",
+      "Lembar kerja (worksheet) sesuai tujuan tiap sesi",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "15",
+      "Aktivitas refleksi dan komitmen pribadi mendorong perubahan sikap",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "16",
+      "Bahasa mudah dipahami siswa SMP",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "17",
+      "Kalimat singkat dan jelas",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "18",
+      "Istilah medis dijelaskan dengan sederhana",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "19",
+      "Ejaan dan tata bahasa benar",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "20",
+      "Urutan materi antar sesi runtut",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "21",
+      "Durasi tiap sesi (sekitar 90 menit) realistis",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "22",
+      "Kuis akhir sesi mengukur tujuan sesi",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "23",
+      "Panduan fasilitator jelas untuk menjalankan sesi",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ]
+  ],
+  "L08": [
+    [
+      "1",
+      "Tata letak rapi dan konsisten di semua layar",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "2",
+      "Warna, huruf, dan ukuran teks nyaman dibaca",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "3",
+      "Ilustrasi dan ikon sesuai untuk remaja dan tidak vulgar",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "4",
+      "Video dan gambar jelas",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "5",
+      "Alur dari masuk sampai menyelesaikan sesi mudah diikuti",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "6",
+      "Menu dan tombol mudah dikenali",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "7",
+      "Petunjuk dan pesan kesalahan jelas",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "8",
+      "Siswa dapat mengetahui progres belajarnya",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "9",
+      "Semua fitur berjalan tanpa galat",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "10",
+      "Aplikasi terbuka dan berpindah layar dengan cepat",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "11",
+      "Materi dan kuesioner tetap dapat dipakai saat offline",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "12",
+      "Data tersimpan dan tersinkron tanpa hilang",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "13",
+      "Aplikasi dapat dipasang dan berjalan di ponsel Android kelas bawah",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "14",
+      "Kuis, worksheet, dan forum mendorong siswa aktif",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "15",
+      "Umpan balik kuis langsung dan informatif",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "16",
+      "Pengingat dan lencana memotivasi tanpa berlebihan",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "17",
+      "Siswa memakai nama samaran; nama asli tidak tampil",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "18",
+      "Forum dimoderasi sebelum tayang",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "19",
+      "Notifikasi tidak memuat kata sensitif di layar kunci",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "20",
+      "Tidak ada iklan dan pelacak pihak ketiga",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "21",
+      "Akses data dibatasi sesuai peran (siswa, guru, peneliti)",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "22",
+      "Guru dapat memantau progres siswa dengan mudah",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "23",
+      "Moderasi forum mudah dilakukan",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ],
+    [
+      "24",
+      "Peneliti dapat mengekspor data dengan lengkap",
+      [
+        "1 · Tidak sesuai",
+        "2 · Kurang sesuai",
+        "3 · Sesuai",
+        "4 · Sangat sesuai"
+      ]
+    ]
+  ],
+  "L09": [
+    [
+      "B1",
+      "Herpes genital disebabkan oleh virus yang sama dengan HIV.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "B2",
+      "Infeksi saluran kemih yang sering dapat menyebabkan Klamidia.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "B3",
+      "Ada obat yang dapat menyembuhkan Gonore.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "B4",
+      "Lebih mudah tertular HIV jika seseorang memiliki IMS lain.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "B5",
+      "Human Papillomavirus (HPV) disebabkan oleh virus yang sama dengan HIV.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "B6",
+      "Melakukan hubungan seks anal meningkatkan risiko tertular Hepatitis B.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "B7",
+      "Segera setelah terinfeksi HIV seseorang akan mengalami luka terbuka pada alat kelaminnya.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "B8",
+      "Ada obat yang dapat menyembuhkan Klamidia.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "B9",
+      "Seorang wanita dengan Herpes genital dapat menularkan infeksi kepada bayinya saat melahirkan.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "B10",
+      "Seorang wanita dapat melihat tubuhnya dan mengetahui jika ia terkena Gonore.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "B11",
+      "Semua IMS disebabkan oleh virus yang sama.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "B12",
+      "Human Papillomavirus (HPV) dapat menyebabkan kutil kelamin.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "B13",
+      "Menggunakan kondom kulit alami (lambskin) dapat melindungi seseorang dari HIV.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "B14",
+      "Human Papillomavirus (HPV) dapat menyebabkan kanker pada wanita.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "B15",
+      "Seorang pria harus melakukan hubungan seks vaginal untuk terkena kutil kelamin.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "B16",
+      "IMS dapat menimbulkan masalah kesehatan yang biasanya lebih serius bagi pria dibanding wanita.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "B17",
+      "Seorang wanita dapat mengetahui bahwa ia terkena Klamidia jika ia memiliki bau tidak sedap dari vaginanya.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "B18",
+      "Jika seseorang positif HIV, tes dapat menunjukkan seberapa parah ia akan sakit.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "B19",
+      "Ada vaksin untuk mencegah seseorang terkena Gonore.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "B20",
+      "Seorang wanita dapat mengetahui dari rasa tubuhnya apakah ia terkena IMS.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "B21",
+      "Seseorang dengan Herpes genital harus memiliki luka terbuka untuk menularkan infeksi kepada pasangannya.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "B22",
+      "Ada vaksin yang dapat mencegah seseorang terkena Klamidia.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "B23",
+      "Seorang pria dapat mengetahui dari rasa tubuhnya apakah ia terkena Hepatitis B.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "B24",
+      "Jika seseorang pernah terkena Gonore, ia akan kebal dari infeksi ulang.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "B25",
+      "Human Papillomavirus (HPV) dapat menyebabkan HIV.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "B26",
+      "Seorang pria dapat melindungi diri dari kutil kelamin dengan mencuci alat kelaminnya setelah berhubungan seks.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "B27",
+      "Ada vaksin yang dapat melindungi seseorang dari Hepatitis B.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "C1",
+      "Saya akan menjauh dari pasien IMS.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "C2",
+      "Saya akan mengikuti rekomendasi pengobatan dokter jika terkena IMS.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "C3",
+      "Saya tidak akan melakukan seks bebas.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "C4",
+      "Saya akan membagikan informasi tentang IMS kepada orang lain.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "C5",
+      "Kebiasaan seks bebas adalah cara penularan IMS.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "C6",
+      "Pengetahuan tentang IMS tidaklah penting menurut saya.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "C7",
+      "Untuk mencegah penularan IMS, penting memperhatikan apa yang dikatakan orang lain terutama keluarga.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "C8",
+      "Membicarakan kesehatan seksual dianggap tidak umum.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "C9",
+      "Penggunaan kondom saat berhubungan seks dapat mencegah penularan IMS.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ],
+    [
+      "C10",
+      "Mengetahui jenis IMS tidaklah penting.",
+      [
+        "1 · Tidak relevan",
+        "2 · Kurang relevan",
+        "3 · Relevan",
+        "4 · Sangat relevan"
+      ]
+    ]
+  ],
+  "L10": [
+    [
+      "1",
+      "Kalimat dalam materi mudah aku pahami"
+    ],
+    [
+      "2",
+      "Istilah kesehatan dijelaskan dengan jelas"
+    ],
+    [
+      "3",
+      "Gambar dan video membantuku memahami materi"
+    ],
+    [
+      "4",
+      "Tulisan di layar cukup besar dan mudah dibaca"
+    ],
+    [
+      "5",
+      "Aku tahu harus menekan apa untuk melanjutkan"
+    ],
+    [
+      "6",
+      "Kuis di akhir sesi sesuai dengan materi"
+    ],
+    [
+      "7",
+      "Pertanyaan kuesioner mudah dipahami"
+    ],
+    [
+      "8",
+      "Aku merasa nyaman membaca materi ini"
+    ],
+    [
+      "9",
+      "Materi tidak membuatku malu atau takut"
+    ],
+    [
+      "10",
+      "Aku merasa aman memakai nama samaran"
+    ],
+    [
+      "11",
+      "Aplikasi berjalan lancar di HP-ku"
+    ],
+    [
+      "12",
+      "Aku ingin melanjutkan sesi berikutnya"
+    ]
+  ],
+  "L12": [
+    [
+      "1",
+      "Materi 8 sesi menambah pengetahuanku tentang kesehatan reproduksi dan IMS"
+    ],
+    [
+      "2",
+      "Materi disampaikan dengan bahasa yang mudah dipahami"
+    ],
+    [
+      "3",
+      "Contoh dan cerita dalam materi dekat dengan kehidupanku"
+    ],
+    [
+      "4",
+      "Materi disampaikan dengan sopan dan tidak membuatku malu"
+    ],
+    [
+      "5",
+      "Aplikasi mudah dipakai"
+    ],
+    [
+      "6",
+      "Kuis dan lencana membuatku semangat belajar"
+    ],
+    [
+      "7",
+      "Pengingat dari aplikasi membantuku mengikuti sesi"
+    ],
+    [
+      "8",
+      "Aku merasa aman karena memakai nama samaran"
+    ],
+    [
+      "9",
+      "Kegiatan sesi menarik dan tidak membosankan"
+    ],
+    [
+      "10",
+      "Lembar kerja membantuku memikirkan keputusan yang sehat"
+    ],
+    [
+      "11",
+      "Diskusi di forum membuatku lebih paham"
+    ],
+    [
+      "12",
+      "Guru pendamping membantu saat aku kesulitan"
+    ],
+    [
+      "13",
+      "Aku lebih yakin bisa menolak ajakan yang berisiko"
+    ],
+    [
+      "14",
+      "Aku tahu ke mana harus mencari informasi dan bantuan kesehatan"
+    ],
+    [
+      "15",
+      "Aku akan menerapkan yang aku pelajari dalam kehidupan sehari-hari"
+    ],
+    [
+      "16",
+      "Aku akan menyarankan aplikasi ini kepada teman"
+    ]
+  ],
+  "L13": [
+    [
+      "1",
+      "Fasilitator membuka sesi dan mengingatkan kesepakatan kelompok"
+    ],
+    [
+      "2",
+      "Fasilitator mengulas sesi sebelumnya atau tugas rumah"
+    ],
+    [
+      "3",
+      "Siswa membuka materi sesi di aplikasi"
+    ],
+    [
+      "4",
+      "Materi inti disampaikan sesuai panduan fasilitator"
+    ],
+    [
+      "5",
+      "Aktivitas CBT atau lembar kerja dilaksanakan"
+    ],
+    [
+      "6",
+      "Ada diskusi atau tanya jawab"
+    ],
+    [
+      "7",
+      "Siswa mengerjakan kuis akhir sesi"
+    ],
+    [
+      "8",
+      "Fasilitator memberi umpan balik"
+    ],
+    [
+      "9",
+      "Refleksi atau rangkuman dilakukan"
+    ],
+    [
+      "10",
+      "Tugas atau kegiatan mandiri minggu berikutnya dijelaskan"
+    ],
+    [
+      "11",
+      "Durasi sesi sesuai rencana (sekitar 90 menit)"
+    ],
+    [
+      "12",
+      "Sesi berjalan tanpa kendala teknis berarti"
+    ]
+  ]
+}

@@ -14,7 +14,7 @@ final class SkoringInstrumen
 {
     /**
      * Kunci jawaban 27 butir adaptasi STD-KQ (1 = Benar, 2 = Salah).
-     * Jawaban 3 (Tidak tahu) atau kosong selalu bernilai 0.
+     * Jawaban 3 (Tidak tahu) bernilai 0. Kosong tetap null.
      *
      * @var array<int, int>
      */
@@ -33,15 +33,21 @@ final class SkoringInstrumen
 
     /**
      * @param  array<int, int|null>  $jawaban  Indeks 1 sampai 27 (atau 0 sampai 26): 1 Benar, 2 Salah, 3 Tidak tahu, null kosong
-     * @return array{scores: list<int>, total: int, category: int}
+     * @return array{scores: list<int|null>, total: int|null, category: int|null}
      */
     public static function skorPengetahuan(array $jawaban): array
     {
         $scores = [];
         $total = 0;
 
+        $jawaban = self::urut($jawaban, 27, 3);
         for ($no = 1; $no <= 27; $no++) {
-            $nilai = $jawaban[$no] ?? $jawaban[$no - 1] ?? null;
+            $nilai = $jawaban[$no - 1];
+            if ($nilai === null) {
+                $scores[] = null;
+
+                continue;
+            }
             $benar = ($nilai === self::KUNCI_STDKQ[$no]) ? 1 : 0;
             $scores[] = $benar;
             $total += $benar;
@@ -56,24 +62,25 @@ final class SkoringInstrumen
 
         return [
             'scores' => $scores,
-            'total' => $total,
-            'category' => $category,
+            'total' => in_array(null, $scores, true) ? null : $total,
+            'category' => in_array(null, $scores, true) ? null : $category,
         ];
     }
 
     /**
      * @param  array<int, int|null>  $jawaban  Indeks 1 sampai 10 (atau 0 sampai 9): Likert 1 sampai 5
-     * @return array{scores: list<int>, total: int, category: int}
+     * @return array{scores: list<int|null>, total: int|null, category: int|null}
      */
     public static function skorSikap(array $jawaban): array
     {
         $scores = [];
         $total = 0;
 
+        $jawaban = self::urut($jawaban, 10, 5);
         for ($no = 1; $no <= 10; $no++) {
-            $nilai = $jawaban[$no] ?? $jawaban[$no - 1] ?? null;
-            if ($nilai === null || $nilai < 1 || $nilai > 5) {
-                $scores[] = 0;
+            $nilai = $jawaban[$no - 1];
+            if ($nilai === null) {
+                $scores[] = null;
 
                 continue;
             }
@@ -93,25 +100,25 @@ final class SkoringInstrumen
 
         return [
             'scores' => $scores,
-            'total' => $total,
-            'category' => $category,
+            'total' => in_array(null, $scores, true) ? null : $total,
+            'category' => in_array(null, $scores, true) ? null : $category,
         ];
     }
 
     /**
      * Menghitung skor SUS (0 sampai 100): ganjil (x - 1), genap (5 - x), jumlahkan, kali 2,5.
      *
-     * @param  list<int>  $butir  Tepat 10 butir bernilai 1 sampai 5
+     * @param  array<int,mixed>  $butir  Tepat 10 butir bernilai 1 sampai 5
      */
     public static function skorSus(array $butir): float
     {
-        if (count($butir) !== 10) {
+        if (! array_is_list($butir) || count($butir) !== 10) {
             throw new InvalidArgumentException('SUS wajib berisi tepat 10 butir.');
         }
 
         $jumlah = 0;
         foreach ($butir as $idx => $nilai) {
-            if ($nilai < 1 || $nilai > 5) {
+            if (! is_int($nilai) || $nilai < 1 || $nilai > 5) {
                 throw new InvalidArgumentException('Nilai butir SUS harus berada antara 1 sampai 5.');
             }
             $nomor = $idx + 1;
@@ -119,5 +126,23 @@ final class SkoringInstrumen
         }
 
         return round($jumlah * 2.5, 2);
+    }
+
+    /** @param array<int,mixed> $raw
+     * @return list<int|null>
+     */
+    private static function urut(array $raw, int $n, int $max): array
+    {
+        ksort($raw);
+        if (count($raw) !== $n || (! array_is_list($raw) && array_keys($raw) !== range(1, $n))) {
+            throw new InvalidArgumentException('Gunakan satu posisi per butir, termasuk nilai kosong.');
+        }
+        foreach ($raw as $nilai) {
+            if ($nilai !== null && (! is_int($nilai) || $nilai < 1 || $nilai > $max)) {
+                throw new InvalidArgumentException('Kode jawaban di luar skala.');
+            }
+        }
+
+        return array_values($raw);
     }
 }

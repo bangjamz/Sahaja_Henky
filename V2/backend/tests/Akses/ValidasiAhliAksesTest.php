@@ -21,7 +21,7 @@ beforeEach(function () {
 
 it('mengembalikan 404 untuk token validasi yang tidak cocok', function () {
     $this->getJson('/api/validasi-ahli/token-salah')->assertNotFound();
-    $this->postJson('/api/validasi-ahli/token-salah', ['scores' => ['b01' => 4]])->assertNotFound();
+    $this->postJson('/api/validasi-ahli/token-salah', ['scores' => array_fill(0, 37, 4)])->assertNotFound();
 });
 
 it('mengizinkan validator membaca lembar validasi dan mengirim skor sekali saja', function () {
@@ -33,7 +33,7 @@ it('mengizinkan validator membaca lembar validasi dan mengirim skor sekali saja'
         ->assertJsonMissingPath('data.token_hash');
 
     $this->postJson("/api/validasi-ahli/{$this->tokenMentah}", [
-        'scores' => ['b01' => 4, 'b02' => 4, 'b03' => 3],
+        'scores' => array_fill(0, 37, 4), 'clarity' => array_fill(0, 37, 'J'),
         'notes' => '[CONTOH] Semua butir relevan untuk siswa SMP.',
     ])
         ->assertOk()
@@ -41,6 +41,6 @@ it('mengizinkan validator membaca lembar validasi dan mengirim skor sekali saja'
 
     // Kirim kedua kali harus ditolak dengan 409 agar penilaian tidak tertimpa.
     $this->postJson("/api/validasi-ahli/{$this->tokenMentah}", [
-        'scores' => ['b01' => 1],
+        'scores' => array_fill(0, 37, 1),
     ])->assertStatus(409);
 });

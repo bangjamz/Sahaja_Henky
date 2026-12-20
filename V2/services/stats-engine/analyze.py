@@ -537,7 +537,7 @@ def analyze_payload(payload: Dict[str, Any]) -> Dict[str, Any]:
         if (int(p.get("kelompok", 0)) == 0) or (int(p.get("jml_sesi_selesai", 0)) >= 6)
     ]
 
-    # 2. Efektivitas (H1, H2, H3) pada sampel lengkap (ITT-komplet) dan Per-Protocol
+    # 2. Efektivitas (H1, H2, H3) pada sampel lengkap (pasangan lengkap) dan Per-Protocol
     def run_eval_subset(rows: List[Dict[str, Any]]) -> Dict[str, Any]:
         if len(rows) < 6:
             return {"status": "data_kurang", "n": len(rows)}
@@ -546,7 +546,11 @@ def analyze_payload(payload: Dict[str, Any]) -> Dict[str, Any]:
         pg_post = np.array([safe_float(p["pg_post"]) for p in rows], dtype=float)
         sk_pre = np.array([safe_float(p["sk_pre"]) for p in rows], dtype=float)
         sk_post = np.array([safe_float(p["sk_post"]) for p in rows], dtype=float)
-        schools = [str(p.get("sekolah", "")) for p in rows]
+        schools = [str(p.get("sekolah") or "") for p in rows]
+        arms = {arm: {sc for sc, g in zip(schools, grp) if g == arm} for arm in set(grp)}
+        if "" in schools or len(arms) != 2 or min(map(len, arms.values())) < 2:
+            return {"status": "klaster_tidak_memadai", "n": len(rows),
+                    "catatan": "Pengaruh sekolah dan intervensi tidak dapat dipisahkan. Sajikan perubahan deskriptif."}
 
         return {
             "n": len(rows),
@@ -604,7 +608,7 @@ def analyze_payload(payload: Dict[str, Any]) -> Dict[str, Any]:
     return {
         "alur_partisipan": {
             "dialokasikan": total_allocated,
-            "memiliki_pretest_itt": len(itt_list),
+            "memiliki_pretest": len(itt_list),
             "lengkap_pre_post": len(complete_pair),
             "memenuhi_per_protocol": len(pp_list),
             "drop_out": max(0, len(itt_list) - len(complete_pair)),

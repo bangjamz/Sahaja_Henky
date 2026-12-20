@@ -1,3 +1,4 @@
+import { headerAuthStaf } from '../auth/authStore'
 import { Kartu, Tombol } from '@sahaja/ui'
 import { ChevronLeft, ChevronRight, Maximize2, Minimize2, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
@@ -31,7 +32,7 @@ export function SesiDanKelas() {
     let batal = false
     async function ambil() {
       try {
-        const res = await fetch(`/api/konten/sesi/${sesiNo}`, { headers: { Accept: 'application/json' } })
+        const res = await fetch(`/api/konten/sesi/${sesiNo}`, { headers: headerAuthStaf() })
         if (!batal && res.ok) {
           setKonten((await res.json()) as DataSesiProyektor)
         }
@@ -80,7 +81,8 @@ export function SesiDanKelas() {
         <div>
           <h1 className="text-title text-text">{t('nav.sesi')}</h1>
           <p className="mt-1 text-small text-text-muted">
-            Kendali Mode Kelas 90 menit (L17) dan Layar Proyektor 16:9 Fullscreen anonim untuk ditembak ke proyektor kelas.
+            Kendali Mode Kelas 90 menit (L17) dan Layar Proyektor 16:9 Fullscreen anonim untuk
+            ditembak ke proyektor kelas.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -143,9 +145,13 @@ export function SesiDanKelas() {
             <table className="w-full border-collapse text-left text-small">
               <thead>
                 <tr className="bg-[#F2F2F2] text-text">
-                  <th className="border border-border px-3 py-2.5 whitespace-nowrap">Nama Samaran</th>
+                  <th className="border border-border px-3 py-2.5 whitespace-nowrap">
+                    Nama Samaran
+                  </th>
                   <th className="border border-border px-3 py-2.5 whitespace-nowrap">Pretest</th>
-                  <th className="border border-border px-3 py-2.5 whitespace-nowrap">Sesi Tuntas</th>
+                  <th className="border border-border px-3 py-2.5 whitespace-nowrap">
+                    Sesi Tuntas
+                  </th>
                   <th className="border border-border px-3 py-2.5 whitespace-nowrap">Kehadiran</th>
                 </tr>
               </thead>
@@ -193,7 +199,11 @@ export function SesiDanKelas() {
                   onClick={() => void toggleFullscreen()}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-white/25 bg-white/10 px-3 py-2 text-sm font-semibold hover:bg-white/20"
                 >
-                  {isFullscreen ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
+                  {isFullscreen ? (
+                    <Minimize2 className="size-4" />
+                  ) : (
+                    <Maximize2 className="size-4" />
+                  )}
                   {isFullscreen ? 'Keluar Fullscreen' : 'Layar Penuh'}
                 </button>
                 <button
@@ -220,11 +230,13 @@ export function SesiDanKelas() {
                 />
               ) : (
                 <p className="max-w-4xl text-xl text-slate-200">
-                  {konten?.summary ?? 'Ikuti panduan langkah pada layar bersama fasilitator kelas. Semua jawaban tampil secara anonim tanpa nama siswa.'}
+                  {konten?.summary ??
+                    'Ikuti panduan langkah pada layar bersama fasilitator kelas. Semua jawaban tampil secara anonim tanpa nama siswa.'}
                 </p>
               )}
               <div className="rounded-xl border border-teal-400/30 bg-teal-900/40 px-5 py-3 text-base text-teal-100">
-                Hasil jajak pendapat anonim kelas (tanpa identitas siswa): <strong>86%</strong> memilih Mitos · <strong>14%</strong> memilih Fakta [CONTOH]
+                Hasil jajak pendapat anonim kelas (tanpa identitas siswa): <strong>86%</strong>{' '}
+                memilih Mitos · <strong>14%</strong> memilih Fakta [CONTOH]
               </div>
             </div>
 

@@ -2,14 +2,18 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Domain\Akses\Akses;
+use App\Enums\Role;
 use App\Http\Controllers\Controller;
 use App\Models\Escalation;
 use App\Models\ForumPost;
 use App\Models\HelpRequest;
 use App\Models\MoodCheckin;
+use App\Models\SchoolClass;
 use App\Models\Student;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Endpoint operasional siswa (S1): Cek Perasaan, tombol Aku ingin bicara dengan guru,
@@ -54,26 +58,54 @@ class AktivitasSiswaController extends Controller
         /** @var Student $siswa */
         $siswa = $request->user();
 
-        $permintaan = HelpRequest::query()->create([
-            'student_id' => $siswa->id,
-            'status' => 'open',
-        ]);
+        return DB::transaction(function () use ($siswa) {
+            Student::whereKey($siswa->id)->lockForUpdate()->firstOrFail();
+            $existing = HelpRequest::where('student_id', $siswa->id)->where('status', 'open')->first();
+            if ($existing) {
+                return response()->json(['data' => ['id' => $existing->id, 'status' => 'open']]);
+            }
+            $permintaan = HelpRequest::query()->create([
+                'student_id' => $siswa->id,
+                'status' => 'open',
+            ]);
 
-        // Otomatis membuat eskalasi tingkat merah (L15) untuk respons Guru BK hari yang sama.
-        Escalation::query()->create([
-            'student_id' => $siswa->id,
-            'source' => 'help_request',
-            'source_id' => $permintaan->id,
-            'level' => 'red',
-            'status' => 'open',
-        ]);
+            // Otomatis membuat eskalasi tingkat merah (L15) untuk respons Guru BK hari yang sama.
+            Escalation::query()->create([
+                'student_id' => $siswa->id,
+                'source' => 'help_request',
+                'source_id' => $permintaan->id,
+                'level' => 'red',
+                'status' => 'open',
+            ]);
 
-        return response()->json([
-            'data' => [
-                'id' => $permintaan->id,
-                'status' => $permintaan->status,
-            ],
-        ], 201);
+            return response()->json([
+                'data' => [
+                    'id' => $permintaan->id,
+                    'status' => $permintaan->status,
+                ],
+            ], 201);
+        });
+    }
+
+    public function bantuanKelas(Request $request, SchoolClass $kelas): JsonResponse
+    {
+        $user = $request->user();
+        abort_unless($user && Akses::punya($user, Role::Counselor, $kelas), 403);
+        $requests = HelpRequest::whereIn('student_id', $kelas->students()->select('id'))->where('status', 'open');
+        if ($request->isMethod('post')) {
+            $id = $request->validate(['id' => 'required|integer'])['id'];
+
+            return DB::transaction(function () use ($id, $requests, $user) {
+                $row = $requests->whereKey($id)->lockForUpdate()->firstOrFail();
+                $data = ['handled_by' => $user->id, 'status' => 'handled', 'handled_at' => now()];
+                $row->update($data);
+                Escalation::where('source', 'help_request')->where('source_id', $row->id)->update($data);
+
+                return response()->json(['ok' => true]);
+            });
+        }
+
+        return response()->json(['data' => $requests->oldest()->get()->map(fn (HelpRequest $h) => ['id' => $h->id, 'kode' => $h->student?->resp_code, 'waktu' => $h->created_at])])->header('Cache-Control', 'no-store');
     }
 
     public function kirimForum(Request $request): JsonResponse
