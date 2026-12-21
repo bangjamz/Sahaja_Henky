@@ -4,6 +4,10 @@ Catatan serah terima antarsesi dan antaralat, dan satu-satunya catatan status ya
 
 ## Keadaan saat ini
 
+21 Desember 2026 • Codex • [Uji staging VPS](panduan/staging-vps-1.5.md) memperbarui catatan akses terdahulu. SSH berhasil, pemulihan dan migrasi di lingkungan terisolasi berhasil. Produksi belum dialihkan. Kandidat 1385b22, 63 tes Laravel dan 271 pemeriksaan lulus.
+
+### Catatan sebelum akses VPS tersedia
+
 21 Desember 2026 • Codex • [Pemeriksaan rilis 1.5](panduan/verifikasi-vps-1.5.md). Nginx lokal, PHP-FPM, kompilasi jalur produksi dan 62 tes backend lulus. Akun deploy belum dapat masuk ke VPS. Belum ada deploy.
 
 21 Desember 2026 • Codex • v1.5. Navigasi siswa tiga tab dengan Belajar di tengah, tindakan khusus saat menjawab, empat tombol per dasbor dan dialog Lainnya. Ketentuan tab lama di dokumen 02 disesuaikan dengan arahan Pak Indra. Tampilan desktop tetap memakai menu samping.
@@ -62,7 +66,7 @@ Cabang fitur/m1-04-pengukuran-sahaja. Duplikat lokal lama di luar perubahan dibi
 
 ## Sedang dikerjakan
 
-Verifikasi rilis pada fitur/m1-04-pengukuran-sahaja tertahan pada autentikasi SSH. Lanjutkan dari pemeriksaan cadangan VPS dan staging setelah akses tersedia.
+Cabang fitur/m1-04-pengukuran-sahaja. Konfirmasi status akun lama dan cakupan fasilitator sebelum rilis. Pemisahan hak database dan izin volume produksi belum diterapkan.
 
 Versi 1.5 selesai di cabang fitur/m1-04-pengukuran-sahaja. Pengujian APK fisik dan staging belum dilakukan.
 
@@ -146,3 +150,5 @@ Uji migrasi pada salinan terisolasi, verifikasi bukti wali dan kesiapan petugas 
 21 Desember 2026 • Codex • v1.5. Kedua build, 17 tugas frontend dan 22 skenario Playwright lulus. Pemeriksaan tambahan dasbor pada 320, 360, 390, 430, 768 dan 1200 piksel. Produksi belum berubah.
 
 21 Desember 2026 • Codex • Uji Nginx lokal dan hak dua peran PostgreSQL terpisah. Pemeriksaan unggahan dan konfigurasi Docker diperbarui. HTTPS 200, SSH ditolak.
+
+21 Desember 2026 • Codex • Pemulihan arsip, migrasi PostgreSQL 17, pemeriksaan rute dan uji peran berhasil pada staging VPS. Lihat panduan/staging-vps-1.5.md.
