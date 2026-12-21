@@ -4,6 +4,10 @@ Catatan serah terima antarsesi dan antaralat, dan satu-satunya catatan status ya
 
 ## Keadaan saat ini
 
+21 Desember 2026 • Codex • Produksi dan demo sudah terpisah dan aktif melalui HTTPS. Beranda baru di kedua situs memakai identitas ruang belajar dan judul dari sesi-v1.2.json. Rilis Docker khusus PHP beranda-2112. Pemeriksaan publik lulus, tanpa perubahan data penelitian.
+
+### Riwayat sebelum pengalihan
+
 21 Desember 2026 • Codex • [Uji staging VPS](panduan/staging-vps-1.5.md) memperbarui catatan akses terdahulu. SSH berhasil, pemulihan dan migrasi di lingkungan terisolasi berhasil. Produksi belum dialihkan. Kandidat 1385b22, 63 tes Laravel dan 271 pemeriksaan lulus.
 
 ### Catatan sebelum akses VPS tersedia
@@ -66,19 +70,7 @@ Cabang fitur/m1-04-pengukuran-sahaja. Duplikat lokal lama di luar perubahan dibi
 
 ## Sedang dikerjakan
 
-Cabang fitur/m1-04-pengukuran-sahaja. Konfirmasi status akun lama dan cakupan fasilitator sebelum rilis. Pemisahan hak database dan izin volume produksi belum diterapkan.
-
-Versi 1.5 selesai di cabang fitur/m1-04-pengukuran-sahaja. Pengujian APK fisik dan staging belum dilakukan.
-
-M1-04 v1.4 selesai lokal. Tersisa pemeriksaan VPS dan uji staging. HTTPS /up 200, akses SSH deploy ditolak.
-
-M1-04 versi 1.3 selesai untuk telaah. Uji terpadu di lingkungan sekolah masih diperlukan.
-
-
-Audit dokumen dan simulasi selesai di folder disertasi. Tidak ada paket implementasi yang diambil. Rincian di bawah merupakan serah terima sebelumnya.
-
-- **Deployment Produksi Awal SAHAJA** | Alat: Antigravity | Cabang: `main` | Tanggal: 10 Desember 2026.
-- Status: **LIVE** di `https://appsahaja.my.id` (S1), `https://appsahaja.my.id/pendamping/` (S2), dan `https://appsahaja.my.id/situs` (S3). Siap diuji langsung di HP/browser, dilanjutkan penyambungan data lapangan, atau build APK/AAB TWA.
+Panduan penggunaan untuk dr. Henky. Rilis beranda selesai.
 
 ## Menunggu keputusan
 
@@ -101,29 +93,12 @@ Usulan sebelumnya dari M0 (13 November 2026) yang masih menunggu konfirmasi:
 
 ## Langkah berikutnya
 
-1. Periksa instalasi VPS, akun dan cadangan asli melalui akses yang sah.
-2. Pulihkan cadangan di staging dan periksa izin siswa serta petugas sebelum membuka tahap.
-3. Uji Nginx, perangkat sekolah, aktivasi dan pemulihan. Cocokkan analisis sebelum rilis.
-
-### Catatan sesi sebelumnya
-
-Uji migrasi pada salinan terisolasi, verifikasi bukti wali dan kesiapan petugas BK, periksa ulang data lama serta pemulihan sesi di perangkat sekolah. Cocokkan protokol versi 1 dengan pengukuran digital.
-
-1. Verifikasi penanganan bantuan L15 dan batasi akses per kelas, kelompok serta waktu.
-2. Pisahkan undangan, izin wali, kesediaan siswa dan penetapan kelompok.
-3. Uji L05, nilai kosong, penomoran butir, penerimaan server dan ekspor ulang.
-4. Terapkan skala ahli 1 sampai 4, alur SUS dan keterlaksanaan. Pisahkan contoh dari penelitian.
-5. Cocokkan keluaran analisis dengan rencana yang disahkan sebelum rilis.
-
-### Daftar lama 10 Desember untuk penelusuran
-
-1. Pak Indra meninjau pratinjau desain khas SAHAJA di `V2/design-preview/index.html` (`siswa.html`, `pendamping.html`, dan `validasi.html`) untuk memberi masukan warna, tata letak Gen Z, dan Dasbor Peneliti.
-2. Pastikan folder `V2/backend/vendor` dan `V2/node_modules` terunduh penuh secara lokal (klik kanan folder `V2` di Finder lalu pilih Keep Downloaded, atau pasang ulang dependensi), lalu jalankan `pnpm cek` dan `pnpm api:tipe` sampai seluruh pemeriksaan hijau.
-3. Komit cabang `fitur/m0-08-moscow-desain-dan-backend` dan buat PR ke `main` setelah `pnpm cek` hijau.
-4. Sambungkan halaman React produksi di `apps/siswa` (beranda Gen Z, Sesi Story Cards, Kuesioner) dan `apps/pendamping` (Dasbor Peneliti 5-tab, Portal Validasi Token, Analisis Statistik, Ekspor Excel) ke endpoint Laravel yang sudah disiapkan (lanjut M1-05, M1-07, M1-02, M1-03).
-5. Tetapkan keputusan penghambat (D1, D2, D4, D10, D11, D16) serta jalankan `gh auth refresh -s workflow` untuk komit `.github/workflows/cek.yml`.
+1. Siapkan akun peneliti produksi dan kelas setelah sekolah serta penugasan dipastikan. Jangan membagikan akun admin.
+2. Atur pembaruan sertifikat demo sebelum 21 Maret 2027.
 
 ## Riwayat
+
+21 Des 2026 • Codex • Beranda produksi dan demo. 64 tes Laravel, 305 pemeriksaan, lima lebar layar dan uji akses publik lulus.
 
 21 Des 2026 • Codex • v1.3, 59 tes Laravel, 236 pemeriksaan. Alur siswa, peneliti, fasilitator, pilot dan L09 diuji lokal. Perubahan skor dari tabel dan Excel dibandingkan. Simulasi lokal tidak dibawa ke produksi.
 

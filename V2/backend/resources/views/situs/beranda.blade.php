@@ -1,465 +1,138 @@
 <!doctype html>
 <html lang="id">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>SAHAJA: Sahabat Remaja Jaga Diri</title>
-  <link rel="icon" type="image/png" href="/favicon.png" />
-  <meta name="description" content="Aplikasi belajar kesehatan remaja yang seru, aman, dan ramah untuk siswa SMP bersama maskot Saja dan Haja." />
-  <style>
-    :root {
-      --bg: #f4f7fc;
-      --surface: #ffffff;
-      --primary: #1d4ed8;
-      --primary-dark: #1e3a8a;
-      --primary-soft: #dbeafe;
-      --accent: #d97706;
-      --accent-soft: #fef3c7;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #dce5f2;
-      --radius: 18px;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    a { text-decoration: none; color: inherit; }
-    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 66px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 20px;
-      color: var(--primary-dark);
-      letter-spacing: -0.02em;
-    }
-    .brand-dot {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #1e3a8a, #2563eb);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-size: 16px;
-      font-weight: 800;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    .nav-links a:hover { color: var(--primary); }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 14px;
-      transition: transform 0.12s ease, background 0.15s ease;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-amber { background: var(--accent); color: #fff; }
-    .btn-amber:hover { background: #b45309; }
-    .btn-outline {
-      background: #fff;
-      color: var(--primary-dark);
-      border: 1.5px solid var(--border);
-    }
-    .btn-outline:hover { background: var(--primary-soft); }
-
-    .hero { padding: 40px 0 28px; }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
-      align-items: center;
-    }
-    .badge {
-      display: inline-block;
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    .hero h1 {
-      margin: 0 0 12px;
-      font-size: clamp(28px, 4.2vw, 42px);
-      line-height: 1.18;
-      letter-spacing: -0.025em;
-    }
-    .hero p {
-      margin: 0 0 22px;
-      font-size: 16px;
-      color: var(--muted);
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .hero-visual {
-      position: relative;
-      border-radius: 24px;
-      overflow: hidden;
-      background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 100%);
-      border: 1px solid var(--border);
-      padding: 20px;
-      box-shadow: 0 12px 30px rgba(29, 78, 216, 0.10);
-    }
-    .stage-bg {
-      width: 100%;
-      height: 160px;
-      object-fit: cover;
-      border-radius: 16px;
-      display: block;
-    }
-    .mascot-row {
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      margin-top: -46px;
-      position: relative;
-      z-index: 2;
-    }
-    .mascot-card {
-      background: #fff;
-      border: 2px solid #fff;
-      border-radius: 18px;
-      padding: 8px;
-      text-align: center;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
-      width: 126px;
-    }
-    .mascot-card img {
-      width: 84px;
-      height: 84px;
-      border-radius: 14px;
-      object-fit: cover;
-      display: block;
-      margin: 0 auto 6px;
-    }
-    .mascot-card strong { display: block; font-size: 14px; color: var(--text); }
-    .mascot-card span { font-size: 12px; color: var(--muted); }
-
-    section { padding: 28px 0; }
-    .section-title {
-      margin: 0 0 6px;
-      font-size: 24px;
-      letter-spacing: -0.02em;
-    }
-    .section-sub {
-      margin: 0 0 20px;
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    .cards-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-    .role-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-    }
-    .role-tag {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    .tag-parent { background: var(--accent-soft); color: #92400e; }
-    .tag-student { background: var(--primary-soft); color: var(--primary-dark); }
-    .role-card h3 { margin: 0 0 8px; font-size: 20px; }
-    .role-card p { margin: 0; font-size: 14px; color: var(--muted); }
-    .role-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-
-    .steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    .step-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-    }
-    .step-num {
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 10px;
-    }
-    .step-box h4 { margin: 0 0 6px; font-size: 16px; }
-    .step-box p { margin: 0; font-size: 14px; color: var(--muted); }
-
-    .sessions-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-    .session-pill {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-    }
-    .session-pill small {
-      display: block;
-      font-weight: 700;
-      color: var(--primary);
-      font-size: 12px;
-      margin-bottom: 4px;
-    }
-    .session-pill strong { font-size: 14px; display: block; line-height: 1.4; }
-
-    .info-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-    .info-panel h3 { margin: 0 0 8px; font-size: 18px; }
-    .info-panel ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
-    .info-panel li { margin-bottom: 6px; }
-
-    footer {
-      margin-top: 24px;
-      padding: 28px 0 40px;
-      background: #ffffff;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .footer-flex {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 16px;
-      align-items: center;
-    }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; font-weight: 600; }
-    .footer-links a:hover { color: var(--primary); }
-
-    @media (max-width: 860px) {
-      .hero-grid, .cards-2, .steps, .info-panel { grid-template-columns: 1fr; }
-      .sessions-grid { grid-template-columns: repeat(2, 1fr); }
-      .nav-links { display: none; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAHAJA | Sahabat Remaja Jaga Diri</title>
+<meta name="description" content="Ruang belajar kesehatan remaja untuk siswa SMP. Masuk ke kelas, baca persetujuan orang tua, atau buka dasbor pendamping.">
+<meta name="theme-color" content="#5536e9">
+<link rel="icon" href="/aset/kuncup.svg">
+<style>
+@font-face{font-family:Jakarta;font-weight:200 800;font-display:swap;src:url(data:font/woff2;base64,{{ base64_encode(file_get_contents(resource_path('fonts/plus-jakarta-sans-latin-wght-normal.woff2'))) }}) format('woff2')}
+:root{--purple:#5536e9;--lime:#d0ff65;--ink:#171837;--paper:#f6f5ff;--muted:#484860;--small:.91rem;--body:1.0625rem;--heading:clamp(2rem,4vw,3.6rem)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:var(--body)/1.6 Jakarta,system-ui,sans-serif}
+a{color:inherit;text-decoration:none;font-weight:700}
+a:hover{text-decoration:underline;text-underline-offset:.3em}
+:focus-visible{outline:3px solid currentColor;outline-offset:5px}
+.wrap{width:min(88%,1160px);margin:auto}
+.stage{background:var(--purple);color:white;overflow:hidden;position:relative;isolation:isolate}
+header,nav,.brand,footer,.action,.staff,summary{display:flex;align-items:center}
+header,footer,summary{justify-content:space-between}
+header{padding-block:26px;position:relative;z-index:1}
+.brand{gap:8px;font-size:1.5rem;letter-spacing:-.035em;font-weight:800}
+.brand svg{width:42px;color:var(--lime)}
+nav,footer{gap:clamp(18px,3vw,48px);font-size:var(--small)}
+.staff,.action{gap:12px;border-radius:100px;padding:11px 21px}
+.staff{border:1px solid #ffffff96}
+.staff:hover{background:#ffffff18}
+.arrow{width:1.25em;height:1.25em}
+.hero{text-align:center;position:relative;padding:clamp(72px,7vw,120px) 0 clamp(100px,10vw,172px);max-width:1680px;margin:auto}
+h1,h2,p{margin:0}
+h1{font-size:clamp(3rem,7.6vw,8rem);line-height:1.04;letter-spacing:-.04em;word-spacing:.05em;font-weight:800}
+h1 span{display:block;color:var(--lime)}
+.hero p{max-width:46ch;margin:26px auto 30px;text-wrap:balance}
+.action{background:var(--lime);color:var(--ink);width:fit-content;margin:auto;padding:17px 30px;font-weight:800;gap:20px;box-shadow:0 5px 0 var(--ink)}
+.action:hover,.staff:hover{text-decoration:none}
+.action:focus-visible{outline-color:white}
+.art{position:absolute;width:22%;top:9%;pointer-events:none;z-index:-1}
+.left{left:0}.right{right:0}
+.wave{display:block;width:100%;position:absolute;bottom:-1px;z-index:-1}
+section.wrap{display:grid;grid-template-columns:40% 1fr;gap:6%;padding-block:clamp(56px,7vw,112px)}
+h2{font-size:var(--heading);line-height:1.1;letter-spacing:-.035em}
+h2 span{display:block;color:var(--purple)}
+section p{color:var(--muted);margin-top:18px;max-width:46ch}
+details{border-bottom:1px solid #d9d9e9}
+summary{cursor:pointer;list-style:none;gap:16px;font-weight:750;padding:22px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:linear-gradient(var(--purple) 0 0) center/14px 2px no-repeat,linear-gradient(var(--purple) 0 0) center/2px 14px no-repeat white;box-shadow:0 0 0 1px #d9d9e9}
+details[open] summary:after{background-size:14px 2px,0 0}
+summary:hover,details[open] summary,details a,footer a:hover{color:var(--purple)}
+details p{margin:0 0 24px}
+details a{text-decoration:underline;text-underline-offset:.2em}
+.tint{background:var(--paper)}
+ol{padding:0;margin:0;counter-reset:item;list-style:none}
+li{display:flex;gap:16px;align-items:center;padding:13px 0;font-weight:650}
+li+li{border-top:1px solid #dedcf1}
+li:before{counter-increment:item;content:counter(item);display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:50%;background:var(--tone);font-weight:800}
+footer{padding-block:36px;flex-wrap:wrap}
+footer strong{margin-right:auto}
+@media(prefers-reduced-motion:no-preference){
+ .action,.arrow{transition:transform 180ms ease-out}
+ .action:hover{transform:translateY(-3px)}
+ a:hover .arrow{transform:translateX(4px)}
+ .art{animation:enter .48s ease-out}
+ @keyframes enter{from{transform:translateY(16px);opacity:0}}
+}
+@media(max-width:960px){
+ header{flex-wrap:wrap;row-gap:18px}
+ nav{order:3;width:100%;justify-content:center}
+ .staff{font-size:var(--small)}
+ .art{top:16%}
+ .hero p{width:58%}
+ section.wrap{grid-template-columns:1fr;gap:26px}
+}
+@media(max-width:680px){
+ header{padding-block:18px}
+ .brand{font-size:1.16rem;gap:4px}
+ .brand svg{width:32px}
+ .staff{padding:9px 14px;gap:6px}
+ nav{font-size:.82rem;gap:10px;justify-content:space-between}
+ .hero{padding:40px 0 54vw}
+ h1{font-size:10.5vw}
+ .hero p{width:86%;margin:22px auto 26px}
+ .art{width:30%;top:auto;bottom:0}
+ .right{right:10%}
+ .left{left:10%}
+ footer{gap:16px}
+ footer strong{width:100%}
+}
+@media(max-width:360px){.staff svg{display:none}nav{flex-wrap:wrap;justify-content:center}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
-      <a href="/" class="brand">
-        <img src="/logo-sertifikat/logo-sahaja.png" alt="Logo SAHAJA" style="width:36px;height:36px;border-radius:10px;object-fit:contain;display:block;" />
-        <span>SAHAJA</span>
-      </a>
-      <nav class="nav-links" aria-label="Navigasi utama">
-        <a href="#mulai">Mulai</a>
-        <a href="#cara-mulai">Cara Pakai</a>
-        <a href="#sesi">8 Topik Seru</a>
-        <a href="/privasi">Privasi</a>
-      </nav>
-      <a href="/siswa/aktivasi" class="btn btn-primary">Masuk Siswa</a>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="hero">
-      <div class="hero-grid">
-        <div>
-          <span class="badge">Teman Belajar Kesehatan Remaja SMP</span>
-          <h1>SAHAJA: Sahabat Remaja Jaga Diri</h1>
-          <p>
-            Ruang belajar kesehatan remaja yang seru, hangat, dan aman untuk siswa SMP. Belajar lewat cerita interaktif, kartu fakta dan mitos, serta kuis ringan bersama maskot Saja dan Haja, tanpa iklan dan tetap menjaga privasimu.
-          </p>
-          <div class="hero-actions">
-            <a href="/siswa/aktivasi" class="btn btn-primary">Aktivasi atau Masuk Siswa</a>
-            <a href="/izin-orangtua" class="btn btn-amber">Izin Orang Tua</a>
-          </div>
-        </div>
-
-        <div class="hero-visual">
-          <img src="/aset/panggung-pesisir.png" alt="Ilustrasi pesisir cerah SAHAJA" class="stage-bg" />
-          <div class="mascot-row">
-            <div class="mascot-card">
-              <img src="/aset/maskot-saja.png" alt="Maskot Saja" />
-              <strong>Saja</strong>
-              <span>Teman Belajar</span>
-            </div>
-            <div class="mascot-card">
-              <img src="/aset/maskot-haja.png" alt="Maskot Haja" />
-              <strong>Haja</strong>
-              <span>Teman Refleksi</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="mulai">
-      <h2 class="section-title">Mulai dari Sini</h2>
-      <p class="section-sub">Pilih pintu masuk untuk siswa SMP atau untuk orang tua yang ingin memberikan persetujuan.</p>
-
-      <div class="cards-2">
-        <article class="role-card">
-          <div>
-            <span class="role-tag tag-student">Untuk Siswa SMP</span>
-            <h3>Buka Aplikasi SAHAJA</h3>
-            <p>
-              Sudah punya kode 6 karakter dari orang tua atau guru? Aktifkan akunmu, pilih nama samaran seru, buat PIN 4 digit, lalu jelajahi 8 topik belajar bersama Saja dan Haja.
-            </p>
-          </div>
-          <div class="role-actions">
-            <a href="/siswa/aktivasi" class="btn btn-primary">Aktivasi atau Masuk dengan PIN</a>
-            <a href="/siswa/" class="btn btn-outline">Buka Beranda</a>
-          </div>
-        </article>
-
-        <article class="role-card">
-          <div>
-            <span class="role-tag tag-parent">Untuk Orang Tua atau Wali</span>
-            <h3>Persetujuan Orang Tua</h3>
-            <p>
-              Berikan izin agar putra/putri Bapak/Ibu dapat mengikuti program belajar kesehatan remaja SAHAJA. Begitu disetujui, kode aktivasi 6 karakter anak langsung tampil di layar.
-            </p>
-          </div>
-          <div class="role-actions">
-            <a href="/izin-orangtua" class="btn btn-amber">Isi Izin Orang Tua Sekarang</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section id="cara-mulai">
-      <h2 class="section-title">Cara Mulai dalam 3 Langkah Mudah</h2>
-      <p class="section-sub">Cukup beberapa menit untuk langsung siap belajar di HP atau komputer.</p>
-
-      <div class="steps">
-        <div class="step-box">
-          <div class="step-num">1</div>
-          <h4>Izin Orang Tua</h4>
-          <p>Orang tua mengisi formulir persetujuan singkat, lalu langsung menerima kode aktivasi 6 karakter untuk diberikan ke anak.</p>
-        </div>
-        <div class="step-box">
-          <div class="step-num">2</div>
-          <h4>Buat Nama Samaran dan PIN</h4>
-          <p>Siswa memasukkan kode 6 karakter, memilih nama samaran keren, dan membuat PIN 4 digit agar privasi tetap terjaga.</p>
-        </div>
-        <div class="step-box">
-          <div class="step-num">3</div>
-          <h4>Jelajahi 8 Sesi Interaktif</h4>
-          <p>Belajar seru lewat kartu cerita, flip card fakta dan mitos, obrolan interaktif, jeda napas tenang, dan kuis ringan.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="sesi">
-      <h2 class="section-title">8 Topik Seru di SAHAJA</h2>
-      <p class="section-sub">Materi singkat dan mudah dipahami untuk menemani masa remaja yang sehat dan percaya diri.</p>
-
-      <div class="sessions-grid">
-        <div class="session-pill"><small>Sesi 1</small><strong>Kenalan dan Rasa Aman Remaja</strong></div>
-        <div class="session-pill"><small>Sesi 2</small><strong>Perubahan Masa Remaja dan Kesehatan Diri</strong></div>
-        <div class="session-pill"><small>Sesi 3</small><strong>Mengenal Kesehatan Reproduksi Remaja</strong></div>
-        <div class="session-pill"><small>Sesi 4</small><strong>Memilah Fakta dan Mitos Kesehatan</strong></div>
-        <div class="session-pill"><small>Sesi 5</small><strong>Berani Mengambil Keputusan Sehat</strong></div>
-        <div class="session-pill"><small>Sesi 6</small><strong>Pertemanan Positif dan Batasan Diri</strong></div>
-        <div class="session-pill"><small>Sesi 7</small><strong>Mengenal Layanan Kesehatan Remaja</strong></div>
-        <div class="session-pill"><small>Sesi 8</small><strong>Komitmen Jaga Diri dan Refleksi</strong></div>
-      </div>
-    </section>
-
-    <section>
-      <div class="info-panel">
-        <div>
-          <h3>Aman dan Ramah untuk Remaja</h3>
-          <ul>
-            <li><strong>Pakai Nama Samaran:</strong> Siswa tidak perlu memasukkan email atau nomor HP saat belajar.</li>
-            <li><strong>Bebas Iklan dan Pelacak:</strong> Tidak ada iklan mengganggu dan tidak membagikan data ke pihak ketiga.</li>
-            <li><strong>Ruang Tanya Terjaga:</strong> Setiap pertanyaan di ruang diskusi diperiksa terlebih dahulu agar tetap sopan dan nyaman.</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Pasang SAHAJA di Layar Utama HP</h3>
-          <ul>
-            <li><strong>HP Android (Chrome):</strong> buka <strong>Aplikasi SAHAJA</strong> -> ketuk titik tiga kanan atas -> pilih <strong>Tambahkan ke Layar Utama (Install App)</strong>.</li>
-            <li><strong>iPhone (Safari):</strong> buka <strong>Aplikasi SAHAJA</strong> -> ketuk ikon Bagikan -> pilih <strong>Tambah ke Layar Utama</strong>.</li>
-            <li>Ringan digunakan di HP dan tetap nyaman dipakai meski sinyal internet sedang lemah.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-flex">
-      <div>
-        <strong>SAHAJA</strong> | Sahabat Remaja Jaga Diri
-      </div>
-      <div class="footer-links">
-        <a href="/siswa/">Aplikasi Siswa</a>
-        <a href="/izin-orangtua">Izin Orang Tua</a>
-        <a href="/privasi">Kebijakan Privasi</a>
-        <a href="/hapus-akun">Hapus Akun</a>
-      </div>
-    </div>
-  </footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs>
+</svg>
+<main>
+<div class="stage">
+<header class="wrap">
+<a class="brand" href="/" aria-label="SAHAJA, beranda">
+<svg aria-hidden="true" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linejoin="round"><path d="M49 85C28 84 10 66 10 37C32 38 50 55 50 85ZM50 85C51 55 69 38 90 37C90 66 72 84 50 85ZM50 14C34 14 34 38 50 38C66 38 66 14 50 14Z"/></svg>SAHAJA</a>
+<nav aria-label="Panduan"><a href="#cara-mulai">Cara mulai</a><a href="#sesi">Topik belajar</a><a href="/izin-orangtua">Izin orang tua</a></nav>
+<a class="staff" href="/pendamping/" aria-label="Pendamping, masuk dasbor fasilitator dan peneliti">Pendamping <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+</header>
+<div class="hero">
+<h1>Sahabat Remaja <span>Jaga Diri</span></h1>
+<p>Kenali perubahan tubuh, jaga batas diri, dan dukung teman dalam delapan sesi belajar di SMP.</p>
+<a class="action" href="/siswa/">Buka ruang siswa <svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></a>
+@include('situs.ilustrasi-beranda')
+</div>
+<svg class="wave" aria-hidden="true" viewBox="0 0 1440 62"><path fill="white" d="M0 14Q330 94 765 35T1440 25V62H0Z"/></svg>
+</div>
+<section class="wrap" id="cara-mulai">
+<div><h2>Baru pertama <span>ikut kelas?</span></h2><p>Siapkan kode aktivasi dari orang tua atau pendamping. Kamu bisa belajar lewat ponsel atau komputer.</p></div>
+<div>
+<details open><summary>Dari mana aku dapat kode?</summary><p>Ajak orang tua atau wali membaca <a href="/izin-orangtua">lembar persetujuan</a>. Jika sekolah sudah membagikan kode, ikuti petunjuk pendamping kelasmu.</p></details>
+<details><summary>Sudah punya kode, lalu bagaimana?</summary><p>Buka <a href="/siswa/aktivasi">aktivasi siswa</a> dan masukkan enam karakter kode. Baca penjelasan kegiatan. Kalau kamu bersedia ikut, pilih nama samaran dan buat PIN. Kamu boleh memilih untuk tidak ikut.</p></details>
+<details><summary>Bagaimana cara masuk lagi?</summary><p>Buka <a href="/siswa/">ruang siswa</a>. Jika diminta masuk lagi, pilih “Masuk PIN” dan gunakan nama samaran serta PIN kamu. Kalau lupa PIN, hubungi pendamping.</p></details>
+<details><summary>Bisa pasang SAHAJA di ponsel?</summary><p>Buka <a href="/siswa/">aplikasi siswa</a>. Di Chrome Android, ketuk menu tiga titik. Di Safari iPhone, ketuk Bagikan. Lalu pilih “Tambahkan ke Layar Utama”.</p></details>
+<details><summary>Di mana guru dan peneliti masuk?</summary><p>Guru, fasilitator, dan peneliti menggunakan <a href="/pendamping/">dasbor pendamping</a>. Menu yang tersedia mengikuti peran masing-masing.</p></details>
+</div>
+</section>
+<div class="tint">
+<section class="wrap" id="sesi">
+<div><h2>Apa yang akan <span>kamu pelajari?</span></h2><p>Mulai dari perubahan tubuh hingga cara mencari bantuan. Setiap sesi dibuka sesuai jadwal kelasmu.</p></div>
+<ol aria-label="Delapan sesi belajar">
+@foreach (json_decode(file_get_contents(resource_path('sesi-v1.2.json')), true, 512, JSON_THROW_ON_ERROR) as $session)
+<li style="--tone:{{ ['#d2ff73','#e1d8ff','#ffc7ba','#a2edee','#ffe0a2','#b4dbff','#ffcced','#c5f6db'][$loop->index % 8] }}">{{ $session['title'] }}</li>
+@endforeach
+</ol>
+</section>
+</div>
+</main>
+<footer class="wrap"><strong>SAHAJA · Sahabat Remaja Jaga Diri</strong><a href="/privasi">Kebijakan privasi</a><a href="/hapus-akun">Hapus akun</a></footer>
 </body>
 </html>
