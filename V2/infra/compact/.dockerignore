@@ -1,0 +1,5 @@
+*
+!run.py
+!nginx.conf
+!hba.conf
+!Dockerfile

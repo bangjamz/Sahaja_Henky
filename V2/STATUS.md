@@ -4,6 +4,10 @@ Catatan serah terima antarsesi dan antaralat, dan satu-satunya catatan status ya
 
 ## Keadaan saat ini
 
+22 Desember 2026 • Codex • [Dua kontainer SAHAJA](infra/compact/README.md) aktif. Gunakan konfigurasi compact. Jangan aktifkan Compose lama pada volume yang sama. Produksi kosong, demo berisi program latihan awal dan 100 peserta sintetis pada program terpisah. Kontrol sintetis hanya punya data pengukuran, keputusan metode pengukuran asli tetap mengikuti protokol.
+
+### Sebelum konsolidasi
+
 21 Desember 2026 • Codex • Web guard-2112 aktif pada demo dan produksi. Login terpisah dari navigasi. Verifikasi profil staf melalui API sebelum membuka rute internal. Demo melayani halaman masuk dan aset tanpa dialog Basic, API data tetap memerlukan sesi. Formulir pendaftaran wali demo tetap diblokir. Gunakan /pendamping/masuk untuk login satu tahap.
 
 
@@ -134,6 +138,8 @@ Uji migrasi pada salinan terisolasi, verifikasi bukti wali dan kesiapan petugas 
 5. Tetapkan keputusan penghambat (D1, D2, D4, D10, D11, D16) serta jalankan `gh auth refresh -s workflow` untuk komit `.github/workflows/cek.yml`.
 
 ## Riwayat
+
+22 Desember 2026 • Codex • Dua kontainer sehat. Uji login, pemisahan hak akses, mulai ulang demo, analisis dan Excel 100 pasangan lulus. Cadangan terenkripsi disalin ke Drive privat dan dicocokkan SHA-256.
 
 21 Des 2026 • Codex • 13 tes pendamping lulus. Chromium 390 dan 1250 px, delapan jalur tamu per situs. Admin produksi menuju Beranda, peneliti dan fasilitator demo menuju ruang masing-masing.
 
