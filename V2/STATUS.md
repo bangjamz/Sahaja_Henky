@@ -4,6 +4,8 @@ Catatan serah terima antarsesi dan antaralat, dan satu-satunya catatan status ya
 
 ## Keadaan saat ini
 
+21 Desember 2026 • Codex • v1.5. Navigasi siswa tiga tab dengan Belajar di tengah, tindakan khusus saat menjawab, empat tombol per dasbor dan dialog Lainnya. Ketentuan tab lama di dokumen 02 disesuaikan dengan arahan Pak Indra. Tampilan desktop tetap memakai menu samping.
+
 Diperbarui oleh Codex pada 21 Desember 2026. Versi 1.4 menambahkan draf terenkripsi, pemulihan nomor terakhir, perbaikan dasbor dan pemeriksaan rilis. [Laporan pengujian](panduan/rilis-1.4.md). Produksi belum berubah.
 
 Versi pengembangan 1.3 • 21 Desember 2026. Dasbor per peran, tahap per kelas, verifikasi izin, penarikan, undangan ahli, L10 sampai L14, progres belajar, tabel berpasangan dan ekspor. Pengujian lokal dengan data rekaan. Produksi belum berubah.
@@ -57,6 +59,8 @@ Cabang fitur/m1-04-pengukuran-sahaja. Duplikat lokal lama di luar perubahan dibi
 - Berkas belum terlacak dari sesi sebelumnya (tidak disentuh): `.github/` dan sekitar 145 berkas duplikat berakhiran ` 2.*`.
 
 ## Sedang dikerjakan
+
+Versi 1.5 selesai di cabang fitur/m1-04-pengukuran-sahaja. Pengujian APK fisik dan staging belum dilakukan.
 
 M1-04 v1.4 selesai lokal. Tersisa pemeriksaan VPS dan uji staging. HTTPS /up 200, akses SSH deploy ditolak.
 
@@ -134,3 +138,5 @@ Uji migrasi pada salinan terisolasi, verifikasi bukti wali dan kesiapan petugas 
 | 20 Des 2026 | Codex | Audit sumber dan uji sintetis fungsi PHP. Kunci yang sama menghasilkan 27 dan 16. Simulasi terpisah di folder disertasi, 06 Audit SAHAJA 20 Des 2026. pnpm cek dan pengujian produksi tidak dijalankan. |
 
 21 Desember 2026 • Codex • v1.4. pnpm cek dan build lulus pada salinan bersih, 61 tes Laravel, 255 pemeriksaan, 22 tes Chromium lulus. Pemulihan simulasi dan migrasi lokal dari main berhasil.
+
+21 Desember 2026 • Codex • v1.5. Kedua build, 17 tugas frontend dan 22 skenario Playwright lulus. Pemeriksaan tambahan dasbor pada 320, 360, 390, 430, 768 dan 1200 piksel. Produksi belum berubah.

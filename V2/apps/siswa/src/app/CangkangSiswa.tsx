@@ -40,13 +40,13 @@ export function CangkangSiswa() {
       <PitaOffline teks={t('umum.offline')} />
       <Cangkang
         merek={
-          <span className="inline-flex items-center gap-2 text-heading text-primary-strong">
+          <span className="inline-flex items-center gap-2 text-[23px] font-bold tracking-tight">
             <img
-              src={`${import.meta.env.BASE_URL}aset/logo-sahaja.png`}
-              alt="Logo SAHAJA"
+              src={`${import.meta.env.BASE_URL}aset/kuncup.svg`}
+              alt=""
               className="size-8 shrink-0 rounded-lg object-contain"
             />
-            <span>{t('aplikasi.nama')}</span>
+            <span>sahaja</span>
           </span>
         }
         panelKonteks={
@@ -94,14 +94,14 @@ export function CangkangSiswa() {
               <LifeBuoy aria-hidden className="size-5" />
               <span className="sr-only">{t('cangkang.bantuan')}</span>
             </Tautan>
-            <Tautan href="/notifikasi" className={kelasAksi}>
+            <Tautan href="/notifikasi" className={kelasAksi + ' mobile-secondary'}>
               <Bell aria-hidden className="size-5" />
               <span className="sr-only">{t('cangkang.notifikasi')}</span>
             </Tautan>
             <Tautan
               href="/aku"
               title="Akun"
-              className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-strong text-on-primary transition hover:opacity-90"
+              className="mobile-secondary inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-primary-strong text-on-primary transition hover:opacity-90"
             >
               <User aria-hidden className="size-5" />
               <span className="sr-only">{t('nav.aku')}</span>

@@ -2,3 +2,25 @@
 @import '@sahaja/ui/gaya.css';
 
 @source './';
+
+@media (max-width: 599px) {
+  [data-cangkang]:has(.activity-frame) header,
+  [data-cangkang]:has(.focus-mode) [data-nav='bawah'] {
+    display: none;
+  }
+  [data-cangkang] main:has(.activity-frame) {
+    padding: 0;
+  }
+  .activity-frame {
+    display: block;
+  }
+  [data-cangkang] .activity-frame.library {
+    height: calc(100dvh - 74px - env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (max-width: 599px) {
+  [data-cangkang] header .mobile-secondary {
+    display: none;
+  }
+}

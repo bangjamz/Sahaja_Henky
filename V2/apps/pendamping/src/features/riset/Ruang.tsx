@@ -1,5 +1,5 @@
 import { Diagram, Studio, safeBody, type Lesson, type Model } from './Studio'
-import { Settings, ShieldCheck } from 'lucide-react'
+import { Settings, ShieldCheck, Ellipsis, X, Home } from 'lucide-react'
 import { ambilProfilStaf } from '../auth/authStore'
 import { useRef, useEffect, useState, type FormEvent } from 'react'
 import {
@@ -182,6 +182,7 @@ export function Ruang() {
     [code, pin] = useState(''),
     [editing, E] = useState(false)
   const [compact, setCompact] = useState(() => localStorage.getItem('sahaja.compact') === '1')
+  const sheet = useRef<HTMLDialogElement>(null)
   const generation = useRef(0)
   const profile = ambilProfilStaf()
   const admin = profile?.is_super_admin || profile?.roles.some((r) => r.role === 'program_admin')
@@ -276,6 +277,11 @@ export function Ruang() {
   const k = cls,
     programs = data.classes.filter((x, i, a) => a.findIndex((g) => g.program === x.program) === i),
     classes = data.classes.filter((x) => x.program === k.program)
+  const mainTabs = staff ? [0, 1, 5] : [0, 2, 3]
+  const extras = sections
+    .map((_, i) => i)
+    .filter((i) => !mainTabs.includes(i) && (staff || i < 4 || i === 7))
+  const tabLabels = ['Beranda', 'Peserta', 'Sesi', 'Materi', '', 'Analisis']
   const students = k.students,
     ready = students.filter((s) => s.ready),
     stage = k.stage,
@@ -298,6 +304,7 @@ export function Ruang() {
     window.history.replaceState(null, '', '?kelas=' + id)
   }
   function nav(i: number) {
+    sheet.current?.close()
     if (i !== view) {
       resetPanel()
       A(undefined)
@@ -376,6 +383,61 @@ export function Ruang() {
   )
   return (
     <div className={'rd ' + (collapsed ? 'compact' : '')}>
+      <nav className="phone-tabs" aria-label="Navigasi pendamping">
+        {mainTabs.map((i) => {
+          const Icon = i === 0 ? Home : (icons[i] ?? Activity)
+          return (
+            <button key={i} aria-current={view === i ? 'page' : undefined} onClick={() => nav(i)}>
+              <span>
+                <Icon size={22} aria-hidden />
+              </span>
+              {tabLabels[i]}
+            </button>
+          )
+        })}
+        <button
+          aria-haspopup="dialog"
+          aria-current={extras.includes(view) ? 'page' : undefined}
+          onClick={() => sheet.current?.showModal()}
+        >
+          <span>
+            <Ellipsis size={24} aria-hidden />
+          </span>
+          Lainnya
+        </button>
+      </nav>
+      <dialog
+        className="phone-sheet"
+        aria-labelledby="more-title"
+        ref={sheet}
+        onPointerDown={(e) => {
+          if (e.target === e.currentTarget) sheet.current?.close()
+        }}
+      >
+        <section>
+          <div className="flexrow">
+            <h2 id="more-title">Lainnya</h2>
+            <button onClick={() => sheet.current?.close()} aria-label="Tutup menu">
+              <X size={21} />
+            </button>
+          </div>
+          {extras.map((i) => {
+            const Icon = icons[i] ?? Activity
+            return (
+              <button
+                className="option"
+                key={i}
+                aria-current={view === i ? 'page' : undefined}
+                onClick={() => nav(i)}
+              >
+                <Icon size={21} />
+                {sections[i]}
+                {view === i && <Check size={18} />}
+              </button>
+            )
+          })}
+        </section>
+      </dialog>
       <aside>
         <div className="logo">
           <svg

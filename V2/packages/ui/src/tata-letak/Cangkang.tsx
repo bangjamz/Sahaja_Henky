@@ -6,6 +6,7 @@ export interface ItemNav {
   ke: string
   label: string
   ikon: LucideIcon
+  utama?: boolean
   /** Jumlah yang menunggu, misalnya antrean moderasi. Selalu tampil sebagai angka, bukan hanya titik warna. */
   jumlah?: number
 }
@@ -219,7 +220,7 @@ export function Cangkang({
         </div>
       </div>
 
-      {/* Bilah bawah: di bawah 600 px - Biru SMP solid (terang) dan Midnight Neon (mode malam) */}
+      {/* Bilah bawah ponsel */}
       <nav
         aria-label={label.navUtama}
         data-nav="bawah"
@@ -236,6 +237,7 @@ export function Cangkang({
               className={cx(
                 'sahaja-nav-bawah-item flex min-h-16 flex-1 flex-col items-center justify-center gap-1 text-label transition duration-(--sj-motion-fast) ease-standard',
                 sedangAktif && 'sahaja-nav-bawah-aktif',
+                item.utama && 'sahaja-nav-utama',
               )}
             >
               <span className="relative">

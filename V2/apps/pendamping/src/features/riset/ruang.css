@@ -368,6 +368,54 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+.rd nav.phone-tabs {
+  display: none;
+}
+.rd dialog.phone-sheet {
+  inset: auto 0 0;
+  margin: auto auto 0;
+  width: min(100%, 560px);
+  max-width: 100%;
+  max-height: 86dvh;
+  padding: 0;
+  border: 0;
+  border-radius: 24px 24px 0 0;
+  color: var(--ink);
+  background: white;
+}
+.rd .phone-sheet::backdrop {
+  background: rgba(18, 25, 57, 0.38);
+}
+.rd .phone-sheet section {
+  padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+}
+.rd .phone-sheet .flexrow {
+  margin-bottom: 8px;
+}
+.rd .phone-sheet h2 {
+  margin: 0;
+}
+.rd .phone-sheet .option {
+  display: flex;
+  width: 100%;
+  min-height: 55px;
+  justify-content: flex-start;
+  gap: 15px;
+  border: none;
+  font-size: 16px;
+}
+.rd .phone-sheet .option svg {
+  color: var(--accent);
+}
+.rd .phone-sheet .option[aria-current] {
+  background: var(--pale);
+}
+.rd .phone-sheet .option svg:nth-child(2) {
+  margin-left: auto;
+}
+body:has(.phone-sheet[open]) {
+  overflow: hidden;
+}
 @media (max-width: 650px) {
   .rd main {
     margin: 0;
@@ -384,26 +432,54 @@
   }
   .rd aside,
   .rd.compact aside {
+    display: none;
+  }
+  .rd nav.phone-tabs {
+    position: fixed;
     inset: auto 0 0;
-    width: 100%;
-    padding: 6px;
-    overflow: auto;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    padding: 5px max(4px, env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom, 0px))
+      max(4px, env(safe-area-inset-left));
+    background: #fff;
     border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 20px #1723420a;
   }
-  .rd nav {
+  .rd nav.phone-tabs button {
     display: flex;
-    justify-content: space-around;
-    min-width: max-content;
-  }
-  .rd nav button {
-    font-size: 10px;
     flex-direction: column;
-    gap: 4px;
-    padding: 7px;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 60px;
+    padding: 0;
+    font-size: 12px;
+    color: var(--muted);
   }
-  .rd nav button span,
-  .rd.compact nav button span {
-    display: block;
+  .rd nav.phone-tabs span {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 30px;
+    border-radius: 20px;
+  }
+  .rd nav.phone-tabs button[aria-current] {
+    color: var(--accent);
+    font-weight: 800;
+  }
+  .rd nav.phone-tabs button[aria-current] span {
+    background: var(--pale);
+  }
+  .rd header {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .rd .inner {
+    padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+  }
+  .rd :is(input, select, textarea, button) {
+    scroll-margin-bottom: 100px;
   }
   .rd .metrics {
     gap: 8px;
@@ -414,7 +490,6 @@
   }
   .rd .inner {
     padding-top: 22px;
-    padding-bottom: 100px;
   }
   .rd header {
     justify-content: space-between;

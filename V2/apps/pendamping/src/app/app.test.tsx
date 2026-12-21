@@ -9,8 +9,8 @@ function buka(jalur: string) {
 }
 
 describe('cangkang pendamping', () => {
-  it('bilah bawah fasilitator berisi lima tujuan sesuai dokumen 02', () => {
-    expect(navUtama.map((n) => n.ke)).toEqual(['/', '/sesi', '/kelas', '/moderasi', '/lainnya'])
+  it('bilah bawah fasilitator berisi empat tujuan utama', () => {
+    expect(navUtama.map((n) => n.ke)).toEqual(['/', '/sesi', '/kelas', '/lainnya'])
   })
 
   it('setiap tujuan navigasi punya rute', () => {

@@ -9,8 +9,8 @@ function buka(jalur: string) {
 }
 
 describe('cangkang siswa', () => {
-  it('bilah bawah ponsel berisi empat tab sesuai dokumen 02', () => {
-    expect(navUtama.map((n) => n.ke)).toEqual(['/', '/belajar', '/forum', '/aku'])
+  it('bilah bawah ponsel berisi tiga tab dengan Belajar di tengah', () => {
+    expect(navUtama.map((n) => n.ke)).toEqual(['/', '/belajar', '/aku'])
   })
 
   it('setiap tujuan navigasi punya rute', () => {

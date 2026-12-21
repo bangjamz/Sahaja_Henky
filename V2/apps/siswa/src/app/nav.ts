@@ -2,12 +2,11 @@ import type { ItemNav, KelompokNav } from '@sahaja/ui'
 import { Award, BookOpen, Home, LifeBuoy, MessagesSquare, NotebookPen, Settings, User } from 'lucide-react'
 import { t } from '../teks'
 
-// Ponsel: empat tab. Jurnalku, lencana, sertifikat, dan pengaturan ada di dalam Aku (dokumen 02 bagian 3.2).
+// Tiga tujuan utama di ponsel. Bantuan tetap tersedia di bilah atas.
 export const navUtama: ItemNav[] = [
   { ke: '/', label: t('nav.beranda'), ikon: Home },
-  { ke: '/belajar', label: t('nav.belajar'), ikon: BookOpen },
-  { ke: '/forum', label: t('nav.forum'), ikon: MessagesSquare },
-  { ke: '/aku', label: t('nav.aku'), ikon: User },
+  { ke: '/belajar', label: t('nav.belajar'), ikon: BookOpen, utama: true },
+  { ke: '/aku', label: 'Aku', ikon: User },
 ]
 
 // Desktop: sidebar memunculkan tujuan yang di ponsel tersimpan di dalam Aku (dokumen 02 bagian 3.3).

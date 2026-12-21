@@ -27,7 +27,17 @@ dr. Henky Yoga Prasetya · Doktor Kesehatan Masyarakat · Universitas Negeri Sem
 | 06 · Minggu 1 sampai 8 | Fasilitator mendampingi kelas intervensi. Kelas kontrol mengikuti kegiatan biasa. | Catatan per sesi L14 dan lembar observasi L13 terpisah. |
 | 07 · Minggu 9 | Lakukan pengukuran akhir, lalu SUS dan respons pengguna pada kelompok intervensi. | Pasangkan data awal dan akhir dengan kode yang sama. Periksa data hilang sebelum analisis. |
 
-## Ruang pendamping · v1.4
+## Navigasi ponsel · v1.5
+
+| Peran | Bilah bawah |
+| --- | --- |
+| Siswa | Beranda · **Belajar** · Aku |
+| Peneliti | Beranda · Peserta · Analisis · Lainnya |
+| Fasilitator | Beranda · Sesi · Materi · Lainnya |
+
+Ketuk buku di tengah untuk membuka kegiatan sesuai tahap kelas. Saat siswa menjawab pertanyaan, bilah bawah beralih ke **Kembali**, **Lewati** dan **Lanjut**. Menu **Lainnya** mengikuti hak akses. Di komputer, gunakan menu samping.
+
+## Ruang pendamping
 
 ![Contoh dasbor peneliti dengan tahap per kelas](V2/panduan/peneliti.png)
 

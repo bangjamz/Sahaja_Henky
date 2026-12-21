@@ -54,11 +54,10 @@ export const navSamping: KelompokNav[] = [
   },
 ]
 
-// Bilah bawah ponsel untuk fasilitator: Beranda, Sesi, Kelas, Moderasi, Lainnya (dokumen 02 bagian 3.5).
+// Moderasi tersedia dari Lainnya.
 export const navUtama: ItemNav[] = [
   { ke: '/', label: t('nav.beranda'), ikon: Home },
   { ke: '/sesi', label: t('nav.sesi_pendek'), ikon: BookOpenCheck },
   { ke: '/kelas', label: t('nav.kelas_pendek'), ikon: Users },
-  { ke: '/moderasi', label: t('nav.moderasi'), ikon: ShieldCheck },
   { ke: '/lainnya', label: t('nav.lainnya'), ikon: MoreHorizontal },
 ]
