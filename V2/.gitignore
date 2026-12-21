@@ -10,3 +10,17 @@ test-results/
 !.env.example
 infra/.env
 .DS_Store
+*.keystore
+*.jks
+*.apk
+*.aab
+apps/*/twa/app/
+apps/*/twa/build/
+apps/*/twa/gradle/
+apps/*/twa/.gradle/
+apps/*/twa/gradlew
+apps/*/twa/gradlew.bat
+apps/*/twa/build.gradle
+apps/*/twa/gradle.properties
+apps/*/twa/settings.gradle
+apps/*/twa/assetlinks.json

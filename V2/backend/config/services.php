@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'twa_sha256_fingerprints' => array_values(array_filter(array_map(
+        'trim',
+        explode(',', (string) env('SAHAJA_TWA_SHA256_FINGERPRINTS', ''))
+    ))),
+
 ];

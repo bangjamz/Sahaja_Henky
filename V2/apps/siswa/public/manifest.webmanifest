@@ -1,20 +1,33 @@
 {
+  "id": "/siswa/",
   "name": "SAHAJA: Sahabat Remaja Jaga Diri",
   "short_name": "SAHAJA",
-  "description": "Aplikasi belajar kesehatan remaja 8 sesi yang aman dan ramah untuk siswa SMP.",
-  "start_url": "/",
-  "scope": "/",
+  "description": "Ruang belajar kesehatan remaja 8 sesi yang aman dan ramah untuk siswa SMP.",
+  "start_url": "/siswa/",
+  "scope": "/siswa/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F7F9FB",
-  "theme_color": "#006766",
+  "background_color": "#F4F5FA",
+  "theme_color": "#5635EC",
   "lang": "id",
   "icons": [
     {
-      "src": "/aset/maskot-saja.png",
+      "src": "/siswa/aset/kuncup-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/siswa/aset/kuncup-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/siswa/aset/kuncup-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

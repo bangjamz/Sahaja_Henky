@@ -4,6 +4,8 @@ Catatan serah terima antarsesi dan antaralat, dan satu-satunya catatan status ya
 
 ## Keadaan saat ini
 
+22 Desember 2026 • Antigravity • Perbaikan PWA ruang siswa (`/siswa/` di `apps/siswa/index.html`, `src/main.tsx`, `public/manifest.webmanifest`, `public/sw.js` cache `sahaja-s1-v2`, ikon Kuncup 192/512/maskable/apple-touch-icon, `twa/twa-manifest.json`, dan `backend/config/services.php` untuk env `SAHAJA_TWA_SHA256_FINGERPRINTS`) selesai dan lulus uji lokal (`tsc`, `eslint`, `vitest`, `cek-teks` 81 berkas, `pint`, `vite build` basis `/siswa/`). APK dan AAB TWA bertanda tangan (`SAHAJA-Siswa-v1.5.0-signed.apk`, 1,7 MB; `SAHAJA-Siswa-v1.5.0-bundle.aab`, 1,8 MB) selesai dibangun dengan Bubblewrap 1.28.1 dan terverifikasi `apksigner` skema v2 dan v3 memakai keystore lokal di luar Git (`SAHAJA_KEYSTORE_RAHASIA_LOKAL/`, `chmod 600`, SHA-256 sertifikat `6F:30:42:67:42:76:97:6F:E4:D8:61:74:17:2C:5B:48:4D:69:9D:58:6E:FC:DF:8C:D2:23:BB:53:F7:9C:D3:E4`). Produksi VPS belum diubah; belum diuji di HP Android fisik dan iPhone Safari.
+
 22 Desember 2026 • Codex • [Dua kontainer SAHAJA](infra/compact/README.md) aktif. Gunakan konfigurasi compact. Jangan aktifkan Compose lama pada volume yang sama. Produksi kosong, demo berisi program latihan awal dan 100 peserta sintetis pada program terpisah. Kontrol sintetis hanya punya data pengukuran, keputusan metode pengukuran asli tetap mengikuti protokol.
 
 ### Sebelum konsolidasi

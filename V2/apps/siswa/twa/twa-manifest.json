@@ -4,24 +4,41 @@
   "name": "SAHAJA",
   "launcherName": "SAHAJA",
   "display": "standalone",
-  "themeColor": "#006766",
+  "themeColor": "#5635EC",
+  "themeColorDark": "#1E1B4B",
   "navigationColor": "#FFFFFF",
-  "backgroundColor": "#F7F9FB",
+  "navigationColorDark": "#0F172A",
+  "navigationDividerColor": "#E2E8F0",
+  "navigationDividerColorDark": "#1E293B",
+  "backgroundColor": "#F4F5FA",
   "enableNotifications": true,
   "startUrl": "/siswa/",
-  "iconUrl": "https://appsahaja.my.id/aset/maskot-saja.png",
-  "maskableIconUrl": "https://appsahaja.my.id/aset/maskot-saja.png",
-  "appVersionName": "0.2.0",
-  "appVersionCode": 2,
+  "iconUrl": "https://appsahaja.my.id/siswa/aset/kuncup-512.png",
+  "maskableIconUrl": "https://appsahaja.my.id/siswa/aset/kuncup-maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
   "signingKey": {
     "path": "./android.keystore",
     "alias": "sahaja-siswa"
   },
-  "webManifestUrl": "https://appsahaja.my.id/manifest.webmanifest",
+  "appVersion": "1.5.0",
+  "appVersionName": "1.5.0",
+  "appVersionCode": 3,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://appsahaja.my.id/siswa/manifest.webmanifest",
   "fallbackType": "customtabs",
   "features": {
     "locationDelegation": {
       "enabled": false
     }
-  }
+  },
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://appsahaja.my.id/siswa/",
+  "minSdkVersion": 24,
+  "orientation": "portrait"
 }

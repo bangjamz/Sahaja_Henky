@@ -2,19 +2,18 @@
 
 SAHAJA memakai satu basis kode Web PWA (`apps/siswa` dan `apps/pendamping`) yang dibungkus menjadi APK dan AAB Android menggunakan Trusted Web Activity (TWA) sesuai keputusan T1.
 
-## 1. Prasyarat sebelum membuat APK/AAB produksi
+## 1. Prasyarat sebelum membuat APK dan AAB produksi
 
-1. Domain HTTPS sudah aktif di VPS Hostinger (misalnya `app.sahaja.id` untuk S1 dan `pendamping.sahaja.id` untuk S2, menunggu keputusan D2).
-2. Java JDK 17 ke atas dan Android Command Line Tools (Bubblewrap dapat mengunduh otomatis saat pertama kali dijalankan).
+1. Domain HTTPS aktif di VPS (`https://appsahaja.my.id/siswa/` untuk S1).
+2. Java JDK 17 dan Android Command Line Tools (otomatis dipasang Bubblewrap di `~/.bubblewrap/`).
+3. Keystore penandatanganan rilis disimpan di luar repo Git (dengan izin `chmod 600` dan cadangan aman terpisah). Jangan pernah menyimpan berkas `*.keystore` atau kata sandinya di dalam repositori.
 
-## 2. Langkah membuat APK dan AAB
+## 2. Langkah membuat APK dan AAB bertanda tangan
 
-1. Masuk ke folder TWA aplikasi yang diinginkan:
-   - Siswa S1: `cd V2/apps/siswa/twa`
-   - Pendamping S2: `cd V2/apps/pendamping/twa`
-2. Sesuaikan nilai `host`, `iconUrl`, dan `webManifestUrl` di `twa-manifest.json` bila domain final berbeda dari contoh.
-3. Jalankan perintah build Bubblewrap:
-   - `npx @bubblewrap/cli update`
-   - `npx @bubblewrap/cli build`
-4. Keluaran `app-release-signed.apk` (untuk uji langsung di HP Android) dan `app-release-bundle.aab` (untuk unggah Google Play Console) terbentuk di folder `twa/`.
-5. Ambil sidik jari SHA-256 keystore (`npx @bubblewrap/cli fingerprint list`) lalu masukkan ke konfigurasi server agar `/.well-known/assetlinks.json` (dilayani `SitusController::assetLinks`) lolos verifikasi layar penuh tanpa bilah alamat Chrome.
+1. Pastikan `twa-manifest.json` mengarah ke `host: "appsahaja.my.id"`, `startUrl: "/siswa/"`, `webManifestUrl: "https://appsahaja.my.id/siswa/manifest.webmanifest"`, dan ikon Kuncup 512 px.
+2. Bangun proyek Android TWA dan tanda tangani rilis dengan Bubblewrap memakai keystore dari folder rahasia lokal:
+   - `pnpm dlx @bubblewrap/cli update --skipVersionUpgrade`
+   - `pnpm dlx @bubblewrap/cli build`
+3. Verifikasi tanda tangan APK dengan `apksigner verify --verbose app-release-signed.apk`.
+4. Ambil sidik jari SHA-256 sertifikat (`keytool -list -v -keystore <keystore>`) lalu masukkan ke variabel lingkungan server `SAHAJA_TWA_SHA256_FINGERPRINTS` pada kontainer produksi agar `https://appsahaja.my.id/.well-known/assetlinks.json` (dilayani `SitusController::assetLinks`) lolos verifikasi layar penuh tanpa bilah alamat Chrome.
+5. Uji APK di perangkat Android fisik terlebih dahulu sebelum dibagikan ke sekolah. Pastikan siswa tetap dapat memakai tautan web `https://appsahaja.my.id/siswa/` bila tidak memasang APK.
