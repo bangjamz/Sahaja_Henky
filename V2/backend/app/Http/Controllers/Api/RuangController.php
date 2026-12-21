@@ -89,6 +89,7 @@ final class RuangController
             $before = $k->research_stage ?? config('riset.kelas.'.$k->id);
             $idx = array_search($before, $flow, true);
             abort_unless($before === ($d['previous'] ?? null) && ($flow[$before === null ? 0 : ($idx === false ? -1 : $idx + 1)] ?? null) === $d['stage'], 409);
+            DB::table('instrument_drafts')->whereIn('student_id', $k->students()->select('id'))->delete();
             $k->forceFill(['research_stage' => $d['stage']])->save();
             DB::table('audit_log')->insert(['user_id' => $u->id, 'action' => 'class.stage', 'target' => 'kelas:'.$k->id.':'.$d['stage'], 'created_at' => now()]);
 
@@ -111,6 +112,7 @@ final class RuangController
                 $s->forceFill(['verified_at' => now()])->save();
             } else {
                 $s->forceFill(['withdrawn_at' => now(), 'status' => 'withdrawn'])->save();
+                DB::table('instrument_drafts')->where('student_id', $s->id)->delete();
                 $s->tokens()->delete();
             }
             DB::table('audit_log')->insert(['user_id' => $u->id, 'action' => 'participation.'.$d['choice'], 'target' => 'student:'.$s->id, 'created_at' => now()]);

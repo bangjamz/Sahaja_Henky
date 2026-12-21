@@ -39,6 +39,7 @@ Route::middleware(['auth:sanctum', AksesMateri::class])->get('/konten/sesi/{nomo
 
 Route::middleware(['auth:sanctum', 'siswa'])->group(function (): void {
     Route::post('/siswa/progres', [RuangController::class, 'progres']);
+    Route::post('/siswa/draf', [PengukuranController::class, 'draft'])->middleware('throttle:90,1');
     Route::get('/siswa/instrumen', [PengukuranController::class, 'baca']);
     Route::post('/siswa/instrumen', [PengukuranController::class, 'kirim']);
     Route::get('/siswa/saya', SiswaSayaController::class)->name('siswa.saya');
@@ -68,6 +69,7 @@ Route::middleware(['auth:sanctum', 'staf'])->group(function (): void {
 
     Route::get('/staf/izin-orangtua', [IzinOrangTuaController::class, 'daftar'])->name('staf.izin-orangtua.index');
     Route::post('/staf/siswa/bulk', [IzinOrangTuaController::class, 'imporMassal'])->name('staf.siswa.bulk');
+    Route::post('/staf/siswa/{student}/identitas', [AuthSiswaController::class, 'correctIdentity']);
     Route::post('/staf/siswa/{student}/reset-pin', [AuthSiswaController::class, 'resetPin'])->name('staf.siswa.reset-pin');
     Route::put('/staf/konten/sesi/{nomor}', [KontenSesiController::class, 'update'])->name('staf.konten.sesi.update');
     Route::post('/staf/konten/unggah-gambar', [KontenSesiController::class, 'unggahGambar'])->name('staf.konten.unggah-gambar');

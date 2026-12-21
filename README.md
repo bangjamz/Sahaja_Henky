@@ -27,7 +27,7 @@ dr. Henky Yoga Prasetya · Doktor Kesehatan Masyarakat · Universitas Negeri Sem
 | 06 · Minggu 1 sampai 8 | Fasilitator mendampingi kelas intervensi. Kelas kontrol mengikuti kegiatan biasa. | Catatan per sesi L14 dan lembar observasi L13 terpisah. |
 | 07 · Minggu 9 | Lakukan pengukuran akhir, lalu SUS dan respons pengguna pada kelompok intervensi. | Pasangkan data awal dan akhir dengan kode yang sama. Periksa data hilang sebelum analisis. |
 
-## Ruang pendamping · v1.3
+## Ruang pendamping · v1.4
 
 ![Contoh dasbor peneliti dengan tahap per kelas](V2/panduan/peneliti.png)
 
@@ -52,7 +52,7 @@ Data contoh mencakup 48 peserta utama dengan 46 pasangan lengkap. Seluruh angka 
 <img src="V2/panduan/peta.png" width="29%" alt="Peta nomor untuk meninjau sebelum pengiriman">
 </p>
 
-Gambar di atas berasal dari simulasi. Di kelas, kegiatan mengikuti tahap yang dibuka petugas. Siswa dapat meninjau pertanyaan melalui **Peta soal** sebelum pengiriman. Jawaban belum tersimpan selama halaman belum memberikan konfirmasi. Jangan menutup halaman saat koneksi terputus.
+Gambar di atas berasal dari simulasi. Di kelas, kegiatan mengikuti tahap yang dibuka petugas. Siswa dapat meninjau pertanyaan melalui **Peta soal** sebelum pengiriman. Draf tersimpan otomatis. Tunggu konfirmasi penyimpanan perangkat sebelum menutup halaman. Saat membuka kembali, sambungkan internet dan gunakan akun yang sama. Jawaban dihitung setelah siswa memilih **Kirim jawaban** dan menerima konfirmasi.
 
 **Butuh bantuan?** Siswa dapat membuka menu Bantuan. Guru BK memeriksa antrean kelas melalui Eskalasi. Bila perlu bantuan segera, siswa dianjurkan menemui orang dewasa tepercaya secara langsung. Antrean perlu diperiksa oleh petugas.
 
@@ -72,6 +72,9 @@ Gambar di atas berasal dari simulasi. Di kelas, kegiatan mengikuti tahap yang di
 Setiap sesi memuat bacaan, latihan kasus, diskusi, lima pertanyaan latihan dan refleksi. Kuis belajar memberi penjelasan. Pengukuran penelitian tidak menampilkan kunci atau skor kepada siswa.
 
 ## Membaca hasil
+
+Pilih program dan tekan **Jalankan analisis**. Buka **Unduh SVG** untuk diagram mediasi. Jika data belum mendukung estimasi, diagram hanya memperlihatkan hipotesis. [Panduan versi 1.4 dan pemeriksaan produksi](V2/panduan/rilis-1.4.md)
+
 
 - **Dasbor** menampilkan jumlah peserta, izin, pengukuran dan penilaian ahli untuk program yang dipilih.
 - **Ekspor** menyediakan data berkode. Kolom `pg01` sampai `pg27` dan `sk01` sampai `sk10` berisi pilihan asli. Akhiran `_s` menandai skor. Nilai kosong tetap dibedakan dari pilihan “Tidak tahu”.

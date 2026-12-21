@@ -1,4 +1,7 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { Diagram, Studio, safeBody, type Lesson, type Model } from './Studio'
+import { Settings, ShieldCheck } from 'lucide-react'
+import { ambilProfilStaf } from '../auth/authStore'
+import { useRef, useEffect, useState, type FormEvent } from 'react'
 import {
   Activity,
   ArrowRight,
@@ -66,7 +69,7 @@ type Stats = {
     delta: Mean
   }[]
   alur_partisipan: { lengkap_pre_post: number; dialokasikan: number; memenuhi_per_protocol: number }
-  evaluasi_utama: { catatan?: string; status?: string }
+  evaluasi_utama: { catatan?: string; status?: string; h3_mediasi_process_model4?: Model }
   kepraktisan_dan_usability: {
     by_phase: { pilot: Mean; posttest: Mean }
     keterbacaan_l10: Mean
@@ -79,7 +82,7 @@ type Stats = {
   validasi_ahli: { validasi_isi_l09: { s_cvi_ave: number | null } }
   keterlaksanaan: { tuntas_minimal_6_sesi: number }
 }
-type Lesson = { title: string; summary: string; body_html: string; steps: string[] }
+
 type Invite = {
   id: number
   validator_code: string
@@ -106,8 +109,26 @@ const arms: Record<string, string> = {
   pilot: 'Uji coba',
   survey: 'Survei',
 }
-const sections = ['Ringkasan', 'Peserta', 'Pertemuan', 'Materi', 'Telaah ahli', 'Analisis']
-const icons = [LayoutDashboard, Users, ClipboardList, BookOpen, UserRoundCheck, BarChart3]
+const sections = [
+  'Ringkasan',
+  'Peserta',
+  'Pertemuan',
+  'Materi',
+  'Penilaian pakar',
+  'Analisis',
+  'Administrasi',
+  'Pengaturan',
+]
+const icons = [
+  LayoutDashboard,
+  Users,
+  ClipboardList,
+  BookOpen,
+  UserRoundCheck,
+  BarChart3,
+  ShieldCheck,
+  Settings,
+]
 const num = (v: number | null | undefined) =>
   v == null
     ? '—'
@@ -155,7 +176,23 @@ export function Ruang() {
     [lessons, L] = useState<Lesson[]>([]),
     [links, I] = useState<Invite[]>([]),
     [link, U] = useState(''),
-    [collapsed, C] = useState(false)
+    [collapsed, C] = useState(() => localStorage.getItem('sahaja.compact') === '1')
+  const [query, Q] = useState(''),
+    [kid, K] = useState<Kid>(),
+    [code, pin] = useState(''),
+    [editing, E] = useState(false)
+  const [compact, setCompact] = useState(() => localStorage.getItem('sahaja.compact') === '1')
+  const generation = useRef(0)
+  const profile = ambilProfilStaf()
+  const admin = profile?.is_super_admin || profile?.roles.some((r) => r.role === 'program_admin')
+  function resetPanel() {
+    generation.current++
+    K(undefined)
+    pin('')
+    Q('')
+    E(false)
+    P(false)
+  }
   const [projector, P] = useState(false)
   async function run(work: () => Promise<void>) {
     N('')
@@ -201,7 +238,7 @@ export function Ruang() {
   const staff = cls?.research === true
   async function refresh() {
     await reload()
-    if (view === 5 && staff) A((await get(base + 'statistik')).data)
+    if (view === 5) A(undefined)
     if (view === 4 && staff) I((await get(base + 'ringkasan')).data.validasi_ahli.rincian)
     if (view === 3) L((await get('konten/sesi')).sesi)
   }
@@ -209,19 +246,12 @@ export function Ruang() {
     if (!cls?.id) return
     let active = true
     async function fetchTab() {
-      const path =
-        view === 5 && staff
-          ? base + 'statistik'
-          : view === 4 && staff
-            ? base + 'ringkasan'
-            : view === 3
-              ? 'konten/sesi'
-              : ''
+      const path = view === 4 && staff ? base + 'ringkasan' : view === 3 ? 'konten/sesi' : ''
       if (!path) return
       try {
         const x = await get(path)
         if (!active) return
-        if (view === 5) A(x.data)
+
         if (view === 4) I(x.data.validasi_ahli.rincian)
         if (view === 3) L(x.sesi)
       } catch (e) {
@@ -254,8 +284,10 @@ export function Ruang() {
     count = students.filter((s) => submitted(s, stage)).length
   const obs = staff ? (k.arm === 'pilot' ? 'L10' : 'L13') : 'L14',
     record = k.records.find((x) => x.kind === obs && x.session === session)
+  const filtered = students.filter((s) => s.code.toLowerCase().includes(query.trim().toLowerCase()))
   const lesson = lessons[session - 1]
   function change(id: number) {
+    resetPanel()
     S(id)
     A(undefined)
     U('')
@@ -266,7 +298,10 @@ export function Ruang() {
     window.history.replaceState(null, '', '?kelas=' + id)
   }
   function nav(i: number) {
-    if (i !== view) A(undefined)
+    if (i !== view) {
+      resetPanel()
+      A(undefined)
+    }
     V(i)
     N('')
     P(false)
@@ -298,7 +333,7 @@ export function Ruang() {
           k.school +
           ' ' +
           k.name +
-          '? Tahap sebelumnya ditutup untuk seluruh kelas.',
+          '? Tahap sebelumnya ditutup untuk seluruh kelas. Draf yang belum dikirim tidak dapat dilanjutkan.',
       )
     )
       return
@@ -359,7 +394,7 @@ export function Ruang() {
         <nav>
           {sections.map((t, i) => {
             const Icon = icons[i] ?? Activity
-            return !staff && i >= 4 ? null : (
+            return !staff && i >= 4 && i !== 7 ? null : (
               <button
                 key={i}
                 title={t}
@@ -553,6 +588,106 @@ export function Ruang() {
           {view === 1 && (
             <article>
               <h3>Daftar peserta · {k.name}</h3>
+              <label>
+                Cari kode peserta
+                <input
+                  type="search"
+                  value={query}
+                  placeholder="Ketik sebagian kode"
+                  onChange={(e) => {
+                    Q(e.target.value)
+                    K(undefined)
+                    pin('')
+                  }}
+                />
+              </label>
+              <small>
+                {filtered.length} dari {students.length} peserta
+              </small>
+              {kid && (
+                <section key={kid.id} className="preview">
+                  <div className="flexrow">
+                    <h3>
+                      {kid.code} · {k.name}
+                    </h3>
+                    <button
+                      onClick={() => {
+                        K(undefined)
+                        pin('')
+                      }}
+                    >
+                      Tutup
+                    </button>
+                  </div>
+                  <p>
+                    Hadir {kid.attended.length} sesi · Selesai {kid.completed.length} sesi ·{' '}
+                    {kid.ready ? 'Aktif' : 'Periksa persetujuan dan aktivasi'}
+                  </p>
+                  {k.verify && (
+                    <>
+                      <details>
+                        <summary>Koreksi nama asli</summary>
+                        <form
+                          onSubmit={(e) => {
+                            e.preventDefault()
+                            const form = e.currentTarget
+                            const name = new FormData(form).get('name')
+                            void run(async () => {
+                              await get('staf/siswa/' + kid.id + '/identitas', {
+                                name,
+                                confirmed: true,
+                              })
+                              form.reset()
+                              N('Nama disimpan terpisah. Kode dan jawaban peserta tetap sama.')
+                            })
+                          }}
+                        >
+                          <label>
+                            Nama sesuai dokumen wali
+                            <input
+                              required
+                              name="name"
+                              minLength={2}
+                              maxLength={120}
+                              autoComplete="off"
+                            />
+                          </label>
+                          <label>
+                            <input type="checkbox" required /> Saya sudah mencocokkan dokumen dengan
+                            kode peserta.
+                          </label>
+                          <button disabled={busy}>Simpan koreksi</button>
+                        </form>
+                      </details>
+                      <button
+                        disabled={busy}
+                        onClick={() => {
+                          if (
+                            confirm(
+                              'Keluar dari semua perangkat siswa dan terbitkan kode aktivasi baru?',
+                            )
+                          ) {
+                            const id = ++generation.current
+                            pin('')
+                            void run(async () => {
+                              const x = await get('staf/siswa/' + kid.id + '/reset-pin', {})
+                              if (id === generation.current) pin(x.kode_aktivasi_baru)
+                            })
+                          }
+                        }}
+                      >
+                        Atur ulang PIN
+                      </button>
+                      {code && (
+                        <p role="status">
+                          Kode aktivasi untuk {kid.code} <b>{code}</b>. Berlaku tujuh hari.
+                          Sampaikan secara pribadi setelah verifikasi.
+                        </p>
+                      )}
+                    </>
+                  )}
+                </section>
+              )}
               <p>
                 Gunakan kode peserta. Keputusan partisipasi hanya dicatat berdasarkan konfirmasi
                 yang diterima.
@@ -570,9 +705,21 @@ export function Ruang() {
                     </tr>
                   </thead>
                   <tbody>
-                    {students.map((s) => (
+                    {filtered.map((s) => (
                       <tr key={s.id}>
-                        <td>{s.code}</td>
+                        <td>
+                          <button
+                            disabled={busy}
+                            onClick={() => {
+                              generation.current++
+                              K(s)
+                              pin('')
+                              window.scrollTo(0, 0)
+                            }}
+                          >
+                            {s.code}
+                          </button>
+                        </td>
                         <td>{s.verified ? 'Diperiksa' : s.parent ? 'Perlu diperiksa' : 'Belum'}</td>
                         <td>{s.assent ? 'Bersedia' : 'Menunggu'}</td>
                         <td>{s.completed.length}</td>
@@ -626,6 +773,24 @@ export function Ruang() {
                     ? 'L13 · Observasi sesi'
                     : 'L14 · Catatan fasilitator'}
               </h3>
+              <p>
+                {obs === 'L10'
+                  ? 'Amati satu sesi uji coba. Catat waktu, bagian yang sulit dipahami dan kendala teknis.'
+                  : obs === 'L13'
+                    ? 'Saat mengamati kelas intervensi, pilih sesi, catat kehadiran dan tandai Ya atau Tidak untuk 12 kegiatan yang benar-benar terlaksana. Hasilnya menunjukkan persentase pelaksanaan sesi.'
+                    : 'Setelah mengajar, pilih sesi, tandai siswa yang hadir dan catat pelaksanaan serta kendala kelas.'}{' '}
+                Periksa sebelum menyimpan. Catatan akan dikunci.
+              </p>
+              {obs === 'L13' && stage !== 'belajar' && (
+                <details>
+                  <summary>Lihat 12 butir observasi</summary>
+                  {data.check.map(([id, t]) => (
+                    <p key={id}>
+                      {id}. {t}
+                    </p>
+                  ))}
+                </details>
+              )}
               {sessionPicker}
               {record ? (
                 <>
@@ -741,17 +906,34 @@ export function Ruang() {
                 </button>
               </div>
               {sessionPicker}
-              {lesson && (
+              {staff && !projector && lesson && (
+                <button onClick={() => E(!editing)}>
+                  {editing ? 'Tutup editor' : 'Sunting materi dan soal'}
+                </button>
+              )}
+              {staff && editing && !projector && lesson && (
+                <Studio
+                  key={session + '-' + lesson.updated_at}
+                  lesson={lesson}
+                  busy={busy}
+                  save={(d) =>
+                    void run(async () => {
+                      await request('staf/konten/sesi/' + session, d, 'PUT')
+                      await refresh()
+                      E(false)
+                      N('Materi dan latihan sudah diterbitkan.')
+                    })
+                  }
+                />
+              )}
+              {lesson && (!editing || projector) && (
                 <>
                   <h2>{lesson.title}</h2>
                   <p>{lesson.summary}</p>
-                  {lesson.body_html
-                    .replace(/<[^>]*>/g, '\n')
-                    .split('\n')
-                    .filter(Boolean)
-                    .map((x, i) => (
-                      <p key={i}>{x}</p>
-                    ))}
+                  <div
+                    className="reading"
+                    dangerouslySetInnerHTML={{ __html: safeBody(lesson.body_html) }}
+                  />
                   <h3>Latihan</h3>
                   <p>{lesson.steps[2]}</p>
                   <h3>Diskusi</h3>
@@ -759,7 +941,7 @@ export function Ruang() {
                 </>
               )}
               {staff && !demo && (
-                <a href={import.meta.env.BASE_URL + 'kelola/konten'}>Sunting materi</a>
+                <a href={import.meta.env.BASE_URL + 'kelola/konten'}>Editor lanjutan dan gambar</a>
               )}
             </article>
           )}
@@ -767,8 +949,8 @@ export function Ruang() {
             <article>
               <h3>Undangan pribadi</h3>
               <p>
-                Berikan bahan telaah dan lembar persetujuan secara terpisah. Tautan berlaku 14 hari
-                untuk satu pengiriman.
+                Berikan bahan penilaian dan lembar persetujuan secara terpisah. Tautan berlaku 14
+                hari untuk satu pengiriman.
               </p>
               <form
                 onSubmit={(e) => {
@@ -782,7 +964,7 @@ export function Ruang() {
                 }}
               >
                 <div className="actions">
-                  <input required name="validator_code" placeholder="Kode ahli" maxLength={30} />
+                  <input required name="validator_code" placeholder="Kode pakar" maxLength={30} />
                   <input required name="expertise" placeholder="Bidang keahlian" />
                   <select name="instrument_code">
                     <option value="L07">L07 · Materi</option>
@@ -797,7 +979,7 @@ export function Ruang() {
               {link && (
                 <div className="notice">
                   <a href={link} target="_blank" rel="noreferrer">
-                    Buka lembar ahli ↗
+                    Buka lembar penilaian ↗
                   </a>
                   <button
                     onClick={() =>
@@ -837,12 +1019,80 @@ export function Ruang() {
               ))}
             </article>
           )}
+          {view === 6 && staff && (
+            <article>
+              <h3>Administrasi kelas</h3>
+              <p>
+                {k.school} · {k.name} · {students.length} peserta
+              </p>
+              <button onClick={() => nav(1)}>Kelola peserta</button>{' '}
+              <button onClick={() => nav(4)}>Undangan pakar</button>
+              <h3>Hak akses</h3>
+              <p>
+                {k.verify
+                  ? 'Akun ini dapat memeriksa izin, memperbaiki nama dan mengatur ulang PIN.'
+                  : 'Identitas dan PIN memerlukan peran peneliti dengan izin data pribadi.'}
+              </p>
+              {demo ? (
+                <p>
+                  Simulasi menggunakan akun rekaan. Pengelolaan akun staf dan impor peserta tersedia
+                  pada instalasi dengan autentikasi.
+                </p>
+              ) : (
+                <div className="actions">
+                  {k.verify && (
+                    <a href={import.meta.env.BASE_URL + 'kelola/siswa'}>Impor peserta</a>
+                  )}
+                  {admin && (
+                    <a href={import.meta.env.BASE_URL + 'kelola/pengguna'}>Kelola akun staf</a>
+                  )}
+                </div>
+              )}
+            </article>
+          )}
+          {view === 7 && (
+            <article>
+              <h3>Pengaturan tampilan</h3>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={compact}
+                  onChange={(e) => {
+                    const on = e.target.checked
+                    setCompact(on)
+                    C(on)
+                    localStorage.setItem('sahaja.compact', on ? '1' : '0')
+                  }}
+                />{' '}
+                Ringkas menu samping saat membuka dasbor di komputer ini
+              </label>
+              <h3>Akun</h3>
+              <p>
+                {data.name} · {staff ? 'Peneliti' : 'Fasilitator'}
+              </p>
+              {!demo && <a href={import.meta.env.BASE_URL + 'akun'}>Pengaturan akun</a>}
+            </article>
+          )}
           {view === 5 && staff && (
             <>
               <div className="flexrow">
-                <p>Seluruh kelas dalam program ini</p>
                 <button
                   className="primary"
+                  disabled={busy}
+                  onClick={() => {
+                    const id = ++generation.current
+                    A(undefined)
+                    void run(async () => {
+                      const result = await get(base + 'statistik')
+                      if (id === generation.current) A(result.data)
+                    })
+                  }}
+                >
+                  <BarChart3 size={18} />
+                  {stats ? 'Hitung ulang' : 'Jalankan analisis'}
+                </button>
+                <button
+                  disabled={busy || !stats}
                   onClick={() =>
                     void run(async () => {
                       const r = await request(base + 'ekspor/excel')
@@ -857,9 +1107,22 @@ export function Ruang() {
                   <Download size={17} /> Unduh Excel
                 </button>
               </div>
-              {!stats && !notice && <p role="status">Menghitung hasil program…</p>}
+              {!stats && !busy && (
+                <p>
+                  Tekan Jalankan analisis untuk menghitung hasil seluruh kelas pada program ini.
+                </p>
+              )}
               {stats && (
                 <>
+                  <Diagram
+                    demo={demo}
+                    n={stats.alur_partisipan.lengkap_pre_post}
+                    model={
+                      stats.evaluasi_utama.h3_mediasi_process_model4?.jalur_a
+                        ? stats.evaluasi_utama.h3_mediasi_process_model4
+                        : undefined
+                    }
+                  />
                   <div className="metrics">
                     {[
                       ['Dialokasikan', stats.alur_partisipan.dialokasikan],

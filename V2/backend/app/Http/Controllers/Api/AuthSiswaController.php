@@ -6,6 +6,7 @@ use App\Domain\Akses\Akses;
 use App\Enums\Role;
 use App\Http\Controllers\Controller;
 use App\Models\Student;
+use App\Models\StudentIdentity;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -199,6 +200,20 @@ class AuthSiswaController extends Controller
         ]);
     }
 
+    public function correctIdentity(Request $request, Student $student): JsonResponse
+    {
+        $user = $request->user();
+        abort_unless($user instanceof User && $student->schoolClass && Akses::punya($user, Role::ResearcherPii, $student->schoolClass), 403);
+        abort_if($student->withdrawn_at !== null, 409);
+        $data = $request->validate(['name' => 'required|string|min:2|max:120', 'confirmed' => 'accepted']);
+        DB::transaction(function () use ($student, $user, $data) {
+            DB::table('audit_log')->insert(['user_id' => $user->id, 'action' => 'student.correct_name', 'target' => 'student:'.$student->resp_code, 'created_at' => now()]);
+            StudentIdentity::query()->updateOrCreate(['student_id' => $student->id], ['real_name_enc' => $data['name']]);
+        });
+
+        return response()->json(['ok' => true])->header('Cache-Control', 'no-store');
+    }
+
     public function resetPin(Request $request, Student $student): JsonResponse
     {
         /** @var User|null $user */
@@ -212,10 +227,12 @@ class AuthSiswaController extends Controller
             abort(403, 'Tidak berwenang mereset PIN siswa.');
         }
 
+        abort_if($student->withdrawn_at || $student->status === 'withdrawn', 409);
         $plainCode = self::buatKodeEnamKarakter();
 
         DB::transaction(function () use ($student, $user, $plainCode): void {
             $student->tokens()->delete();
+            DB::table('activation_codes')->where('student_id', $student->id)->whereNull('used_at')->update(['used_at' => now()]);
             $student->update(['pin_hash' => null]);
 
             DB::table('activation_codes')->insert([

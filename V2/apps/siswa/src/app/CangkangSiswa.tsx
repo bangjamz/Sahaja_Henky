@@ -49,6 +49,21 @@ export function CangkangSiswa() {
             <span>{t('aplikasi.nama')}</span>
           </span>
         }
+        panelKonteks={
+          pathname === '/' ? (
+            <section>
+              <h2 className="text-heading">Melanjutkan kegiatan</h2>
+              <p className="mt-4">
+                Saat menjawab pertanyaan, tunggu sampai draf tersimpan. Jika koneksi putus,
+                lanjutkan di perangkat yang sama.
+              </p>
+              <p className="mt-4">
+                Untuk membuka ulang, sambungkan internet dan masuk dengan akunmu. Pilih Kirim
+                jawaban setelah selesai.
+              </p>
+            </section>
+          ) : undefined
+        }
         navUtama={navUtama}
         navSamping={navSamping}
         jalurAktif={pathname}
@@ -69,7 +84,11 @@ export function CangkangSiswa() {
               title={gelap ? 'Mode Terang' : 'Mode Malam'}
               className={kelasAksi}
             >
-              {gelap ? <Sun aria-hidden className="size-5" /> : <Moon aria-hidden className="size-5" />}
+              {gelap ? (
+                <Sun aria-hidden className="size-5" />
+              ) : (
+                <Moon aria-hidden className="size-5" />
+              )}
             </button>
             <Tautan href="/bantuan" className={kelasAksi}>
               <LifeBuoy aria-hidden className="size-5" />

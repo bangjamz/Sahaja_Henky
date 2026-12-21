@@ -4,6 +4,8 @@ Catatan serah terima antarsesi dan antaralat, dan satu-satunya catatan status ya
 
 ## Keadaan saat ini
 
+Diperbarui oleh Codex pada 21 Desember 2026. Versi 1.4 menambahkan draf terenkripsi, pemulihan nomor terakhir, perbaikan dasbor dan pemeriksaan rilis. [Laporan pengujian](panduan/rilis-1.4.md). Produksi belum berubah.
+
 Versi pengembangan 1.3 • 21 Desember 2026. Dasbor per peran, tahap per kelas, verifikasi izin, penarikan, undangan ahli, L10 sampai L14, progres belajar, tabel berpasangan dan ekspor. Pengujian lokal dengan data rekaan. Produksi belum berubah.
 
 ## Riwayat versi sebelumnya
@@ -56,6 +58,8 @@ Cabang fitur/m1-04-pengukuran-sahaja. Duplikat lokal lama di luar perubahan dibi
 
 ## Sedang dikerjakan
 
+M1-04 v1.4 selesai lokal. Tersisa pemeriksaan VPS dan uji staging. HTTPS /up 200, akses SSH deploy ditolak.
+
 M1-04 versi 1.3 selesai untuk telaah. Uji terpadu di lingkungan sekolah masih diperlukan.
 
 
@@ -84,6 +88,12 @@ Usulan sebelumnya dari M0 (13 November 2026) yang masih menunggu konfirmasi:
 - **Berkas duplikat:** pembersihan sekitar 145 berkas ` 2.*` yang tidak terlacak git.
 
 ## Langkah berikutnya
+
+1. Periksa instalasi VPS, akun dan cadangan asli melalui akses yang sah.
+2. Pulihkan cadangan di staging dan periksa izin siswa serta petugas sebelum membuka tahap.
+3. Uji Nginx, perangkat sekolah, aktivasi dan pemulihan. Cocokkan analisis sebelum rilis.
+
+### Catatan sesi sebelumnya
 
 Uji migrasi pada salinan terisolasi, verifikasi bukti wali dan kesiapan petugas BK, periksa ulang data lama serta pemulihan sesi di perangkat sekolah. Cocokkan protokol versi 1 dengan pengukuran digital.
 
@@ -122,3 +132,5 @@ Uji migrasi pada salinan terisolasi, verifikasi bukti wali dan kesiapan petugas 
 | 10 Des 2026 | Antigravity | Menggabungkan PR #5 ke `main` dan men-deploy SAHAJA ke VPS produksi Hostinger (`193.168.195.87`, `/srv/sahaja`, proyek Docker terisolasi `sahaja-prod`, port loopback `127.0.0.1:8120`) pada domain `https://appsahaja.my.id` (S1 di `/`, S2 di `/pendamping/`, S3 di `/situs`, `/privasi`, `/hapus-akun`, `/keluarga/{token}`, API di `/api`) dengan Nginx vhost terpisah dan SSL Let's Encrypt. Migrasi 10 tabel, Python Statistics Engine (`numpy`, `scipy`, `statsmodels`, `openpyxl`), dan seluruh endpoint HTTPS terverifikasi `HTTP 200`; kontainer aplikasi lain di VPS tidak tersentuh |
 | 10 Des 2026 | Antigravity | Menambahkan sistem autentikasi penuh staf (`AuthStafController`, `KelolaStafController`, `BuatSuperAdminCommand`), aktivasi/masuk ulang siswa dan reset PIN (`AuthSiswaController`), formulir Informed Consent L02 Digital Orang Tua (`/izin-orangtua`) beserta bukti cetak noindex (`/izin-orangtua/cetak/{kode}`) dan tabel terenkripsi `parent_consents`, serta halaman S2 `AkunDanMasuk`, `KelolaPengguna`, `KelolaSiswa` (terhubung API L02), dan `BantuanDanPanduan` (Onboarding dan FAQ). `pnpm cek` HIJAU PENUH (53/53 uji Pest / 174 assertions, Larastan nol galat, 78 `cek-teks`), di-deploy live ke `https://appsahaja.my.id`, dan akun Super Admin awal diprovisi aman (kredensial tersimpan lokal `chmod 600`) |
 | 20 Des 2026 | Codex | Audit sumber dan uji sintetis fungsi PHP. Kunci yang sama menghasilkan 27 dan 16. Simulasi terpisah di folder disertasi, 06 Audit SAHAJA 20 Des 2026. pnpm cek dan pengujian produksi tidak dijalankan. |
+
+21 Desember 2026 • Codex • v1.4. pnpm cek dan build lulus pada salinan bersih, 61 tes Laravel, 255 pemeriksaan, 22 tes Chromium lulus. Pemulihan simulasi dan migrasi lokal dari main berhasil.

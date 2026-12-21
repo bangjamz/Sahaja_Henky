@@ -111,7 +111,7 @@ class IzinOrangTuaController extends Controller
         $appUrl = rtrim((string) config('app.url', 'https://appsahaja.my.id'), '/');
 
         $items = ParentConsent::query()
-            ->whereHas('student', fn ($q) => $q->whereIn('class_id', $ids))->with('student')
+            ->whereHas('student', fn ($q) => $q->whereIn('class_id', $ids))->with('student.identity')
             ->latest('agreed_at')
             ->limit(500)
             ->get()
@@ -124,7 +124,7 @@ class IzinOrangTuaController extends Controller
                 'pseudonym' => $c->student?->pseudonym,
                 'parent_name' => $c->parent_name_enc,
                 'parent_email' => $c->parent_email_enc,
-                'student_name' => $c->student_name_enc,
+                'student_name' => $c->student->identity->real_name_enc ?? $c->student_name_enc,
                 'relation' => $c->relation,
                 'school_name' => $c->school_name,
                 'class_name' => $c->class_name,

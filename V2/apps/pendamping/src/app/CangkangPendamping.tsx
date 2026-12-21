@@ -51,13 +51,13 @@ export function CangkangPendamping() {
       <Cangkang
         lebar="penuh"
         merek={
-          <span className="inline-flex items-center gap-2.5 text-body-strong font-bold text-text">
+          <span className="inline-flex items-center gap-1 desktop:gap-2.5 text-body-strong font-bold text-text">
             <img
               src={`${import.meta.env.BASE_URL}aset/logo-sahaja.png`}
               alt="Logo SAHAJA"
               className="size-8 shrink-0 rounded-lg object-contain"
             />
-            <span className="whitespace-nowrap">{t('aplikasi.nama')}</span>
+            <span className="leading-tight desktop:whitespace-nowrap">{t('aplikasi.nama')}</span>
           </span>
         }
         navUtama={navUtama}
@@ -80,7 +80,11 @@ export function CangkangPendamping() {
               title={gelap ? 'Mode Terang' : 'Mode Malam'}
               className={kelasIkon}
             >
-              {gelap ? <Sun aria-hidden className="size-5" /> : <Moon aria-hidden className="size-5" />}
+              {gelap ? (
+                <Sun aria-hidden className="size-5" />
+              ) : (
+                <Moon aria-hidden className="size-5" />
+              )}
             </button>
             <Tautan href="/bantuan" className={kelasIkon} title="Panduan dan Bantuan">
               <HelpCircle aria-hidden className="size-5" />

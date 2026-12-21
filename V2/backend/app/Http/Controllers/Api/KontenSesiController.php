@@ -82,14 +82,17 @@ class KontenSesiController extends Controller
             'myth_facts.*.pernyataan' => ['required_with:myth_facts', 'string', 'max:400'],
             'myth_facts.*.status' => ['required_with:myth_facts', 'string', 'in:Fakta,Mitos'],
             'myth_facts.*.penjelasan' => ['required_with:myth_facts', 'string', 'max:600'],
-            'quiz' => ['nullable', 'array', 'max:20'],
+            'quiz' => ['nullable', 'array', 'list', 'min:1', 'max:20'],
             'quiz.*.pertanyaan' => ['required_with:quiz', 'string', 'max:400'],
-            'quiz.*.opsi' => ['required_with:quiz', 'array', 'min:2', 'max:5'],
+            'quiz.*.opsi' => ['required_with:quiz', 'array', 'list', 'min:2', 'max:5'],
             'quiz.*.opsi.*' => ['string', 'max:250'],
             'quiz.*.benar' => ['required_with:quiz', 'integer', 'min:0', 'max:4'],
             'quiz.*.penjelasan' => ['required_with:quiz', 'string', 'max:600'],
         ]);
 
+        foreach ($data['quiz'] ?? [] as $q) {
+            abort_unless(isset($q['opsi'][$q['benar']]), 422);
+        }
         $cleanHtml = $this->bersihkanHtml((string) ($data['body_html'] ?? ''));
 
         $row = SessionContent::query()->updateOrCreate(

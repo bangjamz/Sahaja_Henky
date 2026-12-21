@@ -66,6 +66,57 @@ final class PengukuranController
         return $row?->client_id;
     }
 
+    /** @param array<mixed> $raw */
+    private function checkAnswers(string $t, array $raw): void
+    {
+        $items = $this->butir($t);
+
+        abort_unless(array_is_list($raw) && count($raw) === count($items), 422);
+        foreach ($items as $i => $item) {
+            $v = $raw[$i];
+            if ($v === null) {
+                continue;
+            }
+            $values = $item[0] === 'A11' ? $v : [$v];
+            abort_unless(is_array($values) && array_is_list($values) && count($values) > 0 && count($values) <= count($item[2]), 422);
+            foreach ($values as $n) {
+                abort_unless(is_int($n) && $n >= 1 && $n <= count($item[2]), 422);
+            }
+            abort_unless(count(array_unique($values)) === count($values), 422);
+        }
+    }
+
+    public function draft(Request $r): JsonResponse
+    {
+        /** @var User|Student|null $student */
+        $student = $r->user();
+        abort_unless($student instanceof Student, 403);
+        $data = $r->validate([
+            'phase' => 'required|string', 'version' => 'required|string', 'client_id' => 'required|uuid',
+            'answers' => 'required|array|list|max:100', 'comments' => 'present|array|list|max:5', 'comments.*' => 'nullable|string|max:500',
+            'pos' => 'required|integer|min:0', 'marks' => 'present|array|list|max:100', 'marks.*' => 'integer|min:0|distinct',
+            'revision' => 'required|uuid', 'base' => 'present|nullable|uuid',
+        ]);
+
+        return DB::transaction(function () use ($student, $data) {
+            SchoolClass::whereKey($student->class_id)->sharedLock()->firstOrFail();
+            $s = Student::lockForUpdate()->findOrFail($student->id);
+            $t = self::tahap($s);
+            abort_unless($t !== 'belajar' && $t === $data['phase'] && $data['version'] === self::VERSI && ! $this->bukti($s, $t), 409);
+            $this->checkAnswers($t, $data['answers']);
+            abort_unless(max([$data['pos'], ...$data['marks']]) < count($data['answers']) && count($data['comments']) === match ($t) {
+                'L10' => 5,'L12' => 2,default => 0
+            }, 422);
+            $current = DB::table('instrument_drafts')->where('student_id', $s->id)->value('revision');
+            if ($current !== $data['revision']) {
+                abort_unless($current === $data['base'], 409);
+                DB::table('instrument_drafts')->updateOrInsert(['student_id' => $s->id], ['revision' => $data['revision'], 'ciphertext' => encrypt($data), 'updated_at' => now()]);
+            }
+
+            return response()->json(['revision' => $data['revision']]);
+        });
+    }
+
     public function baca(Request $r): JsonResponse
     {
         /** @var User|Student|null $s */
@@ -74,7 +125,11 @@ final class PengukuranController
         $phase = self::tahap($s);
         $done = $this->bukti($s, $phase) !== null;
 
-        return response()->json(['prompts' => in_array($phase, ['L10', 'L12'], true) ? json_decode((string) file_get_contents(resource_path('riset-v1.2.json')), true)[$phase.'Open'] : [],
+        $scope = 'instrument:'.$s->id.':'.$s->class_id.':'.$phase.':'.self::VERSI;
+        $cipher = $done || $phase === 'belajar' ? null : DB::table('instrument_drafts')->where('student_id', $s->id)->value('ciphertext');
+        $draft = $cipher ? decrypt($cipher) : null;
+
+        return response()->json(['scope' => hash_hmac('sha256', $scope, config('app.key')), 'device_key' => $done ? null : base64_encode(hash_hmac('sha256', 'device:'.$scope, config('app.key'), true)), 'draft' => $draft && $draft['phase'] === $phase && $draft['version'] === self::VERSI ? $draft : null, 'prompts' => in_array($phase, ['L10', 'L12'], true) ? json_decode((string) file_get_contents(resource_path('riset-v1.2.json')), true)[$phase.'Open'] : [],
             'progress' => $phase === 'belajar' ? SessionProgress::whereStudentId($s->id)->where('completed', true)->pluck('session_no') : [],
             'version' => self::VERSI, 'phase' => $phase, 'done' => $done, 'items' => $done ? [] : $this->butir($phase)])->header('Cache-Control', 'no-store');
     }
@@ -87,6 +142,7 @@ final class PengukuranController
         $data = $r->validate(['phase' => 'required|string', 'version' => 'required|string', 'client_id' => 'required|uuid', 'answers' => 'required|array', 'comments' => 'sometimes|array|list|max:5', 'comments.*' => 'nullable|string|max:500']);
 
         return DB::transaction(function () use ($u, $data) {
+            SchoolClass::whereKey($u->class_id)->sharedLock()->firstOrFail();
             $s = Student::query()->lockForUpdate()->findOrFail($u->id);
             $t = self::tahap($s);
             abort_unless($t !== 'belajar' && $t === $data['phase'] && $data['version'] === self::VERSI, 409);
@@ -97,21 +153,10 @@ final class PengukuranController
 
                 return response()->json(['receipt' => $prev]);
             }
-            $items = $this->butir($t);
+            $this->checkAnswers($t, $data['answers']);
             $raw = $data['answers'];
-            abort_unless(array_is_list($raw) && count($raw) === count($items), 422);
-            foreach ($items as $i => $item) {
-                $v = $raw[$i];
-                if ($v === null) {
-                    continue;
-                }
-                $values = $item[0] === 'A11' ? $v : [$v];
-                abort_unless(is_array($values) && array_is_list($values) && count($values) > 0 && count($values) <= count($item[2]), 422);
-                foreach ($values as $n) {
-                    abort_unless(is_int($n) && $n >= 1 && $n <= count($item[2]), 422);
-                }
-                abort_unless(count(array_unique($values)) === count($values), 422);
-            }
+            $items = $this->butir($t);
+            DB::table('instrument_drafts')->where('student_id', $s->id)->delete();
             $base = ['student_id' => $s->id, 'phase' => $t, 'client_id' => $client, 'submitted_at' => now()];
             if (in_array($t, ['L10', 'L12'], true)) {
                 $comments = $data['comments'] ?? [];
