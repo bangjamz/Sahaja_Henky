@@ -2,3 +2,66 @@
 @import '@sahaja/ui/gaya.css';
 
 @source './';
+
+.staff-login {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 28px 18px;
+  background: #f6f5ff;
+  color: #171837;
+}
+.staff-login > div {
+  width: min(100%, 440px);
+  min-width: 0;
+}
+.staff-login .staff-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #5536e9;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin-bottom: 32px;
+}
+.staff-login h1 {
+  font-size: clamp(26px, 6vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+}
+.staff-login form {
+  gap: 20px;
+}
+.staff-login input {
+  width: 100%;
+  font-size: 16px;
+  min-height: 48px;
+}
+.staff-login label {
+  font-size: 15px;
+  font-weight: 650;
+}
+.staff-login button[type='submit'] {
+  background: #5536e9;
+  border-radius: 14px;
+  width: 100%;
+  color: white;
+}
+.staff-login button[type='button'],
+.staff-home {
+  color: #4826bf;
+}
+.staff-login form > div:last-child {
+  justify-content: center;
+}
+.staff-home {
+  display: inline-block;
+  margin-top: 22px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.staff-login a:hover {
+  text-decoration: underline;
+}

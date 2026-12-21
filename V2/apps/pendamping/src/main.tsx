@@ -15,6 +15,8 @@ createRoot(akar).render(
 
 if (!('demoSahaja' in window) && import.meta.env.PROD && 'serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    void navigator.serviceWorker.register('/sw.js')
+    void navigator.serviceWorker.register(import.meta.env.BASE_URL + 'sw.js').catch(() => {
+      // Login tetap tersedia saat browser menolak service worker.
+    })
   })
 }

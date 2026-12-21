@@ -4,6 +4,9 @@ Catatan serah terima antarsesi dan antaralat, dan satu-satunya catatan status ya
 
 ## Keadaan saat ini
 
+21 Desember 2026 • Codex • Web guard-2112 aktif pada demo dan produksi. Login terpisah dari navigasi. Verifikasi profil staf melalui API sebelum membuka rute internal. Demo melayani halaman masuk dan aset tanpa dialog Basic, API data tetap memerlukan sesi. Formulir pendaftaran wali demo tetap diblokir. Gunakan /pendamping/masuk untuk login satu tahap.
+
+
 21 Desember 2026 • Codex • Produksi dan demo sudah terpisah dan aktif melalui HTTPS. Beranda baru di kedua situs memakai identitas ruang belajar dan judul dari sesi-v1.2.json. Rilis Docker khusus PHP beranda-2112. Pemeriksaan publik lulus, tanpa perubahan data penelitian.
 
 ### Riwayat sebelum pengalihan
@@ -70,7 +73,7 @@ Cabang fitur/m1-04-pengukuran-sahaja. Duplikat lokal lama di luar perubahan dibi
 
 ## Sedang dikerjakan
 
-Panduan penggunaan untuk dr. Henky. Rilis beranda selesai.
+Panduan pesan lokal diperbarui. Pengujian akses pendamping selesai.
 
 ## Menunggu keputusan
 
@@ -131,6 +134,8 @@ Uji migrasi pada salinan terisolasi, verifikasi bukti wali dan kesiapan petugas 
 5. Tetapkan keputusan penghambat (D1, D2, D4, D10, D11, D16) serta jalankan `gh auth refresh -s workflow` untuk komit `.github/workflows/cek.yml`.
 
 ## Riwayat
+
+21 Des 2026 • Codex • 13 tes pendamping lulus. Chromium 390 dan 1250 px, delapan jalur tamu per situs. Admin produksi menuju Beranda, peneliti dan fasilitator demo menuju ruang masing-masing.
 
 21 Des 2026 • Codex • Beranda produksi dan demo. 64 tes Laravel, 305 pemeriksaan, lima lebar layar dan uji akses publik lulus.
 

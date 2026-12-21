@@ -1,5 +1,6 @@
+import { vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import { createMemoryRouter, RouterProvider } from 'react-router'
+import { matchRoutes, createMemoryRouter, RouterProvider } from 'react-router'
 import kamus from '../teks/id.json'
 import { navSamping, navUtama } from './nav'
 import { rute } from './router'
@@ -14,17 +15,54 @@ describe('cangkang pendamping', () => {
   })
 
   it('setiap tujuan navigasi punya rute', () => {
-    const jalur = new Set(['/', ...(rute[0]?.children ?? []).map((r) => `/${r.path ?? ''}`)])
     for (const item of [...navUtama, ...navSamping.flatMap((k) => k.item)]) {
-      expect(jalur).toContain(item.ke)
+      expect(matchRoutes(rute, item.ke)?.at(-1)?.route.path).not.toBe('*')
+      expect(matchRoutes(rute, item.ke)).not.toBeNull()
     }
   })
 
-  it('halaman Lainnya memuat semua tujuan yang tidak ada di bilah bawah', () => {
+  afterEach(() => {
+    localStorage.clear()
+    vi.unstubAllGlobals()
+  })
+
+  it.each([
+    '/',
+    '/dasbor',
+    '/peneliti',
+    '/fasilitator',
+    '/kelas',
+    '/ekspor',
+    '/kelola/pengguna',
+    '/masuk',
+  ])('menutup navigasi sebelum login di %s', async (path) => {
+    buka(path)
+    expect(await screen.findByLabelText('Email')).toBeVisible()
+    expect(screen.queryByRole('navigation')).toBeNull()
+    expect(screen.getByText(/Kembali ke halaman utama/)).toHaveAttribute('href', '/')
+  })
+
+  it('menolak sesi kadaluarsa', async () => {
+    localStorage.setItem('sahaja.staf.token', 'expired')
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(null, { status: 401 })),
+    )
+    buka('/dasbor')
+    expect(await screen.findByLabelText('Email')).toBeVisible()
+    expect(localStorage.getItem('sahaja.staf.token')).toBeNull()
+  })
+
+  it('halaman Lainnya memuat semua tujuan yang tidak ada di bilah bawah', async () => {
+    localStorage.setItem('sahaja.staf.token', 'sample')
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => Response.json({ id: 1, roles: [] })),
+    )
     buka('/lainnya')
     const diBilah = new Set(navUtama.map((n) => n.ke))
     const sisa = navSamping.flatMap((k) => k.item).filter((i) => !diBilah.has(i.ke))
-    const utama = screen.getByRole('main')
+    const utama = await screen.findByRole('main')
     for (const item of sisa) {
       expect(utama.querySelector(`a[href="${item.ke}"]`)).not.toBeNull()
     }

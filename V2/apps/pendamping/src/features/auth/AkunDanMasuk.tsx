@@ -1,6 +1,6 @@
 import { Isian, Kartu, LabelStatus, Tombol } from '@sahaja/ui'
 import { useState, type FormEvent } from 'react'
-import { useSearchParams } from 'react-router'
+import { useLocation, useNavigate, useSearchParams } from 'react-router'
 import {
   ambilProfilStaf,
   hapusSesiStaf,
@@ -12,11 +12,15 @@ import {
 type ModeAuth = 'masuk' | 'lupa' | 'reset'
 
 export function AkunDanMasuk({ modeAwal = 'masuk' }: { modeAwal?: ModeAuth }) {
+  const navigate = useNavigate()
+  const accountPage = useLocation().pathname === '/akun'
   const [params] = useSearchParams()
   const tokenResetUrl = params.get('token') ?? ''
   const emailResetUrl = params.get('email') ?? ''
 
-  const [profil, setProfil] = useState<ProfilStaf | null>(() => ambilProfilStaf())
+  const [profil, setProfil] = useState<ProfilStaf | null>(() =>
+    accountPage ? ambilProfilStaf() : null,
+  )
   const [mode, setMode] = useState<ModeAuth>(tokenResetUrl ? 'reset' : modeAwal)
   const [email, setEmail] = useState(emailResetUrl)
   const [password, setPassword] = useState('')
@@ -36,7 +40,7 @@ export function AkunDanMasuk({ modeAwal = 'masuk' }: { modeAwal?: ModeAuth }) {
       const res = await fetch('/api/auth/masuk', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ email: email.trim(), password }),
       })
       const data = (await res.json()) as {
         token?: string
@@ -48,7 +52,19 @@ export function AkunDanMasuk({ modeAwal = 'masuk' }: { modeAwal?: ModeAuth }) {
         throw new Error(data.pesan ?? data.message ?? 'Email atau kata sandi belum cocok.')
       }
       simpanSesiStaf(data.token, data.pengguna)
-      setProfil(data.pengguna)
+      if (!ambilProfilStaf()) {
+        setGalat('Browser tidak dapat menyimpan sesi. Izinkan penyimpanan situs, lalu coba lagi.')
+        return
+      }
+      if (data.pengguna.is_researcher && !data.pengguna.is_super_admin) {
+        void navigate('/peneliti', { replace: true })
+        return
+      }
+      if (data.pengguna.roles.some((r) => r.role === 'facilitator')) {
+        void navigate('/fasilitator', { replace: true })
+        return
+      }
+      void navigate('/', { replace: true })
       setPassword('')
       setPesan(`Berhasil masuk sebagai ${data.pengguna.name}.`)
     } catch (err) {
@@ -150,7 +166,7 @@ export function AkunDanMasuk({ modeAwal = 'masuk' }: { modeAwal?: ModeAuth }) {
     }
     hapusSesiStaf()
     setProfil(null)
-    setPesan('Anda telah keluar dari akun staf.')
+    void navigate('/masuk', { replace: true })
   }
 
   if (profil) {
@@ -229,12 +245,14 @@ export function AkunDanMasuk({ modeAwal = 'masuk' }: { modeAwal?: ModeAuth }) {
     <div className="flex max-w-lg flex-col gap-5">
       <div>
         <h1 className="text-title text-text">
-          {mode === 'masuk' && 'Masuk Staf dan Peneliti'}
+          {mode === 'masuk' && 'Masuk pendamping'}
           {mode === 'lupa' && 'Lupa Kata Sandi'}
           {mode === 'reset' && 'Atur Ulang Kata Sandi'}
         </h1>
         <p className="mt-1 text-small text-text-muted">
-          Khusus Super Admin, Peneliti (dr. Henky), Fasilitator, Guru BK, dan Admin Sekolah.
+          {location.hostname === 'demo.appsahaja.my.id'
+            ? 'Gunakan akun latihan peneliti atau fasilitator.'
+            : 'Gunakan akun staf, peneliti, atau fasilitator yang terdaftar.'}
         </p>
       </div>
 
@@ -245,7 +263,8 @@ export function AkunDanMasuk({ modeAwal = 'masuk' }: { modeAwal?: ModeAuth }) {
         <Kartu>
           <form onSubmit={(e) => void kirimMasuk(e)} className="flex flex-col gap-3">
             <Isian
-              label="Email Staf"
+              label="Email"
+              autoComplete="username"
               type="email"
               required
               placeholder="nama@appsahaja.my.id"
@@ -253,7 +272,8 @@ export function AkunDanMasuk({ modeAwal = 'masuk' }: { modeAwal?: ModeAuth }) {
               onChange={(e) => setEmail(e.target.value)}
             />
             <Isian
-              label="Kata Sandi"
+              label="Kata sandi"
+              autoComplete="current-password"
               type="password"
               required
               value={password}
