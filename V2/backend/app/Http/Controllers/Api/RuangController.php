@@ -108,8 +108,13 @@ final class RuangController
             $s = Student::lockForUpdate()->findOrFail($student->id);
             abort_if($s->withdrawn_at !== null, 409);
             if ($d['choice'] === 'verify') {
-                abort_unless($s->parent_consent_at && ParentConsent::whereStudentId($s->id)->exists(), 422);
-                $s->forceFill(['verified_at' => now()])->save();
+                abort_if($s->verified_at !== null, 409);
+                // Beberapa akun lama hanya menyimpan tanggal izin dalam bukti L02.
+                // Salin waktu asli setelah petugas memeriksa satu bukti yang jelas.
+                $proofs = ParentConsent::whereStudentId($s->id)->lockForUpdate()->limit(2)->get(['agreed_at']);
+                $agreed = $proofs->first()?->agreed_at;
+                abort_unless($proofs->count() === 1 && $agreed && ! $agreed->isFuture(), 422);
+                $s->forceFill(['parent_consent_at' => $s->parent_consent_at ?? $agreed, 'verified_at' => now()])->save();
             } else {
                 $s->forceFill(['withdrawn_at' => now(), 'status' => 'withdrawn'])->save();
                 DB::table('instrument_drafts')->where('student_id', $s->id)->delete();
