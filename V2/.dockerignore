@@ -16,3 +16,10 @@ design-preview
 e2e
 test-results
 playwright-report
+
+**/__pycache__
+**/*.pyc
+backend/public/unggahan
+backend/bootstrap/cache/*.php
+backend/auth.json
+backend/storage/*.key

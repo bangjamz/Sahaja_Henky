@@ -46,8 +46,31 @@ Artisan::command('sahaja:periksa-rilis', function (): int {
     if ($db->table('programs')->where('title', 'like', '%[SIMULASI]%')->exists()) {
         $flags[] = 'Program simulasi terdeteksi. Jangan pindahkan data latihan.';
     }
-    if (config('database.connections.pgsql.username') === config('database.connections.pgsql_rahasia.username')) {
-        $flags[] = 'Akun basis data identitas masih sama dengan akun utama.';
+    // Periksa hak efektif pada kedua koneksi tanpa membaca isi identitas.
+    try {
+        $primary = $db->selectOne("select current_user as role_name, current_database() as db_name,
+            has_schema_privilege('rahasia','USAGE') and (
+                has_table_privilege((select oid from pg_class where relnamespace='rahasia'::regnamespace and relname='student_identities'),'SELECT,INSERT,UPDATE,DELETE') or
+                has_table_privilege((select oid from pg_class where relnamespace='rahasia'::regnamespace and relname='incident_reports'),'SELECT,INSERT,UPDATE,DELETE')
+            ) as can_access");
+        $identity = DB::connection('pgsql_rahasia')->selectOne("select current_user as role_name, current_database() as db_name,
+            has_schema_privilege('rahasia','USAGE') and
+            has_table_privilege('rahasia.student_identities','SELECT') and
+            has_table_privilege('rahasia.student_identities','UPDATE') and
+            has_table_privilege('rahasia.student_identities','INSERT') as can_correct,
+            has_schema_privilege('public','USAGE') and
+            has_table_privilege('public.instrument_submissions','SELECT,INSERT,UPDATE,DELETE') as can_access_answers");
+        if ($primary->db_name !== $identity->db_name || $primary->role_name === $identity->role_name) {
+            $flags[] = 'Pastikan dua akun terpisah terhubung ke basis data SAHAJA yang sama.';
+        }
+        if ($primary->can_access || $identity->can_access_answers || ! $identity->can_correct) {
+            $flags[] = 'Hak akses efektif untuk identitas dan jawaban belum sesuai.';
+        }
+    } catch (Throwable) {
+        $flags[] = 'Koneksi atau hak akses skema identitas belum dapat diverifikasi.';
+    }
+    if (! is_dir(public_path('unggahan')) || ! is_writable(public_path('unggahan'))) {
+        $flags[] = 'Direktori unggahan belum dapat ditulis oleh proses aplikasi.';
     }
     if (! app()->environment('production') || config('app.debug') || ! str_starts_with(config('app.url'), 'https://')) {
         $flags[] = 'Konfigurasi lingkungan belum untuk produksi.';

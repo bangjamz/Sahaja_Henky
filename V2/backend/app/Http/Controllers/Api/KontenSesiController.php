@@ -141,7 +141,13 @@ class KontenSesiController extends Controller
             mkdir($folder, 0755, true);
         }
 
-        $ext = strtolower($file->getClientOriginalExtension() ?: 'png');
+        $image = @getimagesize($file->getPathname());
+        $ext = match ($image[2] ?? null) {
+            IMAGETYPE_PNG => 'png',
+            IMAGETYPE_JPEG => 'jpg',
+            IMAGETYPE_WEBP => 'webp',
+            default => abort(422, 'Format gambar tidak didukung.'),
+        };
         $nama = 'sesi-'.date('Ymd-His').'-'.Str::lower(Str::random(6)).'.'.$ext;
         $file->move($folder, $nama);
 
